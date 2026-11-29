@@ -68,6 +68,7 @@ class DatabaseSeeder extends Seeder
 
         $event = Event::updateOrCreate(['slug' => 'retiro-de-carnaval-2027'], [
             'title' => 'Retiro de Carnaval 2027',
+            'category' => 'Retiro',
             'description' => 'Dias de oração, convivência, música e partilha para jovens e famílias da comunidade.',
             'starts_on' => '2027-02-05',
             'ends_on' => '2027-02-09',

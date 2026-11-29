@@ -6,9 +6,13 @@
     <meta name="theme-color" content="#183952">
     <title>@yield('title', config('app.name'))</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite('resources/css/demo.css')
 </head>
-<body class="min-h-screen bg-vaga-paper font-sans text-vaga-navy">
+<body>
     @yield('content')
 </body>
 </html>

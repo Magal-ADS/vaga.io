@@ -36,3 +36,9 @@ O painel mostra um resumo inicial. Gestão completa de eventos, inscrições, pa
 ## Próxima atualização
 
 Atualização 04 — Evento público.
+
+## Correção visual após revisão
+
+O usuário pediu que a interface seguisse o HTML de demonstração. A página inicial, o login administrativo e o painel foram adaptados às classes e ao CSS do protótipo, mantendo autenticação e dados reais do Laravel. A listagem pública usa eventos publicados da organização ativa, com busca, filtro por categoria e detalhes em modal. Foi acrescentada a categoria aos eventos para reproduzir os cards do protótipo. O botão de inscrição permanece indisponível até a atualização 05; a landing individual `/e/{slug}` segue pendente na atualização 04.
+
+Verificações: 13 testes e 63 asserções passaram; build Vite e imagem Docker concluídos; migração e seeder aplicados no PostgreSQL do Compose; páginas inicial e de login retornaram HTTP 200 e foram conferidas visualmente em desktop e celular.

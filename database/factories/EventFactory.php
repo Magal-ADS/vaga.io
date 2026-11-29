@@ -22,6 +22,7 @@ class EventFactory extends Factory
             'organization_id' => app(TenantContext::class)->id(),
             'title' => $title,
             'slug' => Str::slug($title),
+            'category' => fake()->randomElement(['Retiro', 'Peregrinação', 'Passeio', 'Encontro']),
             'description' => fake()->paragraph(),
             'starts_on' => now()->addMonth()->toDateString(),
             'ends_on' => now()->addMonth()->addDays(3)->toDateString(),
