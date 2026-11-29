@@ -93,6 +93,8 @@ class TenantDataTest extends TestCase
     public function test_seeders_create_the_first_event_and_are_safe_to_run_again(): void
     {
         Storage::fake('local');
+        config()->set('seeding.owner_email', null);
+        config()->set('seeding.owner_password_hash', null);
         $this->seed();
         $this->seed();
 

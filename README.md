@@ -6,7 +6,7 @@ O acompanhamento das sprints fica em [gestao/STATUS.md](gestao/STATUS.md) e [ges
 
 ## Estado atual
 
-As atualizações 01 e 02 criam a fundação Laravel e a modelagem: aplicação servida por Docker Compose, PostgreSQL, migrations, isolamento por organização, factories e seeders. A página inicial é provisória. Inscrição pública, login administrativo, pagamentos manuais e PWA serão implementados nas próximas etapas do plano.
+As atualizações 01 e 02 criaram a fundação Laravel e a modelagem: aplicação servida por Docker Compose, PostgreSQL, migrations, isolamento por organização, factories e seeders. A atualização 03 acrescenta o login administrativo e um painel inicial. A página pública ainda é provisória; inscrição pública, operação administrativa completa, pagamentos manuais e PWA serão implementados nas próximas etapas do plano.
 
 O [protótipo estático anterior](index.html) e seu [tutorial com vídeo](docs/TUTORIAL.md) permanecem como referência visual e funcional. Ele usa dados no navegador e não compartilha dados com o Laravel.
 
@@ -21,6 +21,8 @@ docker compose exec app php artisan migrate --seed
 ```
 
 Acesse `http://localhost:8082`. O primeiro início gera `APP_KEY` no `.env` local. O PostgreSQL e os arquivos privados ficam em volumes Docker. Para mudar a porta, edite `VAGA_PORT` no `.env`. Para parar sem apagar os dados: `docker compose down`.
+
+O login administrativo fica em `http://localhost:8082/admin/login`. Depois de alterar `SEED_OWNER_EMAIL` ou `SEED_OWNER_PASSWORD_HASH` no `.env`, execute `docker compose exec app php artisan db:seed` para atualizar a conta owner inicial.
 
 O banco do Compose é PostgreSQL 17. Altere `VAGA_DB_PASSWORD` no `.env` antes de disponibilizar a aplicação fora da máquina local. O banco não publica porta no host.
 
@@ -50,11 +52,13 @@ As três contas administrativas iniciais são:
 
 | Papel | E-mail |
 | --- | --- |
-| Owner | `owner@bompastor.test` |
+| Owner | `SEED_OWNER_EMAIL` do `.env` (ou `owner@bompastor.test` se vazio) |
 | Admin | `admin1@bompastor.test` |
 | Admin | `admin2@bompastor.test` |
 
-A senha de desenvolvimento é `desenvolvimento123`, configurável por `SEED_ADMIN_PASSWORD`. Não use essa senha em produção. O login administrativo será criado na atualização 03.
+A senha de desenvolvimento para as contas padrão é `desenvolvimento123`, configurável por `SEED_ADMIN_PASSWORD`. A conta owner pode receber outra senha por `SEED_OWNER_PASSWORD_HASH`. Gere o hash com `php artisan admin:hash-password` (ou `docker compose exec app php artisan admin:hash-password`) e coloque o resultado entre aspas simples no `.env`. O comando lê a senha sem mostrá-la no terminal. Não use a senha padrão em produção.
+
+O acesso exige uma organização ativa. Com uma só organização no banco, ela é selecionada automaticamente na tela de login; com várias, o administrador informa o identificador da sua organização. As Policies limitam o acesso aos dados da organização autenticada.
 
 ## Estrutura
 

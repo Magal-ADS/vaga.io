@@ -37,15 +37,25 @@ class DatabaseSeeder extends Seeder
         app(TenantContext::class)->set($organization);
 
         $password = config('seeding.admin_password');
+        $ownerEmail = strtolower(trim((string) (config('seeding.owner_email') ?: 'owner@bompastor.test')));
+        $ownerPasswordHash = config('seeding.owner_password_hash');
 
-        if (app()->environment('production') && ! $password) {
-            throw new RuntimeException('Defina SEED_ADMIN_PASSWORD antes de executar os seeders em produção.');
+        if (app()->environment('production') && (! $password || ! $ownerPasswordHash)) {
+            throw new RuntimeException('Defina SEED_ADMIN_PASSWORD e SEED_OWNER_PASSWORD_HASH antes de executar os seeders em produção.');
         }
 
         $password ??= 'desenvolvimento123';
 
+        $owner = User::firstOrNew(['role' => UserRole::Owner->value]);
+        $owner->fill([
+            'name' => 'Administrador principal',
+            'email' => $ownerEmail,
+            'password' => $ownerPasswordHash ?: $password,
+            'role' => UserRole::Owner,
+        ]);
+        $owner->save();
+
         foreach ([
-            ['Ana Paula', 'owner@bompastor.test', UserRole::Owner],
             ['João Oliveira', 'admin1@bompastor.test', UserRole::Admin],
             ['Teresa Santos', 'admin2@bompastor.test', UserRole::Admin],
         ] as [$name, $email, $role]) {
@@ -130,14 +140,14 @@ class DatabaseSeeder extends Seeder
                 'method' => $paymentStatus === PaymentStatus::Paid ? PaymentMethod::Pix : null,
                 'paid_at' => $paymentStatus === PaymentStatus::Paid ? now() : null,
                 'status' => $paymentStatus,
-                'recorded_by' => $paymentStatus === PaymentStatus::Paid ? User::where('email', 'owner@bompastor.test')->value('id') : null,
+                'recorded_by' => $paymentStatus === PaymentStatus::Paid ? $owner->id : null,
             ]);
 
             if ($paymentStatus === PaymentStatus::Exempt) {
                 Exemption::create([
                     'registration_id' => $registration->id,
                     'reason' => 'Isenção fictícia para demonstração',
-                    'authorized_by' => User::where('email', 'owner@bompastor.test')->value('id'),
+                    'authorized_by' => $owner->id,
                     'authorized_at' => now(),
                 ]);
             }

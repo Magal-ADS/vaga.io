@@ -12,6 +12,7 @@
             <p class="mt-6 text-lg text-slate-600">Um lugar para descobrir experiências e participar da vida da comunidade.</p>
             <button type="button" class="mt-8 rounded-xl bg-vaga-navy px-5 py-3 font-semibold text-white hover:bg-slate-800 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-vaga-gold" x-on:click="mostrar = !mostrar" x-text="mostrar ? 'Ocultar aviso' : 'Saiba mais'"></button>
             <p class="mt-4 text-sm text-slate-600" x-show="mostrar" x-cloak>Os eventos serão publicados aqui em breve.</p>
+            <a href="{{ route('login') }}" class="mt-8 inline-block text-sm font-semibold underline underline-offset-4">Acessar administração →</a>
         </section>
     </main>
 @endsection
