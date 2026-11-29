@@ -8,11 +8,13 @@ Atualizado em: 2026-11-29
 
 ## Próxima atualização
 
-**Atualização 03 — Acesso administrativo.** Implementar login somente para administradores, papéis `owner` e `admin`, resolução da organização no acesso, Policies e testes de autorização e isolamento. Antes de implementar, consultar as seções **Stack e arquitetura** e **Painel administrativo (login)** de `CONSTRUCAO.md`.
+**Atualização 03 — Acesso administrativo, em revisão.** Login, painel inicial, resolução da organização, Policies e testes foram implementados. Registro: [003 — Acesso administrativo](atualizacoes/003-acesso-administrativo.md). Aguardar o aceite do usuário para riscar a etapa no plano.
+
+**Depois do aceite:** atualização 04 — evento público.
 
 ## Em andamento
 
-Nenhuma atualização iniciada. O [plano de execução](PLANO.md) indica a próxima etapa.
+Atualização 03 implementada, aguardando revisão do usuário. O [plano de execução](PLANO.md) mantém a etapa sem riscar até a confirmação.
 
 ## Como manter este arquivo
 

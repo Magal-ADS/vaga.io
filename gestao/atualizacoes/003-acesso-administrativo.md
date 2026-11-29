@@ -1,0 +1,38 @@
+# Atualização 03 — Acesso administrativo
+
+Status: Implementada, aguardando confirmação do usuário
+Data do trabalho: 2026-11-29
+Commit da implementação: `9658df3`
+
+## Objetivo
+
+Permitir acesso administrativo inicial com a conta owner configurada pelo usuário, protegendo dados por organização.
+
+## O que foi implementado
+
+- Login administrativo em `/admin/login`, com sessão Laravel, proteção CSRF, limitação de tentativas e saída que invalida a sessão.
+- Resolução da organização antes da autenticação em cada requisição, com isolamento de usuários de organizações diferentes.
+- Painel inicial com contagens e eventos da organização autenticada.
+- Policy compartilhada para os modelos da organização, permitindo acesso aos papéis `owner` e `admin` apenas dentro da organização ativa.
+- Seeder que atualiza a conta owner por papel e lê e-mail e hash da senha de `.env`. A credencial fornecida pelo usuário foi configurada somente no `.env` local, ignorado pelo Git.
+- Comando `admin:hash-password` para gerar novos hashes com entrada oculta.
+
+## Arquivos principais
+
+`app/Http/Controllers/Auth/`, `app/Http/Controllers/Admin/`, `app/Http/Middleware/`, `app/Http/Requests/`, `app/Policies/`, `app/Console/Commands/`, `resources/views/admin/`, `routes/web.php`, `database/seeders/DatabaseSeeder.php`, `config/seeding.php` e `tests/Feature/AdminAuthenticationTest.php`.
+
+## Verificações realizadas
+
+- `php artisan test`: 12 testes e 59 verificações passaram.
+- `vendor/bin/pint --test` passou nos arquivos de código.
+- Login real por HTTP no Docker redirecionou para o painel; o painel respondeu HTTP 200.
+- Docker Compose com aplicação e PostgreSQL saudáveis. Seeder repetido manteve 3 usuários, sendo 1 owner.
+- `.env` continua ignorado pelo Git.
+
+## Limites e trabalho posterior
+
+O painel mostra um resumo inicial. Gestão completa de eventos, inscrições, pagamentos e administradores está nas próximas etapas do plano. Esta etapa aguarda confirmação do usuário antes de ser marcada como concluída.
+
+## Próxima atualização
+
+Atualização 04 — Evento público.
