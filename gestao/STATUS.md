@@ -8,11 +8,13 @@ Atualizado em: 2026-11-29
 
 ## Próxima atualização
 
-**Atualização 01 — Fundação Laravel.** Criar a aplicação Laravel e preparar Blade, Tailwind, Alpine.js, Vite, ambiente local e instruções de execução. Adaptar a imagem Docker e o Compose para servir a aplicação Laravel com os serviços necessários. Antes de implementar, consultar em `CONSTRUCAO.md` as seções **Stack e arquitetura** e **Entregáveis** pertinentes a essa etapa.
+**Atualizações 01 e 02 — Em revisão.** A fundação Laravel e a modelagem foram implementadas e verificadas. Consulte os registros [001](atualizacoes/001-fundacao-laravel.md) e [002](atualizacoes/002-modelagem-e-isolamento.md). Aguarde a confirmação do usuário para marcá-las como concluídas e riscar o plano.
+
+**Depois da confirmação:** atualização 03 — acesso administrativo.
 
 ## Em andamento
 
-Nenhuma atualização de desenvolvimento iniciada. O [plano de execução](PLANO.md) contém a sequência e os itens pendentes.
+Atualizações 01 e 02 implementadas, aguardando revisão do usuário. O [plano de execução](PLANO.md) mantém ambas sem riscar até a confirmação.
 
 ## Como manter este arquivo
 
