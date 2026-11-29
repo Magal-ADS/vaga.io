@@ -1,8 +1,8 @@
 # Atualização 03 — Acesso administrativo
 
-Status: Implementada, aguardando confirmação do usuário
+Status: Concluída após aceite do usuário em 2026-11-29
 Data do trabalho: 2026-11-29
-Commit da implementação: `9658df3`
+Commits da implementação: `9658df3`, `4e283b1`, `e5ce994`
 
 ## Objetivo
 
@@ -31,7 +31,7 @@ Permitir acesso administrativo inicial com a conta owner configurada pelo usuár
 
 ## Limites e trabalho posterior
 
-O painel mostra um resumo inicial. Gestão completa de eventos, inscrições, pagamentos e administradores está nas próximas etapas do plano. Esta etapa aguarda confirmação do usuário antes de ser marcada como concluída.
+O painel mostra um resumo e consultas iniciais. Gestão completa de eventos, inscrições, pagamentos e administradores está nas próximas etapas do plano.
 
 ## Próxima atualização
 
@@ -47,6 +47,10 @@ Verificações: 13 testes e 63 asserções passaram; build Vite e imagem Docker 
 
 O usuário observou que os totais do painel eram fictícios e que a navegação não abria outras telas. O seeder realmente havia criado um evento e 25 inscrições de demonstração. Esses registros receberam marcação explícita, e o painel agora informa quantos dados de exemplo estão incluídos nos totais. Os indicadores, o menu e os eventos levam a listas e detalhes reais do banco, protegidos por autenticação, Policies e escopo da organização. As listas de inscrições aceitam filtros de evento e situação do pagamento.
 
-Esta entrega adiciona consulta administrativa para facilitar a revisão; criação, edição, pagamento e demais ações operacionais continuam nas atualizações 06 e 07. A etapa 03 permanece em revisão até o aceite do usuário.
+Esta entrega adiciona consulta administrativa para facilitar a revisão; criação, edição, pagamento e demais ações operacionais continuam nas atualizações 06 e 07.
 
 Verificações: 14 testes e 81 asserções passaram, incluindo navegação e isolamento entre organizações; migração de marcação aplicada no PostgreSQL; conferidos 1 evento e 25 inscrições de demonstração.
+
+## Aceite e encerramento
+
+O usuário confirmou a conclusão em 2026-11-29 após testar o painel corrigido. A atualização 03 foi riscada no plano; a próxima é a atualização 04 — evento público.
