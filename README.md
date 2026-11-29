@@ -4,6 +4,8 @@ Protótipo web para divulgar eventos e excursões da comunidade, reservar vagas 
 
 Veja o [tutorial de uso e a demonstração gravada](docs/TUTORIAL.md).
 
+O planejamento da evolução para Laravel fica em [`gestao/STATUS.md`](gestao/STATUS.md) e [`gestao/PLANO.md`](gestao/PLANO.md). O histórico de cada atualização fica em [`gestao/atualizacoes/`](gestao/atualizacoes/); os requisitos de origem estão em [`CONSTRUCAO.md`](CONSTRUCAO.md).
+
 ## O que já funciona
 
 - Catálogo público de eventos, com busca, filtro por categoria, detalhes, vagas e preços.
@@ -19,14 +21,15 @@ Pagamento online, envio de confirmações, upload de imagens, recuperação de s
 
 Abra o arquivo `index.html` diretamente no navegador. A fonte do Google Fonts precisa de internet; se estiver indisponível, a página usa fontes alternativas.
 
-Para servir com Docker:
+Para servir o protótipo atual com Docker Compose:
 
 ```bash
-docker build -t vaga-eventos .
-docker run --rm -p 8081:80 vaga-eventos
+docker compose -f docker.yml up --build -d
 ```
 
-Depois, acesse `http://localhost:8081`. Troque `8081` por outra porta livre, se necessário.
+Depois, acesse `http://localhost:8082`. Para usar outra porta, execute `VAGA_PORT=8084 docker compose -f docker.yml up --build -d`. Para parar: `docker compose -f docker.yml down`.
+
+Este contêiner serve o protótipo estático. Na atualização Laravel, `Dockerfile` e `docker.yml` serão adaptados para executar a aplicação e seu banco de dados.
 
 ## Contas de demonstração
 

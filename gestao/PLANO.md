@@ -1,0 +1,27 @@
+# Plano de atualizações
+
+Fonte de requisitos: [`CONSTRUCAO.md`](../CONSTRUCAO.md). Este plano organiza o trabalho em etapas; consulte apenas a seção relevante do documento de origem ao iniciar cada uma. A numeração define a ordem inicial e pode ser ajustada se uma dependência real exigir.
+
+## Marco existente
+
+- [x] ~~00. Registrar o protótipo estático atual como ponto de partida.~~ [Histórico](atualizacoes/000-prototipo-estatico.md)
+
+## Sequência de desenvolvimento
+
+- [ ] **01. Fundação Laravel** — Criar a aplicação Laravel com PHP 8.3+, Blade, Tailwind CSS, Alpine.js e Vite; configurar ambiente local, SQLite de desenvolvimento e documentação de execução. Adaptar `Dockerfile` e `docker.yml` para que a aplicação Laravel rode em imagem Docker com os serviços necessários. Referência: **Stack e arquitetura**, **Entregáveis**.
+- [ ] **02. Dados e isolamento por organização** — Criar migrations, models, relacionamentos, enums, escopos por `organization_id`, factories e seeders. Incluir as entidades do escopo atual e dados fictícios do primeiro cliente/evento. Referência: **Modelagem (migrations)**, **Seeders**.
+- [ ] **03. Acesso administrativo** — Implementar login de administradores, papéis `owner`/`admin`, autorização por Policies e testes de isolamento entre organizações. Referência: **Stack e arquitetura**, **Painel administrativo (login)**.
+- [ ] **04. Evento público** — Implementar landing pública do evento com dados do banco, programação, valores e navegação para inscrição. Referência: **Área pública (sem login)**, **Design**.
+- [ ] **05. Inscrição pública** — Implementar formulário e regras de inscrição, incluindo validações de idade, responsáveis, consentimentos e cuidados com dados sensíveis. Referência: **Área pública (sem login)**, **Proteção de menores e dados (LGPD)**.
+- [ ] **06. Acompanhamento e pagamentos manuais** — Permitir consulta da inscrição e tratar pagamentos, isenções e estados previstos no escopo, sem gateway online. Referência: **Área pública (sem login)**, **Painel administrativo (login)**.
+- [ ] **07. Operação administrativa** — Gerir eventos, inscrições e demais ações operacionais exigidas no painel, com auditoria das mudanças sensíveis. Referência: **Painel administrativo (login)**, **Modelagem (migrations)**.
+- [ ] **08. Camisetas, patrocinadores e relatórios** — Entregar esses fluxos e suas verificações conforme o documento de construção. Referência: **Modelagem (migrations)**, **Painel administrativo (login)**.
+- [ ] **09. PWA, acabamento e entrega** — Tornar a aplicação instalável, concluir a interface responsiva, revisar testes, documentação e entregáveis. Referência: **PWA instalável**, **Design**, **Entregáveis**.
+
+## Fora da implementação atual
+
+Os itens da seção **Preparado para o futuro (não implementar agora)** de `CONSTRUCAO.md` permanecem como referência para evolução posterior. Não os marque como pendentes da v1 sem decisão explícita.
+
+## Regra de conclusão
+
+Uma etapa só é encerrada quando o usuário disser que ela foi concluída. Nesse momento, riscar apenas os itens realmente entregues, registrar a etapa em `atualizacoes/` e atualizar `STATUS.md`. Se uma etapa for parcial, divida sua linha em itens concluídos e pendentes antes de riscá-los.
