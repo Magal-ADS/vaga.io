@@ -1,13 +1,53 @@
 services:
-  web:
+  app:
     build:
       context: .
       dockerfile: Dockerfile
     ports:
       - "${VAGA_PORT:-8082}:80"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: "http://localhost:${VAGA_PORT:-8082}"
+      APP_LOCALE: pt_BR
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_DATABASE: ${VAGA_DB_NAME:-vagaio}
+      DB_USERNAME: ${VAGA_DB_USER:-vagaio}
+      DB_PASSWORD: ${VAGA_DB_PASSWORD:?Defina VAGA_DB_PASSWORD no arquivo .env}
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+    volumes:
+      - ./.env:/var/www/html/.env
+      - storage_data:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
-      interval: 30s
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1/up') === false ? 1 : 0);"]
+      interval: 15s
       timeout: 5s
-      retries: 3
-      start_period: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${VAGA_DB_NAME:-vagaio}
+      POSTGRES_USER: ${VAGA_DB_USER:-vagaio}
+      POSTGRES_PASSWORD: ${VAGA_DB_PASSWORD:?Defina VAGA_DB_PASSWORD no arquivo .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${VAGA_DB_USER:-vagaio} -d ${VAGA_DB_NAME:-vagaio}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  storage_data:

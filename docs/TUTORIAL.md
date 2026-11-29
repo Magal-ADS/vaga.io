@@ -1,4 +1,6 @@
-# Tutorial de uso do Vaga.io
+# Tutorial do protótipo estático do Vaga.io
+
+Este tutorial descreve o protótipo em `index.html`. A nova aplicação Laravel está em desenvolvimento e ainda não oferece esses fluxos na interface.
 
 [Assista à demonstração gravada](./demonstracao.webm). O vídeo dura cerca de 1 minuto e 42 segundos, tem legendas na tela e mostra os principais fluxos de participante e administração. É uma gravação do protótipo local, sem narração por voz.
 

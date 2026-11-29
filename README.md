@@ -1,56 +1,75 @@
-# Plataforma de eventos e excursões
+# Vaga.io
 
-Protótipo web para divulgar eventos e excursões da comunidade, reservar vagas e acompanhar inscrições. A aplicação inteira está em um único arquivo [`index.html`](index.html), com HTML, CSS e JavaScript puro. Não precisa de build, backend ou banco de dados.
+SaaS de gestão de eventos e inscrições para organizações. A aplicação está sendo reconstruída em Laravel 13, Blade, Tailwind CSS e Alpine.js. A interface usa português do Brasil e o nome exibido vem de `APP_NAME`.
 
-Veja o [tutorial de uso e a demonstração gravada](docs/TUTORIAL.md).
+O acompanhamento das sprints fica em [gestao/STATUS.md](gestao/STATUS.md) e [gestao/PLANO.md](gestao/PLANO.md). Os requisitos de origem estão em [CONSTRUCAO.md](CONSTRUCAO.md).
 
-O planejamento da evolução para Laravel fica em [`gestao/STATUS.md`](gestao/STATUS.md) e [`gestao/PLANO.md`](gestao/PLANO.md). O histórico de cada atualização fica em [`gestao/atualizacoes/`](gestao/atualizacoes/); os requisitos de origem estão em [`CONSTRUCAO.md`](CONSTRUCAO.md).
+## Estado atual
 
-## O que já funciona
+As atualizações 01 e 02 criam a fundação Laravel e a modelagem: aplicação servida por Docker Compose, PostgreSQL, migrations, isolamento por organização, factories e seeders. A página inicial é provisória. Inscrição pública, login administrativo, pagamentos manuais e PWA serão implementados nas próximas etapas do plano.
 
-- Catálogo público de eventos, com busca, filtro por categoria, detalhes, vagas e preços.
-- Cadastro e login de demonstração para participantes. A conta é necessária apenas para reservar uma vaga.
-- Reservas, cancelamento e consulta em **Minhas inscrições**.
-- Painel administrativo com indicadores, criação, edição e exclusão de eventos, inscrições manuais, controle de pagamento e exportação CSV.
-- Dados fictícios iniciais e persistência local no navegador.
-- Interface responsiva em português do Brasil.
+O [protótipo estático anterior](index.html) e seu [tutorial com vídeo](docs/TUTORIAL.md) permanecem como referência visual e funcional. Ele usa dados no navegador e não compartilha dados com o Laravel.
 
-Pagamento online, envio de confirmações, upload de imagens, recuperação de senha, gestão de administradores e relatórios financeiros avançados aparecem na interface como funcionalidades **Em breve**.
+## Executar com Docker Compose
 
-## Executar
-
-Abra o arquivo `index.html` diretamente no navegador. A fonte do Google Fonts precisa de internet; se estiver indisponível, a página usa fontes alternativas.
-
-Para servir o protótipo atual com Docker Compose:
+Requisitos: Docker e Docker Compose.
 
 ```bash
+cp .env.example .env
 docker compose up --build -d
+docker compose exec app php artisan migrate --seed
 ```
 
-Depois, acesse `http://localhost:8082`. Para usar outra porta, execute `VAGA_PORT=8084 docker compose up --build -d`. Para parar: `docker compose down`.
+Acesse `http://localhost:8082`. O primeiro início gera `APP_KEY` no `.env` local. O PostgreSQL e os arquivos privados ficam em volumes Docker. Para mudar a porta, edite `VAGA_PORT` no `.env`. Para parar sem apagar os dados: `docker compose down`.
 
-Este Compose serve o protótipo estático. Na atualização Laravel, `Dockerfile` e `docker-compose.yml` serão adaptados para executar a aplicação e seu banco de dados.
+O banco do Compose é PostgreSQL 17. Altere `VAGA_DB_PASSWORD` no `.env` antes de disponibilizar a aplicação fora da máquina local. O banco não publica porta no host.
 
-## Contas de demonstração
+## Executar localmente
 
-| Perfil | E-mail | Senha |
-| --- | --- | --- |
-| Administradora | `admin@excursoes.com` | `admin123` |
-| Participante | `maria@email.com` | `maria123` |
+Requisitos: PHP 8.3+, Composer, Node.js e extensão SQLite para PHP.
 
-Outros participantes de exemplo estão no objeto `USERS`. Novas contas criadas pelo formulário ficam salvas somente no navegador usado para o cadastro.
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed
+npm ci
+npm run build
+php artisan storage:link
+php artisan serve
+```
 
-## Personalização
+Para desenvolvimento do CSS e JavaScript, execute `npm run dev` em outro terminal. O teste local usa SQLite; o Compose sobrescreve a conexão para PostgreSQL.
 
-No início do script de `index.html`, edite:
+## Dados de demonstração
 
-- `CONFIG.APP_NAME` e `CONFIG.TAGLINE` para o nome e a descrição curta.
-- `CONFIG.COLORS` para as cores principais.
-- `USERS` para as contas de demonstração.
-- `SEED_DATA` para os seis eventos e as inscrições iniciais.
+O seeder cria a organização **Grupo de Oração Bom Pastor – RCC**, o evento **Retiro de Carnaval 2027** (05 a 09/02/2027), duas janelas de pagamento, seis tamanhos de camiseta, 25 inscrições fictícias, pagamentos variados, isenções, pedidos de camiseta, dois patrocinadores e avatares genéricos privados.
 
-O painel administrativo oferece **Restaurar dados de demonstração** para repor os eventos e inscrições iniciais.
+As três contas administrativas iniciais são:
 
-## Limites do protótipo
+| Papel | E-mail |
+| --- | --- |
+| Owner | `owner@bompastor.test` |
+| Admin | `admin1@bompastor.test` |
+| Admin | `admin2@bompastor.test` |
 
-Eventos, inscrições e contas criadas ficam em `localStorage`; a sessão fica em `sessionStorage`. Os dados não são compartilhados entre navegadores ou dispositivos. A autenticação é apenas demonstrativa e guarda credenciais no navegador. Antes de usar em produção, é necessário implementar backend, autenticação segura e integração de pagamentos.
+A senha de desenvolvimento é `desenvolvimento123`, configurável por `SEED_ADMIN_PASSWORD`. Não use essa senha em produção. O login administrativo será criado na atualização 03.
+
+## Estrutura
+
+- `app/Models`, `app/Enums` e `app/Support`: entidades, estados e contexto da organização.
+- `database/migrations`, `database/factories` e `database/seeders`: esquema e dados iniciais.
+- `resources/views`, `resources/css` e `resources/js`: Blade, Tailwind e Alpine.
+- `docker-compose.yml`, `Dockerfile` e `docker/`: execução em contêineres.
+- `gestao/`: estado, plano e histórico das atualizações.
+
+Para adicionar outra organização, use os models ou um seeder com `Organization::create(...)` e defina o contexto com `app(TenantContext::class)->set($organization)` antes de criar eventos e inscrições. Não há tela administrativa para isso ainda. O isolamento entre organizações exige contexto ativo; sem ele, os models da organização não retornam registros.
+
+## Verificar
+
+```bash
+php artisan test
+npm run build
+docker compose ps
+```

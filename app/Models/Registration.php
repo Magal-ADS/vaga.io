@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\RegistrationStatus;
+use App\Models\Concerns\BelongsToOrganization;
+use Database\Factories\RegistrationFactory;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Registration extends Model
+{
+    /** @use HasFactory<RegistrationFactory> */
+    use BelongsToOrganization, HasFactory, SoftDeletes;
+
+    protected $guarded = ['id'];
+
+    protected function casts(): array
+    {
+        return [
+            'birth_date' => 'date',
+            'allergy' => 'encrypted',
+            'dietary_restriction' => 'encrypted',
+            'likes_dancing' => 'boolean',
+            'likes_games' => 'boolean',
+            'sings' => 'boolean',
+            'dances' => 'boolean',
+            'previous_retreat' => 'boolean',
+            'authorizes_image' => 'boolean',
+            'guardians_consent' => 'boolean',
+            'privacy_accepted_at' => 'datetime',
+            'joined_group' => 'boolean',
+            'status' => RegistrationStatus::class,
+        ];
+    }
+
+    protected function age(): Attribute
+    {
+        return Attribute::get(fn (): int => $this->birth_date->age);
+    }
+
+    public function event(): BelongsTo
+    {
+        return $this->belongsTo(Event::class);
+    }
+
+    public function photos(): HasMany
+    {
+        return $this->hasMany(RegistrationPhoto::class);
+    }
+
+    public function payments(): MorphMany
+    {
+        return $this->morphMany(Payment::class, 'payable');
+    }
+
+    public function shirtOrders(): HasMany
+    {
+        return $this->hasMany(ShirtOrder::class);
+    }
+
+    public function exemptions(): HasMany
+    {
+        return $this->hasMany(Exemption::class);
+    }
+}
