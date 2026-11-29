@@ -4,17 +4,15 @@ Atualizado em: 2026-11-29
 
 ## Última entrega concluída
 
-**Atualização 00A — Preparação da gestão e execução Docker do protótipo.** Registro: [000a-preparacao-e-docker.md](atualizacoes/000a-preparacao-e-docker.md). Implementação no commit `b11cc74`.
+**Atualizações 01 e 02 — Fundação Laravel e modelagem.** Concluídas em 2026-11-29 após aceite do usuário. Registros: [001 — Fundação Laravel](atualizacoes/001-fundacao-laravel.md) e [002 — Modelagem e isolamento](atualizacoes/002-modelagem-e-isolamento.md). Implementação no commit `a42c367`.
 
 ## Próxima atualização
 
-**Atualizações 01 e 02 — Em revisão.** A fundação Laravel e a modelagem foram implementadas e verificadas. Consulte os registros [001](atualizacoes/001-fundacao-laravel.md) e [002](atualizacoes/002-modelagem-e-isolamento.md). Aguarde a confirmação do usuário para marcá-las como concluídas e riscar o plano.
-
-**Depois da confirmação:** atualização 03 — acesso administrativo.
+**Atualização 03 — Acesso administrativo.** Implementar login somente para administradores, papéis `owner` e `admin`, resolução da organização no acesso, Policies e testes de autorização e isolamento. Antes de implementar, consultar as seções **Stack e arquitetura** e **Painel administrativo (login)** de `CONSTRUCAO.md`.
 
 ## Em andamento
 
-Atualizações 01 e 02 implementadas, aguardando revisão do usuário. O [plano de execução](PLANO.md) mantém ambas sem riscar até a confirmação.
+Nenhuma atualização iniciada. O [plano de execução](PLANO.md) indica a próxima etapa.
 
 ## Como manter este arquivo
 

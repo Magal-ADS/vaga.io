@@ -1,7 +1,8 @@
 # Atualização 02 — Modelagem e isolamento por organização
 
-Status: Implementada, aguardando confirmação do usuário
+Status: Concluída
 Data do trabalho: 2026-11-29
+Data do aceite: 2026-11-29
 Commit da implementação: `a42c367`
 
 ## Objetivo
@@ -28,9 +29,9 @@ Criar o esquema de dados do SaaS e os dados fictícios do primeiro cliente, com 
 - `docker compose exec app php artisan migrate:fresh --seed` passou em PostgreSQL.
 - Contagens no PostgreSQL: 1 organização, 3 usuários, 1 evento, 25 inscrições, 34 pagamentos, 9 pedidos de camiseta e 2 patrocinadores.
 
-## Pendências desta etapa
+## Limites e trabalho posterior
 
-Revisão e confirmação do usuário. Os fluxos de login, inscrição, pagamentos e auditoria operacional dependem das etapas seguintes do plano.
+Os fluxos de login, inscrição, pagamentos e auditoria operacional dependem das etapas seguintes do plano.
 
 ## Próxima atualização
 

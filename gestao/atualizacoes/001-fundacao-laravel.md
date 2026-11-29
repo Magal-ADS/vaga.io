@@ -1,7 +1,8 @@
 # Atualização 01 — Fundação Laravel
 
-Status: Implementada, aguardando confirmação do usuário
+Status: Concluída
 Data do trabalho: 2026-11-29
+Data do aceite: 2026-11-29
 Commit da implementação: `a42c367`
 
 ## Objetivo
@@ -28,10 +29,10 @@ Criar a base Laravel da aplicação, com interface Blade, Tailwind CSS e Alpine.
 - Página, rota `/up` e favicon responderam HTTP 200 em `http://localhost:8082`.
 - A imagem foi reconstruída após excluir dados privados do contexto; o arquivo de exemplo no disco privado não é servido pela rota pública.
 
-## Pendências desta etapa
+## Limites e trabalho posterior
 
-Revisão e confirmação do usuário. A página inicial é provisória; a landing do evento será implementada na atualização 04.
+A página inicial é provisória; a landing do evento será implementada na atualização 04.
 
 ## Próxima atualização
 
-Atualização 02 — Dados e isolamento por organização, implementada em paralelo para revisão.
+Atualização 03 — Acesso administrativo. A atualização 02 foi concluída no mesmo ciclo.
