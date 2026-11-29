@@ -91,6 +91,6 @@ Onde houver botão ou tela dessas funções, exiba um selo "Em breve" e uma mens
 
 ## Entregáveis
 - Projeto Laravel completo, rodando com `composer install`, `npm install`, `php artisan migrate --seed`, `php artisan storage:link`, `npm run build`.
-- O sistema deve rodar em uma imagem Docker. Manter `Dockerfile` e `docker.yml` (Docker Compose) funcionais e documentar os comandos para construir a imagem e iniciar a aplicação. Na implementação Laravel, incluir os serviços necessários para a aplicação e o banco de dados, sem credenciais fixas na imagem.
+- O sistema deve rodar via Docker Compose, seguindo o padrão `docker-compose.yml` dos outros projetos. Manter `Dockerfile` e `docker-compose.yml` funcionais e documentar os comandos para construir a imagem e iniciar a aplicação. Na implementação Laravel, incluir os serviços necessários para a aplicação e o banco de dados, sem credenciais fixas na imagem.
 - README com: requisitos, instalação, credenciais de desenvolvimento, estrutura de pastas MVC, como adicionar um novo evento/organização, como instalar o PWA e o que ficou marcado como "não desenvolvido".
 - Rode os testes e corrija erros antes de entregar.

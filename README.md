@@ -24,12 +24,12 @@ Abra o arquivo `index.html` diretamente no navegador. A fonte do Google Fonts pr
 Para servir o protótipo atual com Docker Compose:
 
 ```bash
-docker compose -f docker.yml up --build -d
+docker compose up --build -d
 ```
 
-Depois, acesse `http://localhost:8082`. Para usar outra porta, execute `VAGA_PORT=8084 docker compose -f docker.yml up --build -d`. Para parar: `docker compose -f docker.yml down`.
+Depois, acesse `http://localhost:8082`. Para usar outra porta, execute `VAGA_PORT=8084 docker compose up --build -d`. Para parar: `docker compose down`.
 
-Este contêiner serve o protótipo estático. Na atualização Laravel, `Dockerfile` e `docker.yml` serão adaptados para executar a aplicação e seu banco de dados.
+Este Compose serve o protótipo estático. Na atualização Laravel, `Dockerfile` e `docker-compose.yml` serão adaptados para executar a aplicação e seu banco de dados.
 
 ## Contas de demonstração
 

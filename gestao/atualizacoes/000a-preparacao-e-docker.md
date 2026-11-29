@@ -34,3 +34,7 @@ A porta `8081` já era usada por outro contêiner local; a configuração padrã
 ## Próxima atualização
 
 Atualização 01 — Fundação Laravel.
+
+## Correção posterior (2026-11-29)
+
+O usuário definiu que o arquivo deve seguir o padrão dos demais projetos. `docker.yml` foi renomeado para `docker-compose.yml`; os comandos atuais são `docker compose up --build -d` e `docker compose down`. As verificações acima registram os comandos usados antes desta correção. Com o novo nome, `docker compose config --services` e `docker compose up --build -d` passaram; página e favicon responderam HTTP 200 e o contêiner ficou `healthy`.

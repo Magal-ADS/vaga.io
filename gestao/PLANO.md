@@ -9,7 +9,7 @@ Fonte de requisitos: [`CONSTRUCAO.md`](../CONSTRUCAO.md). Este plano organiza o 
 
 ## Sequência de desenvolvimento
 
-- [ ] **01. Fundação Laravel** — Criar a aplicação Laravel com PHP 8.3+, Blade, Tailwind CSS, Alpine.js e Vite; configurar ambiente local, SQLite de desenvolvimento e documentação de execução. Adaptar `Dockerfile` e `docker.yml` para que a aplicação Laravel rode em imagem Docker com os serviços necessários. Referência: **Stack e arquitetura**, **Entregáveis**.
+- [ ] **01. Fundação Laravel** — Criar a aplicação Laravel com PHP 8.3+, Blade, Tailwind CSS, Alpine.js e Vite; configurar ambiente local, SQLite de desenvolvimento e documentação de execução. Adaptar `Dockerfile` e `docker-compose.yml` para que a aplicação Laravel rode via Docker Compose com os serviços necessários. Referência: **Stack e arquitetura**, **Entregáveis**.
 - [ ] **02. Dados e isolamento por organização** — Criar migrations, models, relacionamentos, enums, escopos por `organization_id`, factories e seeders. Incluir as entidades do escopo atual e dados fictícios do primeiro cliente/evento. Referência: **Modelagem (migrations)**, **Seeders**.
 - [ ] **03. Acesso administrativo** — Implementar login de administradores, papéis `owner`/`admin`, autorização por Policies e testes de isolamento entre organizações. Referência: **Stack e arquitetura**, **Painel administrativo (login)**.
 - [ ] **04. Evento público** — Implementar landing pública do evento com dados do banco, programação, valores e navegação para inscrição. Referência: **Área pública (sem login)**, **Design**.
