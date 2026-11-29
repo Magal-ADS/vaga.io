@@ -2,9 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Enums\PaymentStatus;
 use App\Enums\UserRole;
 use App\Models\Event;
 use App\Models\Organization;
+use App\Models\Registration;
 use App\Models\User;
 use App\Support\TenantContext;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -104,6 +106,33 @@ class AdminAuthenticationTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_admin_pages_have_working_links_and_hide_other_organizations_records(): void
+    {
+        $first = Organization::factory()->create();
+        $second = Organization::factory()->create();
+        $context = app(TenantContext::class);
+
+        $context->set($first);
+        $owner = User::factory()->create(['role' => UserRole::Owner]);
+        $event = Event::factory()->create(['title' => 'Evento autorizado', 'is_demo' => true]);
+        $registration = Registration::factory()->create(['event_id' => $event->id, 'full_name' => 'Participante visível', 'is_demo' => true]);
+        $registration->payments()->create(['type' => 'registration', 'amount' => 110, 'status' => PaymentStatus::Paid]);
+
+        $context->set($second);
+        $otherEvent = Event::factory()->create(['title' => 'Evento de outra organização']);
+        $otherRegistration = Registration::factory()->create(['event_id' => $otherEvent->id, 'full_name' => 'Participante oculto']);
+        $context->clear();
+
+        $this->actingAs($owner)->withSession(['admin_organization_id' => $first->id]);
+        $this->get(route('admin.dashboard'))->assertOk()->assertSee('Dados de demonstração nesta base')->assertSee(route('admin.events.index'))->assertSee(route('admin.registrations.index'));
+        $this->get(route('admin.events.index'))->assertOk()->assertSee('Evento autorizado')->assertDontSee('Evento de outra organização');
+        $this->get(route('admin.events.show', $event))->assertOk()->assertSee('Ver inscrições (1)');
+        $this->get(route('admin.events.show', $otherEvent))->assertNotFound();
+        $this->get(route('admin.registrations.index', ['payment_status' => 'paid']))->assertOk()->assertSee('Participante visível')->assertDontSee('Participante oculto');
+        $this->get(route('admin.registrations.show', $registration))->assertOk()->assertSee('Participante visível');
+        $this->get(route('admin.registrations.show', $otherRegistration))->assertNotFound();
+    }
+
     public function test_policies_allow_only_the_active_organizations_records(): void
     {
         $first = Organization::factory()->create();
@@ -137,5 +166,7 @@ class AdminAuthenticationTest extends TestCase
 
         $this->assertSame('dono@example.test', $owner->email);
         $this->assertTrue(Hash::check('senha-configurada', $owner->password));
+        $this->assertSame(1, Event::query()->where('is_demo', true)->count());
+        $this->assertSame(25, Registration::query()->where('is_demo', true)->count());
     }
 }

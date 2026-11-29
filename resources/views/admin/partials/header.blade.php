@@ -1,0 +1,17 @@
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="{{ route('admin.dashboard') }}" class="brand">
+            <span class="brand-mark" aria-hidden="true">✦</span>
+            <span><span class="brand-name">{{ config('app.name') }}</span><span class="brand-sub">Eventos &amp; excursões</span></span>
+        </a>
+        <div class="header-actions">
+            <nav class="nav-links" aria-label="Navegação administrativa">
+                <a href="{{ route('admin.dashboard') }}" class="nav-btn {{ $active === 'dashboard' ? 'active' : '' }}">Visão geral</a>
+                <a href="{{ route('admin.events.index') }}" class="nav-btn {{ $active === 'events' ? 'active' : '' }}">Eventos</a>
+                <a href="{{ route('admin.registrations.index') }}" class="nav-btn {{ $active === 'registrations' ? 'active' : '' }}">Inscrições</a>
+            </nav>
+            <span class="user-chip">Olá, {{ Str::before(auth()->user()->name, ' ') }}</span>
+            <form action="{{ route('admin.logout') }}" method="post">@csrf<button class="btn btn-outline btn-sm" type="submit">Sair</button></form>
+        </div>
+    </div>
+</header>

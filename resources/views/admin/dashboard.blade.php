@@ -3,43 +3,32 @@
 @section('title', 'Painel administrativo — ' . config('app.name'))
 
 @section('content')
-    <header class="site-header">
-        <div class="container header-inner">
-            <a href="{{ route('admin.dashboard') }}" class="brand">
-                <span class="brand-mark" aria-hidden="true">✦</span>
-                <span><span class="brand-name">{{ config('app.name') }}</span><span class="brand-sub">Eventos &amp; excursões</span></span>
-            </a>
-            <div class="header-actions">
-                <nav class="nav-links" aria-label="Navegação principal">
-                    <a href="{{ route('admin.dashboard') }}" class="nav-btn active">Visão geral</a>
-                    <a href="#admin-events" class="nav-btn">Eventos</a>
-                </nav>
-                <span class="user-chip">Olá, {{ Str::before(auth()->user()->name, ' ') }}</span>
-                <form action="{{ route('admin.logout') }}" method="post">@csrf<button class="btn btn-outline btn-sm" type="submit">Sair</button></form>
-            </div>
-        </div>
-    </header>
+    @include('admin.partials.header', ['active' => 'dashboard'])
     <main class="main container">
         <div class="section-heading">
             <div><span class="eyebrow">Painel administrativo</span><h2>Olá, {{ Str::before(auth()->user()->name, ' ') }}!</h2><p class="muted">Acompanhe sua comunidade e organize os próximos encontros.</p></div>
         </div>
+        @if ($demoEventCount || $demoRegistrationCount)
+            <div class="demo-notice" role="note"><strong>Dados de demonstração nesta base</strong><p>Há {{ $demoEventCount }} evento(s) e {{ $demoRegistrationCount }} inscrição(ões) fictícios. Os totais abaixo incluem esses registros de teste.</p></div>
+        @endif
         <div class="stat-grid">
             @foreach ([
-                ['Total de eventos', $events->count()],
-                ['Total de inscritos', $registrationCount],
-                ['Pagamentos confirmados', $paidCount],
-                ['Pagamentos pendentes', $pendingCount],
-                ['Isentos', $exemptCount],
-            ] as [$label, $value])
-                <div class="stat-card"><span class="stat-label">{{ $label }}</span><strong>{{ $value }}</strong></div>
+                ['Total de eventos', $events->count(), route('admin.events.index')],
+                ['Total de inscritos', $registrationCount, route('admin.registrations.index')],
+                ['Pagamentos confirmados', $paidCount, route('admin.registrations.index', ['payment_status' => 'paid'])],
+                ['Pagamentos pendentes', $pendingCount, route('admin.registrations.index', ['payment_status' => 'unpaid'])],
+                ['Isentos', $exemptCount, route('admin.registrations.index', ['payment_status' => 'exempt'])],
+            ] as [$label, $value, $url])
+                <a class="stat-card stat-link" href="{{ $url }}"><span class="stat-label">{{ $label }}</span><strong>{{ $value }}</strong><span class="small">Ver detalhes →</span></a>
             @endforeach
         </div>
         <section id="admin-events">
-            <div class="section-heading"><div><span class="eyebrow">Acompanhe de perto</span><h2>Próximos eventos</h2></div></div>
+            <div class="section-heading"><div><span class="eyebrow">Acompanhe de perto</span><h2>Próximos eventos</h2></div><a class="btn btn-outline btn-sm" href="{{ route('admin.events.index') }}">Ver todos</a></div>
             <div class="admin-events">
                 @forelse ($events as $event)
                     <article class="admin-event">
-                        <div><h3>{{ $event->title }}</h3><div class="meta"><span>📅 {{ $event->starts_on->format('d/m/Y') }}</span><span>📍 {{ $event->location }}</span><span>{{ $event->registrations_count }} inscritos</span></div></div>
+                        <div><h3>{{ $event->title }} @if ($event->is_demo)<span class="soon">Demonstração</span>@endif</h3><div class="meta"><span>📅 {{ $event->starts_on->format('d/m/Y') }}</span><span>📍 {{ $event->location }}</span><span>{{ $event->registrations_count }} inscritos</span></div></div>
+                        <a href="{{ route('admin.events.show', $event) }}" class="btn btn-outline btn-sm">Ver evento →</a>
                     </article>
                 @empty
                     <div class="empty-state"><div class="empty-icon" aria-hidden="true">📅</div><h3>Nenhum evento cadastrado</h3><p>Os eventos da sua organização aparecerão aqui.</p></div>

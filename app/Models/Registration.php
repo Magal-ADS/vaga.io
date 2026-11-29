@@ -35,6 +35,7 @@ class Registration extends Model
             'guardians_consent' => 'boolean',
             'privacy_accepted_at' => 'datetime',
             'joined_group' => 'boolean',
+            'is_demo' => 'boolean',
             'status' => RegistrationStatus::class,
         ];
     }

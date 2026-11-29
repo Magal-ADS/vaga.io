@@ -29,6 +29,7 @@ class Event extends Model
             'payment_methods' => 'array',
             'status' => EventStatus::class,
             'registrations_open' => 'boolean',
+            'is_demo' => 'boolean',
         ];
     }
 

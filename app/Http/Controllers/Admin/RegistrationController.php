@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Enums\PaymentStatus;
+use App\Http\Controllers\Controller;
+use App\Models\Event;
+use App\Models\Registration;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
+
+class RegistrationController extends Controller
+{
+    public function index(Request $request): View
+    {
+        Gate::authorize('viewAny', Registration::class);
+
+        $eventId = $request->integer('event');
+        $status = $request->query('payment_status');
+        $validStatuses = array_column(PaymentStatus::cases(), 'value');
+
+        if ($eventId && ! Event::query()->whereKey($eventId)->exists()) {
+            abort(404);
+        }
+
+        if ($status !== null && ! in_array($status, $validStatuses, true)) {
+            abort(404);
+        }
+
+        $registrations = Registration::query()
+            ->with(['event', 'payments' => fn ($query) => $query->where('type', 'registration')->latest()])
+            ->when($eventId, fn ($query) => $query->where('event_id', $eventId))
+            ->when($status, fn ($query) => $query->whereHas('payments', fn ($payments) => $payments->where('type', 'registration')->where('status', $status)))
+            ->orderByDesc('created_at')
+            ->paginate(20)
+            ->withQueryString();
+
+        return view('admin.registrations.index', [
+            'registrations' => $registrations,
+            'events' => Event::query()->orderBy('starts_on')->get(),
+            'eventId' => $eventId,
+            'paymentStatus' => $status,
+        ]);
+    }
+
+    public function show(int $registration): View
+    {
+        $record = Registration::query()
+            ->with(['event', 'payments' => fn ($query) => $query->where('type', 'registration')->latest()])
+            ->findOrFail($registration);
+        Gate::authorize('view', $record);
+
+        return view('admin.registrations.show', ['registration' => $record]);
+    }
+}

@@ -8,13 +8,13 @@ Atualizado em: 2026-11-29
 
 ## Próxima atualização
 
-**Atualização 03 — Acesso administrativo, em revisão.** Login, painel inicial, resolução da organização, Policies e testes foram implementados. A correção visual solicitada alinhou início, login e painel ao HTML de demonstração; a página inicial agora mostra eventos publicados do banco. Registro: [003 — Acesso administrativo](atualizacoes/003-acesso-administrativo.md). Aguardar o aceite do usuário para riscar a etapa no plano.
+**Atualização 03 — Acesso administrativo, em revisão.** Login, painel inicial, resolução da organização, Policies e testes foram implementados. A correção visual alinhou início, login e painel ao HTML de demonstração. Após teste do usuário, o painel passou a identificar dados fictícios e a navegar para listas e detalhes de eventos e inscrições. Registro: [003 — Acesso administrativo](atualizacoes/003-acesso-administrativo.md). Aguardar o aceite do usuário para riscar a etapa no plano.
 
 **Depois do aceite:** atualização 04 — evento público.
 
 ## Em andamento
 
-Atualização 03 implementada e visual corrigido, aguardando revisão do usuário. A atualização 04 foi iniciada apenas na listagem pública; landing em `/e/{slug}` e inscrição continuam pendentes. O [plano de execução](PLANO.md) mantém a etapa 03 sem riscar até a confirmação.
+Atualização 03 implementada, com navegação administrativa de consulta, aguardando revisão do usuário. A atualização 04 foi iniciada apenas na listagem pública; landing em `/e/{slug}` e inscrição continuam pendentes. Edição de eventos, inscrições e pagamentos permanece na atualização 07. O [plano de execução](PLANO.md) mantém a etapa 03 sem riscar até a confirmação.
 
 ## Como manter este arquivo
 

@@ -69,6 +69,7 @@ class DatabaseSeeder extends Seeder
         $event = Event::updateOrCreate(['slug' => 'retiro-de-carnaval-2027'], [
             'title' => 'Retiro de Carnaval 2027',
             'category' => 'Retiro',
+            'is_demo' => true,
             'description' => 'Dias de oração, convivência, música e partilha para jovens e famílias da comunidade.',
             'starts_on' => '2027-02-05',
             'ends_on' => '2027-02-09',
@@ -129,6 +130,7 @@ class DatabaseSeeder extends Seeder
             $factory = $minor ? Registration::factory()->minor() : Registration::factory();
             $registration = $factory->create([
                 'event_id' => $event->id,
+                'is_demo' => true,
                 'allergy' => $index % 6 === 0 ? 'Poeira' : null,
                 'dietary_restriction' => $index % 7 === 0 ? 'Sem lactose' : null,
                 'joined_group' => $index % 3 === 0,

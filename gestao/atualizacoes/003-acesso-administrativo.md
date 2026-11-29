@@ -42,3 +42,11 @@ Atualização 04 — Evento público.
 O usuário pediu que a interface seguisse o HTML de demonstração. A página inicial, o login administrativo e o painel foram adaptados às classes e ao CSS do protótipo, mantendo autenticação e dados reais do Laravel. A listagem pública usa eventos publicados da organização ativa, com busca, filtro por categoria e detalhes em modal. Foi acrescentada a categoria aos eventos para reproduzir os cards do protótipo. O botão de inscrição permanece indisponível até a atualização 05; a landing individual `/e/{slug}` segue pendente na atualização 04.
 
 Verificações: 13 testes e 63 asserções passaram; build Vite e imagem Docker concluídos; migração e seeder aplicados no PostgreSQL do Compose; páginas inicial e de login retornaram HTTP 200 e foram conferidas visualmente em desktop e celular.
+
+## Correção após teste do painel
+
+O usuário observou que os totais do painel eram fictícios e que a navegação não abria outras telas. O seeder realmente havia criado um evento e 25 inscrições de demonstração. Esses registros receberam marcação explícita, e o painel agora informa quantos dados de exemplo estão incluídos nos totais. Os indicadores, o menu e os eventos levam a listas e detalhes reais do banco, protegidos por autenticação, Policies e escopo da organização. As listas de inscrições aceitam filtros de evento e situação do pagamento.
+
+Esta entrega adiciona consulta administrativa para facilitar a revisão; criação, edição, pagamento e demais ações operacionais continuam nas atualizações 06 e 07. A etapa 03 permanece em revisão até o aceite do usuário.
+
+Verificações: 14 testes e 81 asserções passaram, incluindo navegação e isolamento entre organizações; migração de marcação aplicada no PostgreSQL; conferidos 1 evento e 25 inscrições de demonstração.
