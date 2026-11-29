@@ -5,6 +5,7 @@ Fonte de requisitos: [`CONSTRUCAO.md`](../CONSTRUCAO.md). Este plano organiza o 
 ## Marco existente
 
 - [x] ~~00. Registrar o protótipo estático atual como ponto de partida.~~ [Histórico](atualizacoes/000-prototipo-estatico.md)
+- [x] ~~00A. Criar rotina de gestão, registrar o escopo Docker e disponibilizar o protótipo atual com Docker Compose.~~ [Histórico](atualizacoes/000a-preparacao-e-docker.md)
 
 ## Sequência de desenvolvimento
 

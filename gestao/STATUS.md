@@ -4,11 +4,11 @@ Atualizado em: 2026-11-29
 
 ## Última entrega concluída
 
-**Atualização 00 — Protótipo estático existente.** Registro: [000-prototipo-estatico.md](atualizacoes/000-prototipo-estatico.md). Código identificado no commit `307c5b2`.
+**Atualização 00A — Preparação da gestão e execução Docker do protótipo.** Registro: [000a-preparacao-e-docker.md](atualizacoes/000a-preparacao-e-docker.md). Implementação no commit `b11cc74`.
 
 ## Próxima atualização
 
-**Atualização 01 — Fundação Laravel.** Criar a aplicação Laravel e preparar Blade, Tailwind, Alpine.js, Vite, ambiente local e instruções de execução. Antes de implementar, consultar em `CONSTRUCAO.md` as seções **Stack e arquitetura** e **Entregáveis** pertinentes a essa etapa.
+**Atualização 01 — Fundação Laravel.** Criar a aplicação Laravel e preparar Blade, Tailwind, Alpine.js, Vite, ambiente local e instruções de execução. Adaptar a imagem Docker e o Compose para servir a aplicação Laravel com os serviços necessários. Antes de implementar, consultar em `CONSTRUCAO.md` as seções **Stack e arquitetura** e **Entregáveis** pertinentes a essa etapa.
 
 ## Em andamento
 
