@@ -70,7 +70,7 @@ class DatabaseSeeder extends Seeder
             'title' => 'Retiro de Carnaval 2027',
             'category' => 'Retiro',
             'is_demo' => true,
-            'description' => 'Dias de oração, convivência, música e partilha para jovens e famílias da comunidade.',
+            'description' => 'Dias de oração, convivência, música e partilha para jovens e famílias da comunidade. A inscrição inclui o kit de participação.',
             'starts_on' => '2027-02-05',
             'ends_on' => '2027-02-09',
             'location' => 'Escola Norival Mendes, Monte Alto – SP',

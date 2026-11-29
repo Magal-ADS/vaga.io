@@ -8,11 +8,11 @@ Atualizado em: 2026-11-29
 
 ## Próxima atualização
 
-**Atualização 04 — Evento público.** A listagem inicial já mostra eventos publicados do banco. Faltam a landing individual em `/e/{slug}`, programação e informações completas, além da navegação para a futura inscrição. Referência: [plano de execução](PLANO.md).
+**Atualização 04 — Evento público, em revisão.** Landing individual em `/e/{slug}`, programação, valores, prazos e navegação para a futura inscrição implementados. A página depende dos dados cadastrados; arte oficial e convite do WhatsApp não existem no evento de demonstração. Registro: [004 — Evento público](atualizacoes/004-evento-publico.md). Aguardar o aceite do usuário antes de riscar a etapa no plano.
 
 ## Em andamento
 
-Nenhuma atualização aberta após o aceite da 03. A atualização 04 foi iniciada apenas na listagem pública. Inscrição pública e edição de eventos, inscrições e pagamentos permanecem nas etapas seguintes.
+Atualização 04 implementada, aguardando revisão do usuário. A rota curta `/e/{slug}` serve a primeira organização ativa; outras organizações usam `/o/{organizacao}/e/{slug}`. Inscrição pública e edição de eventos, inscrições e pagamentos permanecem nas etapas seguintes.
 
 ## Como manter este arquivo
 

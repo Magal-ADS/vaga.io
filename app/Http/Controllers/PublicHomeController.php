@@ -10,9 +10,12 @@ use Illuminate\View\View;
 
 class PublicHomeController extends Controller
 {
-    public function __invoke(): View
+    public function __invoke(?string $organizationSlug = null): View
     {
-        $organization = Organization::query()->where('active', true)->orderBy('id')->first();
+        $organizations = Organization::query()->where('active', true);
+        $organization = $organizationSlug
+            ? $organizations->where('slug', $organizationSlug)->firstOrFail()
+            : $organizations->orderBy('id')->first();
         $events = collect();
 
         if ($organization) {
@@ -26,6 +29,8 @@ class PublicHomeController extends Controller
 
         return view('home', [
             'organization' => $organization,
+            'organizationSlug' => $organizationSlug,
+            'homeUrl' => $organizationSlug ? route('organizations.home', $organizationSlug) : route('home'),
             'events' => $events,
             'categories' => $events->pluck('category')->filter()->unique()->values(),
         ]);

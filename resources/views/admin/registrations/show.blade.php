@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Inscrição de ' . $registration->full_name . ' — ' . config('app.name'))
+@section('title')Inscrição de {{ $registration->full_name }} — {{ config('app.name') }}@endsection
 
 @section('content')
     @include('admin.partials.header', ['active' => 'registrations'])

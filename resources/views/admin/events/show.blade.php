@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $event->title . ' — ' . config('app.name'))
+@section('title'){{ $event->title }} — {{ config('app.name') }}@endsection
 
 @section('content')
     @include('admin.partials.header', ['active' => 'events'])

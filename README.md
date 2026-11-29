@@ -6,7 +6,7 @@ O acompanhamento das sprints fica em [gestao/STATUS.md](gestao/STATUS.md) e [ges
 
 ## Estado atual
 
-As atualizações 01 e 02 criaram a fundação Laravel e a modelagem: aplicação servida por Docker Compose, PostgreSQL, migrations, isolamento por organização, factories e seeders. A atualização 03 acrescenta o login administrativo e um painel inicial. A página pública ainda é provisória; inscrição pública, operação administrativa completa, pagamentos manuais e PWA serão implementados nas próximas etapas do plano.
+As atualizações 01 a 03 entregaram a fundação Laravel, a modelagem, o login administrativo e as consultas iniciais do painel. A atualização 04 está em revisão: a página pública individual do evento já mostra dados do banco. Inscrição pública, operação administrativa completa, pagamentos manuais e PWA serão implementados nas próximas etapas do plano.
 
 O [protótipo estático anterior](index.html) e seu [tutorial com vídeo](docs/TUTORIAL.md) permanecem como referência visual e funcional. Ele usa dados no navegador e não compartilha dados com o Laravel.
 
@@ -21,6 +21,10 @@ docker compose exec app php artisan migrate --seed
 ```
 
 Acesse `http://localhost:8082`. O primeiro início gera `APP_KEY` no `.env` local. O PostgreSQL e os arquivos privados ficam em volumes Docker. Para mudar a porta, edite `VAGA_PORT` no `.env`. Para parar sem apagar os dados: `docker compose down`.
+
+O evento de demonstração está em `http://localhost:8082/e/retiro-de-carnaval-2027`. A página exibe programação, valores e prazos cadastrados. O caminho **Inscrever-se** leva a um aviso de que o formulário ainda não foi desenvolvido; nenhuma inscrição é criada. O botão do grupo de WhatsApp só abre um convite quando um link válido estiver cadastrado no evento. Arte e logo oficiais são mostrados quando arquivos públicos forem cadastrados; até lá, a página usa uma ilustração decorativa.
+
+Para outras organizações, use `/o/{slug-da-organizacao}` para a lista e `/o/{slug-da-organizacao}/e/{slug-do-evento}` para a landing. Esse endereço mantém os eventos isolados mesmo quando organizações diferentes usam o mesmo slug. `/e/{slug}` continua como atalho para a primeira organização ativa.
 
 O login administrativo fica em `http://localhost:8082/admin/login`. Depois de alterar `SEED_OWNER_EMAIL` ou `SEED_OWNER_PASSWORD_HASH` no `.env`, execute `docker compose exec app php artisan db:seed` para atualizar a conta owner inicial.
 
