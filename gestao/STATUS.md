@@ -1,18 +1,18 @@
 # Estado do projeto
 
-Atualizado em: 2026-11-29
+Atualizado em: 2026-11-30
 
 ## Última entrega concluída
 
-**Atualização 03 — Acesso administrativo.** Concluída em 2026-11-29 após aceite do usuário. Login e isolamento por organização, painel e consultas administrativas entregues; dados fictícios identificados. Registro: [003 — Acesso administrativo](atualizacoes/003-acesso-administrativo.md). Implementação nos commits `9658df3`, `4e283b1` e `e5ce994`.
+**Atualização 06 — Acompanhamento e pagamentos manuais.** Concluída em 2026-11-30 após aceite do usuário. Consulta pública com aviso de pré-inscrição ou vaga garantida, pagamentos e isenções manuais, comprovantes privados, auditoria e anonimização entregues no commit `2f25a1d`. Registro: [006 — Acompanhamento e pagamentos](atualizacoes/006-acompanhamento-pagamentos.md).
 
 ## Próxima atualização
 
-**Atualização 04 — Evento público, em revisão.** Landing individual em `/e/{slug}`, programação, valores, prazos e navegação para a futura inscrição implementados. A página depende dos dados cadastrados; arte oficial e convite do WhatsApp não existem no evento de demonstração. Registro: [004 — Evento público](atualizacoes/004-evento-publico.md). Aguardar o aceite do usuário antes de riscar a etapa no plano.
+**Atualização 07 — Operação administrativa.** Gerir eventos, inscrições e demais ações operacionais do painel, com auditoria das mudanças sensíveis. Referência: [Plano de atualizações](PLANO.md).
 
 ## Em andamento
 
-Atualização 04 implementada, aguardando revisão do usuário. A rota curta `/e/{slug}` serve a primeira organização ativa; outras organizações usam `/o/{organizacao}/e/{slug}`. Inscrição pública e edição de eventos, inscrições e pagamentos permanecem nas etapas seguintes.
+A atualização 06 está encerrada. A atualização 07 ainda não foi iniciada.
 
 ## Como manter este arquivo
 

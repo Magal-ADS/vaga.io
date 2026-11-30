@@ -1,6 +1,6 @@
 # Atualização 04 — Evento público
 
-Status: Implementada, aguardando confirmação do usuário
+Status: Concluída após aceite do usuário em 2026-11-30
 Data do trabalho: 2026-11-29
 
 ## Objetivo
@@ -28,4 +28,8 @@ Abrir uma landing pública para o evento publicado, com os dados da organizaçã
 - Formulário e gravação de inscrições: atualização 05.
 - Arte e logo oficiais e convite real do WhatsApp: precisam ser cadastrados pela organização; o evento de demonstração não tem esses arquivos ou link.
 
-Esta etapa só será marcada como concluída no plano após o aceite do usuário.
+## Aceite e encerramento
+
+O usuário revisou a página em funcionamento e confirmou a conclusão em 2026-11-30. A etapa foi marcada no plano; a próxima é a atualização 05 — inscrição pública.
+
+Referências dos commits: `cf7571f` (landing pública) e `2f25a1d` (integração com a inscrição e o acompanhamento).
