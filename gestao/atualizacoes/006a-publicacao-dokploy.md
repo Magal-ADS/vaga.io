@@ -1,0 +1,35 @@
+# Atualização 06A — Publicação inicial no Dokploy
+
+Status: Preparação local concluída; publicação pendente sob responsabilidade do usuário
+Data do trabalho: 2026-11-30
+
+## Objetivo
+
+Publicar o Laravel no projeto Vaga.io já criado no Dokploy, com PostgreSQL, HTTPS, variáveis de produção e armazenamento persistente para fotos e comprovantes.
+
+## Ponto de partida
+
+- O projeto já existe no Dokploy e atende em `https://vaga.io.magaldev.com.br`, mas ainda mostra uma versão estática antiga.
+- O serviço atual usa a rede interna do Dokploy, não tem variáveis de produção nem volume de arquivos configurados e não possui banco PostgreSQL próprio.
+- O repositório remoto está atrás dos commits locais; a publicação do código depende da configuração do serviço para evitar uma implantação incompleta.
+- O banco local contém um evento, 25 inscrições de demonstração e uma inscrição não demonstrativa. A escolha entre banco novo e migração está pendente com o usuário.
+
+## Preparação
+
+- O Laravel passou a aceitar `TRUSTED_PROXIES`, para reconhecer o HTTPS encerrado pelo Traefik no Dokploy. O valor padrão local confia apenas em `127.0.0.1`.
+- A imagem da aplicação ganhou uma verificação de saúde em `/up`, usada pelo Docker durante a implantação.
+- Suíte local: 31 testes e 303 asserções passaram; Pint, build da imagem Docker e `git diff --check` passaram.
+
+## Arquivos principais
+
+`.env.example`, `bootstrap/app.php`, `Dockerfile`, `gestao/PLANO.md` e `gestao/STATUS.md`.
+
+## Decisão de encerramento da atuação do agente
+
+Em 2026-11-30, o usuário pediu somente o commit da preparação e assumiu o restante da implantação. Nenhuma alteração foi feita no serviço Vaga.io da VPS, no banco ou no repositório remoto.
+
+## Pendências
+
+- O usuário precisa decidir entre banco novo e migração local; o banco local contém 25 inscrições de demonstração e uma não demonstrativa.
+- O usuário precisa enviar os commits ao repositório, configurar PostgreSQL, variáveis de produção (`APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://vaga.io.magaldev.com.br`, `TRUSTED_PROXIES=*`, `SESSION_SECURE_COOKIE=true`, `APP_KEY` estável e conexão `DB_*`), volume persistente em `/var/www/html/storage`, migrações e conta administrativa; então implantar e verificar o HTTPS.
+- A etapa 06A permanece aberta no plano até o usuário confirmar que a implantação foi concluída.

@@ -27,5 +27,6 @@ RUN mkdir -p storage/app/private storage/app/public storage/framework/cache/data
 COPY --from=assets /app/public/build ./public/build
 COPY docker/entrypoint.sh /usr/local/bin/vaga-entrypoint
 RUN chmod +x /usr/local/bin/vaga-entrypoint
+HEALTHCHECK --interval=15s --timeout=5s --start-period=30s --retries=5 CMD php -r "exit(@file_get_contents('http://127.0.0.1/up') === false ? 1 : 0);"
 ENTRYPOINT ["vaga-entrypoint"]
 CMD ["apache2-foreground"]

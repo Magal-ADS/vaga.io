@@ -8,11 +8,11 @@ Atualizado em: 2026-11-30
 
 ## Próxima atualização
 
-**Atualização 07 — Operação administrativa.** Gerir eventos, inscrições e demais ações operacionais do painel, com auditoria das mudanças sensíveis. Referência: [Plano de atualizações](PLANO.md).
+**Atualização 06A — Publicação inicial no Dokploy, parcialmente entregue.** O código está preparado para proxy HTTPS e verificação de saúde. O usuário assumiu a configuração do PostgreSQL e a publicação no painel. Registro: [006A — Publicação no Dokploy](atualizacoes/006a-publicacao-dokploy.md).
 
 ## Em andamento
 
-A atualização 06 está encerrada. A atualização 07 ainda não foi iniciada.
+A preparação local da 06A terminou; a publicação no Dokploy segue pendente com o usuário. A atualização 07 — operação administrativa — vem em seguida.
 
 ## Como manter este arquivo
 
