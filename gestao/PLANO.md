@@ -20,6 +20,7 @@ Fonte de requisitos: [`CONSTRUCAO.md`](../CONSTRUCAO.md). Este plano organiza o 
   - [x] ~~Preparar o Laravel para o proxy HTTPS do Dokploy e adicionar verificação de saúde à imagem Docker.~~
   - [ ] Configurar e publicar a aplicação e o banco no Dokploy. O usuário assumiu esta parte em 2026-11-30.
 - [ ] **07. Operação administrativa** — Gerir eventos, inscrições e demais ações operacionais exigidas no painel, com auditoria das mudanças sensíveis. Referência: **Painel administrativo (login)**, **Modelagem (migrations)**.
+  - [x] ~~Permitir que administradores criem e gerenciem contas individuais de outros administradores da própria organização. Origem: pedido do usuário em 2026-11-30; requisito já previsto em **Painel administrativo (login) → Usuários** de `CONSTRUCAO.md`.~~ [Histórico](atualizacoes/007-operacao-administrativa.md)
 - [ ] **08. Camisetas, patrocinadores e relatórios** — Entregar esses fluxos e suas verificações conforme o documento de construção. Referência: **Modelagem (migrations)**, **Painel administrativo (login)**.
 - [ ] **09. PWA, acabamento e entrega** — Tornar a aplicação instalável, concluir a interface responsiva, revisar testes, documentação e entregáveis. Referência: **PWA instalável**, **Design**, **Entregáveis**.
 

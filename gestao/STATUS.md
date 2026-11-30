@@ -4,15 +4,15 @@ Atualizado em: 2026-11-30
 
 ## Última entrega concluída
 
-**Atualização 06 — Acompanhamento e pagamentos manuais.** Concluída em 2026-11-30 após aceite do usuário. Consulta pública com aviso de pré-inscrição ou vaga garantida, pagamentos e isenções manuais, comprovantes privados, auditoria e anonimização entregues no commit `2f25a1d`. Registro: [006 — Acompanhamento e pagamentos](atualizacoes/006-acompanhamento-pagamentos.md).
+**Atualização 07 — gestão de administradores (recorte).** Concluída em 2026-11-30 após aceite do usuário, no commit `1a43ade`. A equipe pode criar contas individuais, editar dados, desativar e reativar acessos. A etapa 07 continua aberta para as demais ações do painel. Registro: [007 — Operação administrativa](atualizacoes/007-operacao-administrativa.md).
 
 ## Próxima atualização
 
-**Atualização 06A — Publicação inicial no Dokploy, parcialmente entregue.** O código está preparado para proxy HTTPS e verificação de saúde. O usuário assumiu a configuração do PostgreSQL e a publicação no painel. Registro: [006A — Publicação no Dokploy](atualizacoes/006a-publicacao-dokploy.md).
+**Atualização 07 — continuidade da operação administrativa.** Eventos, inscrições e as demais ações do painel seguem pendentes. Registro: [007 — Operação administrativa](atualizacoes/007-operacao-administrativa.md).
 
 ## Em andamento
 
-A preparação local da 06A terminou; a publicação no Dokploy segue pendente com o usuário. A atualização 07 — operação administrativa — vem em seguida.
+A atualização 06A — publicação inicial no Dokploy — está implantada, mas ainda aguarda o teste do acesso pelo usuário e seu aceite para encerramento. Registro: [006A — Publicação no Dokploy](atualizacoes/006a-publicacao-dokploy.md).
 
 ## Como manter este arquivo
 
