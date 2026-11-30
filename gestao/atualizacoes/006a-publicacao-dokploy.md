@@ -33,3 +33,10 @@ Em 2026-11-30, o usuário pediu somente o commit da preparação e assumiu o res
 - O usuário precisa decidir entre banco novo e migração local; o banco local contém 25 inscrições de demonstração e uma não demonstrativa.
 - O usuário precisa enviar os commits ao repositório, configurar PostgreSQL, variáveis de produção (`APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://vaga.io.magaldev.com.br`, `TRUSTED_PROXIES=*`, `SESSION_SECURE_COOKIE=true`, `APP_KEY` estável e conexão `DB_*`), volume persistente em `/var/www/html/storage`, migrações e conta administrativa; então implantar e verificar o HTTPS.
 - A etapa 06A permanece aberta no plano até o usuário confirmar que a implantação foi concluída.
+
+## Execução posterior na VPS em 2026-11-30
+
+- O usuário publicou o código, configurou PostgreSQL, variáveis de produção, domínio HTTPS e o volume persistente `vagaio-storage` em `/var/www/html/storage`, depois executou `php artisan migrate --force` sem seeders.
+- Com autorização explícita do usuário, foi criada diretamente no banco de produção a organização inicial **Grupo de Oração Bom Pastor – RCC** e uma conta `owner`. A senha foi recebida pela entrada padrão do processo, sem constar do comando, e a gravação do hash foi verificada.
+- Verificação após a criação: página de login HTTP 200; uma organização, um usuário, nenhum evento e nenhuma inscrição. Nenhum dado fictício foi carregado.
+- A publicação ainda depende de o usuário testar o acesso administrativo e confirmar a conclusão da etapa. O evento de produção ainda precisa ser cadastrado.
