@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EmergencyContactsController;
 use App\Http\Controllers\Admin\EventController;
@@ -37,6 +38,13 @@ Route::prefix('admin')->middleware(ResolveAdminOrganization::class)->group(funct
 
     Route::middleware('auth')->group(function (): void {
         Route::get('dashboard', DashboardController::class)->name('admin.dashboard');
+        Route::get('users', [AdminUserController::class, 'index'])->name('admin.users.index');
+        Route::get('users/create', [AdminUserController::class, 'create'])->name('admin.users.create');
+        Route::post('users', [AdminUserController::class, 'store'])->name('admin.users.store');
+        Route::get('users/{user}/edit', [AdminUserController::class, 'edit'])->name('admin.users.edit');
+        Route::put('users/{user}', [AdminUserController::class, 'update'])->name('admin.users.update');
+        Route::delete('users/{user}', [AdminUserController::class, 'destroy'])->name('admin.users.destroy');
+        Route::post('users/{user}/restore', [AdminUserController::class, 'restore'])->name('admin.users.restore');
         Route::get('events', [EventController::class, 'index'])->name('admin.events.index');
         Route::get('events/{event}', [EventController::class, 'show'])->name('admin.events.show');
         Route::get('registrations', [RegistrationController::class, 'index'])->name('admin.registrations.index');

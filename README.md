@@ -66,6 +66,8 @@ A senha de desenvolvimento para as contas padrão é `desenvolvimento123`, confi
 
 O acesso exige uma organização ativa. Com uma só organização no banco, ela é selecionada automaticamente na tela de login; com várias, o administrador informa o identificador da sua organização. As Policies limitam o acesso aos dados da organização autenticada.
 
+Depois de entrar, use **Equipe** (`/admin/users`) para criar contas individuais de administradores da mesma organização. Cada conta recebe seu próprio e-mail e senha, com pelo menos 8 caracteres. A tela também permite editar, desativar e reativar acessos. A conta `owner` não pode ser desativada; só o próprio titular pode alterar seus dados. O sistema ainda não envia convites por e-mail, então a senha inicial precisa ser informada diretamente à pessoa.
+
 ## Estrutura
 
 - `app/Models`, `app/Enums` e `app/Support`: entidades, estados e contexto da organização.

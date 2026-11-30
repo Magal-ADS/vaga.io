@@ -17,8 +17,8 @@ class HashAdminPassword extends Command
     {
         $value = password('Senha do administrador');
 
-        if (strlen($value) < 12) {
-            $this->error('A senha deve ter pelo menos 12 caracteres.');
+        if (strlen($value) < 8) {
+            $this->error('A senha deve ter pelo menos 8 caracteres.');
 
             return self::FAILURE;
         }

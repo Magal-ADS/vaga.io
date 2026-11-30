@@ -13,6 +13,7 @@ use App\Models\ShirtOrder;
 use App\Models\ShirtSize;
 use App\Models\Sponsor;
 use App\Models\User;
+use App\Policies\AdminUserPolicy;
 use App\Policies\OrganizationDataPolicy;
 use App\Support\TenantContext;
 use Carbon\Carbon;
@@ -37,7 +38,6 @@ class AppServiceProvider extends ServiceProvider
         Carbon::setLocale(config('app.locale'));
 
         foreach ([
-            User::class,
             Event::class,
             EventPaymentWindow::class,
             Registration::class,
@@ -51,5 +51,7 @@ class AppServiceProvider extends ServiceProvider
         ] as $model) {
             Gate::policy($model, OrganizationDataPolicy::class);
         }
+
+        Gate::policy(User::class, AdminUserPolicy::class);
     }
 }

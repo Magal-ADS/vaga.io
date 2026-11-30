@@ -11,6 +11,7 @@
                 <a href="{{ route('admin.registrations.index') }}" class="nav-btn {{ $active === 'registrations' ? 'active' : '' }}">Inscrições</a>
                 <a href="{{ route('admin.emergency-contacts') }}" class="nav-btn {{ $active === 'emergency' ? 'active' : '' }}">Emergência</a>
                 <a href="{{ route('admin.exemptions.index') }}" class="nav-btn {{ $active === 'exemptions' ? 'active' : '' }}">Isenções</a>
+                <a href="{{ route('admin.users.index') }}" class="nav-btn {{ $active === 'users' ? 'active' : '' }}">Equipe</a>
             </nav>
             <span class="user-chip">Olá, {{ Str::before(auth()->user()->name, ' ') }}</span>
             <form action="{{ route('admin.logout') }}" method="post">@csrf<button class="btn btn-outline btn-sm" type="submit">Sair</button></form>
