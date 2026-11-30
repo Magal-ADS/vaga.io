@@ -18,7 +18,7 @@
                     <div>
                         <h3>{{ $registration->full_name }} @if ($registration->is_demo)<span class="soon">Demonstração</span>@endif</h3>
                         <p class="muted small">{{ $registration->event->title }} · Código {{ $registration->tracking_code }}</p>
-                        @if ($payment)<span class="badge badge-{{ $payment->status->value === 'paid' ? 'paid' : ($payment->status->value === 'exempt' ? 'pending' : 'canceled') }}">{{ match ($payment->status->value) {'paid' => 'Pago', 'exempt' => 'Isento', default => 'Pendente'} }}</span>@endif
+                        @if ($payment)<x-payment-badge :status="$payment->status" />@endif
                     </div>
                     <a href="{{ route('admin.registrations.show', $registration) }}" class="btn btn-outline btn-sm">Ver inscrição →</a>
                 </article>

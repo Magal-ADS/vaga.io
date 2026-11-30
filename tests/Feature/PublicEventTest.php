@@ -90,7 +90,7 @@ class PublicEventTest extends TestCase
         $this->get(route('events.show', $published->slug))->assertNotFound();
     }
 
-    public function test_registration_destination_is_clear_and_does_not_accept_a_booking(): void
+    public function test_registration_destination_shows_form_and_closed_state(): void
     {
         $organization = Organization::factory()->create();
         app(TenantContext::class)->set($organization);
@@ -98,8 +98,8 @@ class PublicEventTest extends TestCase
 
         $this->get(route('events.registration', $event->slug))
             ->assertOk()
-            ->assertSee('Inscrição online em preparação')
-            ->assertSee('Nenhuma vaga foi reservada');
+            ->assertSee('Inscrição para')
+            ->assertSee('Enviar inscrição');
 
         $event->update(['registrations_open' => false]);
         $this->get(route('events.registration', $event->slug))->assertOk()->assertSee('Inscrições encerradas');

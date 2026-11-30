@@ -9,6 +9,8 @@
                 <a href="{{ route('admin.dashboard') }}" class="nav-btn {{ $active === 'dashboard' ? 'active' : '' }}">Visão geral</a>
                 <a href="{{ route('admin.events.index') }}" class="nav-btn {{ $active === 'events' ? 'active' : '' }}">Eventos</a>
                 <a href="{{ route('admin.registrations.index') }}" class="nav-btn {{ $active === 'registrations' ? 'active' : '' }}">Inscrições</a>
+                <a href="{{ route('admin.emergency-contacts') }}" class="nav-btn {{ $active === 'emergency' ? 'active' : '' }}">Emergência</a>
+                <a href="{{ route('admin.exemptions.index') }}" class="nav-btn {{ $active === 'exemptions' ? 'active' : '' }}">Isenções</a>
             </nav>
             <span class="user-chip">Olá, {{ Str::before(auth()->user()->name, ' ') }}</span>
             <form action="{{ route('admin.logout') }}" method="post">@csrf<button class="btn btn-outline btn-sm" type="submit">Sair</button></form>

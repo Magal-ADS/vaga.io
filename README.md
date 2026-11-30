@@ -6,7 +6,7 @@ O acompanhamento das sprints fica em [gestao/STATUS.md](gestao/STATUS.md) e [ges
 
 ## Estado atual
 
-As atualizações 01 a 03 entregaram a fundação Laravel, a modelagem, o login administrativo e as consultas iniciais do painel. A atualização 04 está em revisão: a página pública individual do evento já mostra dados do banco. Inscrição pública, operação administrativa completa, pagamentos manuais e PWA serão implementados nas próximas etapas do plano.
+As atualizações 01 a 06 entregaram a fundação Laravel, a modelagem, o login administrativo, a página pública do evento, a inscrição online, a consulta por código e telefone e a operação manual de pagamentos e isenções. A atualização 07 — operação administrativa — é a próxima etapa do plano.
 
 O [protótipo estático anterior](index.html) e seu [tutorial com vídeo](docs/TUTORIAL.md) permanecem como referência visual e funcional. Ele usa dados no navegador e não compartilha dados com o Laravel.
 
@@ -22,9 +22,11 @@ docker compose exec app php artisan migrate --seed
 
 Acesse `http://localhost:8082`. O primeiro início gera `APP_KEY` no `.env` local. O PostgreSQL e os arquivos privados ficam em volumes Docker. Para mudar a porta, edite `VAGA_PORT` no `.env`. Para parar sem apagar os dados: `docker compose down`.
 
-O evento de demonstração está em `http://localhost:8082/e/retiro-de-carnaval-2027`. A página exibe programação, valores e prazos cadastrados. O caminho **Inscrever-se** leva a um aviso de que o formulário ainda não foi desenvolvido; nenhuma inscrição é criada. O botão do grupo de WhatsApp só abre um convite quando um link válido estiver cadastrado no evento. Arte e logo oficiais são mostrados quando arquivos públicos forem cadastrados; até lá, a página usa uma ilustração decorativa.
+O evento de demonstração está em `http://localhost:8082/e/retiro-de-carnaval-2027`. A página exibe programação, valores e prazos cadastrados. **Inscrever-se** abre o formulário público em seis etapas; ao enviar, a pré-inscrição fica em espera e recebe um código de acompanhamento. A vaga é garantida quando a organização confirma o pagamento da inscrição ou autoriza uma isenção. Fotos são obrigatórias (JPG, PNG ou WebP, até 5 MB cada) e ficam no disco privado. Nenhum pagamento online é realizado nesta etapa. O botão do grupo de WhatsApp só abre um convite quando um link válido estiver cadastrado no evento. Arte e logo oficiais são mostrados quando arquivos públicos forem cadastrados; até lá, a página usa uma ilustração decorativa.
 
 Para outras organizações, use `/o/{slug-da-organizacao}` para a lista e `/o/{slug-da-organizacao}/e/{slug-do-evento}` para a landing. Esse endereço mantém os eventos isolados mesmo quando organizações diferentes usam o mesmo slug. `/e/{slug}` continua como atalho para a primeira organização ativa.
+
+Para revisar a inscrição, use `/e/retiro-de-carnaval-2027/inscricao`. A data de nascimento é digitada em `dd/mm/aaaa`. O formulário registra os dados, três fotos privadas, aceites de privacidade e, quando aplicável, autorização dos responsáveis e pedido de camiseta. A confirmação mostra um código de oito caracteres com botão para copiar e liga à consulta em `/e/retiro-de-carnaval-2027/acompanhar`, que exige também o telefone cadastrado. Códigos antigos continuam válidos. No painel administrativo, o detalhe da inscrição permite registrar pagamento ou isenção, anexar comprovante privado e consultar o histórico da operação; a data do pagamento também usa `dd/mm/aaaa`. A lista de isenções e a de contatos de emergência têm páginas próprias. O comando `docker compose exec app php artisan registrations:anonymize ID_DO_EVENTO --dry-run` mostra quantas inscrições passaram do prazo de guarda padrão de 365 dias após o evento; sem `--dry-run`, anonimiza os dados pessoais e exclui fotos e comprovantes privados. Use `--days=N` para outro prazo.
 
 O login administrativo fica em `http://localhost:8082/admin/login`. Depois de alterar `SEED_OWNER_EMAIL` ou `SEED_OWNER_PASSWORD_HASH` no `.env`, execute `docker compose exec app php artisan db:seed` para atualizar a conta owner inicial.
 
@@ -43,7 +45,7 @@ php artisan migrate --seed
 npm ci
 npm run build
 php artisan storage:link
-php artisan serve
+php -d upload_max_filesize=5M -d post_max_size=20M artisan serve
 ```
 
 Para desenvolvimento do CSS e JavaScript, execute `npm run dev` em outro terminal. O teste local usa SQLite; o Compose sobrescreve a conexão para PostgreSQL.

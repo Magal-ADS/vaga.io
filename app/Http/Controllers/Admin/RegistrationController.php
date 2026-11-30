@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\PaymentStatus;
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use App\Models\Event;
+use App\Models\Payment;
 use App\Models\Registration;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -47,10 +49,21 @@ class RegistrationController extends Controller
     public function show(int $registration): View
     {
         $record = Registration::query()
-            ->with(['event', 'payments' => fn ($query) => $query->where('type', 'registration')->latest()])
+            ->with(['event', 'photos', 'exemptions.authorizedBy', 'shirtOrders.size', 'shirtOrders.payments', 'payments' => fn ($query) => $query->where('type', 'registration')->latest()])
             ->findOrFail($registration);
         Gate::authorize('view', $record);
 
-        return view('admin.registrations.show', ['registration' => $record]);
+        $paymentIds = $record->payments->pluck('id')->concat($record->shirtOrders->flatMap->payments->pluck('id'));
+
+        return view('admin.registrations.show', [
+            'registration' => $record,
+            'paymentAuditLogs' => AuditLog::query()
+                ->with('user')
+                ->where('auditable_type', Payment::class)
+                ->whereIn('auditable_id', $paymentIds)
+                ->latest()
+                ->limit(20)
+                ->get(),
+        ]);
     }
 }

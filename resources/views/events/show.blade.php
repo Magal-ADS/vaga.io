@@ -14,7 +14,7 @@
                 <p>{{ $event->description }}</p>
                 <div class="event-hero-actions">
                     @if ($event->registrations_open && $event->ends_on->gte(today()))
-                        <a class="btn btn-primary" href="{{ $registrationUrl }}">Inscrever-se <span class="soon">Em breve</span></a>
+                        <a class="btn btn-primary" href="{{ $registrationUrl }}">Inscrever-se</a>
                     @else
                         <span class="btn btn-outline event-disabled">Inscrições encerradas</span>
                     @endif
@@ -23,6 +23,7 @@
                     @else
                         <span class="btn btn-hero-outline event-disabled" title="Link do grupo ainda não configurado">Grupo do WhatsApp <span class="soon">Em breve</span></span>
                     @endif
+                    <a class="btn btn-hero-outline" href="{{ $trackingUrl }}">Acompanhar inscrição</a>
                 </div>
             </div>
             <div class="event-hero-art" aria-label="{{ $bannerUrl ? 'Arte do evento' : 'Ilustração decorativa do evento' }}">
@@ -80,7 +81,7 @@
                         @forelse ($paymentMethods as $method)<span class="badge badge-pending">{{ $method }}</span>@empty<p class="muted small">A organização informará as formas de pagamento.</p>@endforelse
                     </div>
                     @if ($event->registrations_open && $event->ends_on->gte(today()))
-                        <a class="btn event-full-button" href="{{ $registrationUrl }}">Inscrever-se <span class="soon">Em breve</span></a>
+                        <a class="btn event-full-button" href="{{ $registrationUrl }}">Inscrever-se</a>
                     @else
                         <p class="muted small">As inscrições deste evento estão encerradas.</p>
                     @endif
@@ -99,8 +100,9 @@
         </div>
 
         <section id="inscricao" class="event-next-step">
-            <div><span class="eyebrow">Próximo passo</span><h2>Venha viver este encontro</h2><p>A inscrição online será disponibilizada na próxima atualização.</p></div>
-            @if ($event->registrations_open && $event->ends_on->gte(today()))<a class="btn btn-primary" href="{{ $registrationUrl }}">Ver inscrição <span class="soon">Em breve</span></a>@endif
+            <div><span class="eyebrow">Próximo passo</span><h2>Venha viver este encontro</h2><p>Preencha sua inscrição para participar.</p></div>
+            @if ($event->registrations_open && $event->ends_on->gte(today()))<a class="btn btn-primary" href="{{ $registrationUrl }}">Fazer inscrição</a>@endif
+            <a class="btn btn-outline" href="{{ $trackingUrl }}">Já se inscreveu? Acompanhe</a>
         </section>
     </main>
     @include('partials.public-footer')

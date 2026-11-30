@@ -64,7 +64,7 @@
                                     <div class="card-actions">
                                         <a class="btn btn-outline btn-sm" href="{{ route($organizationSlug ? 'organizations.events.show' : 'events.show', $eventParams) }}">Ver detalhes</a>
                                         @if ($event->registrations_open)
-                                            <a class="btn btn-sm" href="{{ route($organizationSlug ? 'organizations.events.registration' : 'events.registration', $eventParams) }}" title="Inscrição online em preparação">Inscrever-se <span class="soon">Em breve</span></a>
+                                            <a class="btn btn-sm" href="{{ route($organizationSlug ? 'organizations.events.registration' : 'events.registration', $eventParams) }}">Inscrever-se</a>
                                         @else
                                             <span class="btn btn-sm event-disabled">Inscrições encerradas</span>
                                         @endif

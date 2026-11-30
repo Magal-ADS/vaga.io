@@ -33,6 +33,7 @@ class Registration extends Model
             'previous_retreat' => 'boolean',
             'authorizes_image' => 'boolean',
             'guardians_consent' => 'boolean',
+            'guardians_accepted_at' => 'datetime',
             'privacy_accepted_at' => 'datetime',
             'joined_group' => 'boolean',
             'is_demo' => 'boolean',
