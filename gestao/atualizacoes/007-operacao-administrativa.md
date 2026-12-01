@@ -56,3 +56,11 @@ O usuário revisou a atualização local, disse que ficou perfeita e autorizou o
 Arquivos principais: `app/Http/Controllers/Admin/EventController.php`, `app/Http/Requests/SaveEventRequest.php`, `app/Models/Event.php`, `database/migrations/2026_11_30_000002_add_schedule_overview_to_events_table.php`, `resources/views/admin/events/`, `resources/views/events/show.blade.php`, `resources/views/home.blade.php`, `resources/css/`, `resources/images/retiro-2027-conceito-padrao.png`, `tests/Feature/AdminEventManagementTest.php` e `gestao/REFERENCIA-RETIRO-2027.md`.
 
 Referência do commit de implementação: `579f099`.
+
+## Terceiro recorte local: grupo de WhatsApp e artes da camiseta
+
+Em 2026-12-01, o usuário priorizou o controle de entrada no grupo e pediu dois uploads distintos na edição do evento: imagem da camiseta e tabela de medidas. O formulário administrativo agora guarda, pré-visualiza, substitui e remove cada imagem separadamente da arte oficial. As imagens públicas aparecem na inscrição e no pedido avulso de camiseta, junto da escolha de tamanho; a tabela pode ser ampliada. No detalhe da inscrição, o administrador pode marcar ou desfazer a entrada no grupo. A listagem filtra quem ainda não entrou e o dashboard mostra esse total. As mudanças sensíveis são auditadas.
+
+Arquivos principais: `app/Http/Controllers/Admin/EventController.php`, `app/Http/Controllers/Admin/RegistrationGroupController.php`, `app/Http/Requests/SaveEventRequest.php`, `database/migrations/2026_12_01_000001_add_shirt_artwork_to_events_table.php`, `resources/views/admin/events/`, `resources/views/admin/registrations/`, `resources/views/events/`, `resources/js/app.js`, `routes/web.php` e `tests/Feature/`.
+
+Status: implementado no ambiente local, aguardando revisão e aceite do usuário. As demais ações administrativas da etapa 07 continuam pendentes. As duas imagens exigem migração e o volume público persistente no Dokploy. Nenhum commit ou implantação foi feito neste recorte.

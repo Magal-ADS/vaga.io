@@ -58,9 +58,12 @@ class PublicRegistrationController extends Controller
         return view('events.registration', [
             'event' => $event,
             'sizes' => ShirtSize::query()->orderBy('sort_order')->get(),
+            'shirtImageUrl' => $this->publicImageUrl($event->shirt_image_path),
+            'shirtSizeChartUrl' => $this->publicImageUrl($event->shirt_size_chart_path),
             'homeUrl' => $this->homeUrl($organizationSlug),
             'eventUrl' => $this->eventUrl($slug, $organizationSlug),
             'storeUrl' => route($organizationSlug ? 'organizations.events.registration.store' : 'events.registration.store', $this->params($slug, $organizationSlug)),
+            'shirtOrderUrl' => route($organizationSlug ? 'organizations.events.shirts.create' : 'events.shirts.create', $this->params($slug, $organizationSlug)),
         ]);
     }
 
@@ -184,5 +187,12 @@ class PublicRegistrationController extends Controller
     private function eventUrl(string $slug, ?string $organizationSlug): string
     {
         return route($organizationSlug ? 'organizations.events.show' : 'events.show', $this->params($slug, $organizationSlug));
+    }
+
+    private function publicImageUrl(?string $path): ?string
+    {
+        return $path && Storage::disk('public')->exists($path)
+            ? Storage::disk('public')->url($path)
+            : null;
     }
 }

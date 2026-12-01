@@ -34,6 +34,7 @@
                     <p><strong>Valor</strong><br>R$ {{ number_format((float) $payment->amount, 2, ',', '.') }}</p>
                 @endif
                 <p><strong>Grupo</strong><br>{{ $registration->joined_group ? 'Já entrou' : 'Ainda não entrou' }}</p>
+                <form method="post" action="{{ route('admin.registrations.group.update', $registration) }}">@csrf @method('PATCH')<input type="hidden" name="joined_group" value="{{ $registration->joined_group ? '0' : '1' }}"><button class="btn btn-outline btn-sm" type="submit">{{ $registration->joined_group ? 'Marcar como fora do grupo' : 'Confirmar entrada no grupo' }}</button></form>
             </aside>
         </div>
         <section class="payment-section" aria-labelledby="payments-heading">

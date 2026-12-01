@@ -8,11 +8,17 @@ use App\Http\Controllers\Admin\ExemptionController;
 use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\PaymentReceiptController;
 use App\Http\Controllers\Admin\RegistrationController;
+use App\Http\Controllers\Admin\RegistrationGroupController;
 use App\Http\Controllers\Admin\RegistrationPhotoController;
+use App\Http\Controllers\Admin\ShirtOrderController;
+use App\Http\Controllers\Admin\ShirtOrderPaymentController;
+use App\Http\Controllers\Admin\ShirtOrderReceiptController;
+use App\Http\Controllers\Admin\ShirtSizeController;
 use App\Http\Controllers\Auth\AdminSessionController;
 use App\Http\Controllers\PublicEventController;
 use App\Http\Controllers\PublicHomeController;
 use App\Http\Controllers\PublicRegistrationController;
+use App\Http\Controllers\PublicShirtOrderController;
 use App\Http\Controllers\PublicTrackingController;
 use App\Http\Middleware\ResolveAdminOrganization;
 use Illuminate\Support\Facades\Route;
@@ -24,6 +30,9 @@ Route::post('/e/{slug}/inscricao', [PublicRegistrationController::class, 'store'
 Route::get('/e/{slug}/inscricao/concluida/{code}', [PublicRegistrationController::class, 'confirmation'])->name('events.registration.confirmation');
 Route::get('/e/{slug}/acompanhar', [PublicTrackingController::class, 'create'])->name('events.tracking');
 Route::post('/e/{slug}/acompanhar', [PublicTrackingController::class, 'lookup'])->middleware('throttle:10,1')->name('events.tracking.lookup');
+Route::get('/e/{slug}/camisetas', [PublicShirtOrderController::class, 'create'])->name('events.shirts.create');
+Route::post('/e/{slug}/camisetas', [PublicShirtOrderController::class, 'store'])->middleware('throttle:5,1')->name('events.shirts.store');
+Route::get('/e/{slug}/camisetas/recebido/{code}', [PublicShirtOrderController::class, 'confirmation'])->name('events.shirts.confirmation');
 Route::get('/o/{organizationSlug}', PublicHomeController::class)->name('organizations.home');
 Route::get('/o/{organizationSlug}/e/{slug}', [PublicEventController::class, 'showForOrganization'])->name('organizations.events.show');
 Route::get('/o/{organizationSlug}/e/{slug}/inscricao', [PublicRegistrationController::class, 'createForOrganization'])->name('organizations.events.registration');
@@ -31,6 +40,9 @@ Route::post('/o/{organizationSlug}/e/{slug}/inscricao', [PublicRegistrationContr
 Route::get('/o/{organizationSlug}/e/{slug}/inscricao/concluida/{code}', [PublicRegistrationController::class, 'confirmationForOrganization'])->name('organizations.events.registration.confirmation');
 Route::get('/o/{organizationSlug}/e/{slug}/acompanhar', [PublicTrackingController::class, 'createForOrganization'])->name('organizations.events.tracking');
 Route::post('/o/{organizationSlug}/e/{slug}/acompanhar', [PublicTrackingController::class, 'lookupForOrganization'])->middleware('throttle:10,1')->name('organizations.events.tracking.lookup');
+Route::get('/o/{organizationSlug}/e/{slug}/camisetas', [PublicShirtOrderController::class, 'createForOrganization'])->name('organizations.events.shirts.create');
+Route::post('/o/{organizationSlug}/e/{slug}/camisetas', [PublicShirtOrderController::class, 'storeForOrganization'])->middleware('throttle:5,1')->name('organizations.events.shirts.store');
+Route::get('/o/{organizationSlug}/e/{slug}/camisetas/recebido/{code}', [PublicShirtOrderController::class, 'confirmationForOrganization'])->name('organizations.events.shirts.confirmation');
 
 Route::prefix('admin')->middleware(ResolveAdminOrganization::class)->group(function (): void {
     Route::get('login', [AdminSessionController::class, 'create'])->name('login');
@@ -52,10 +64,19 @@ Route::prefix('admin')->middleware(ResolveAdminOrganization::class)->group(funct
         Route::get('events/{event}/edit', [EventController::class, 'edit'])->name('admin.events.edit');
         Route::put('events/{event}', [EventController::class, 'update'])->name('admin.events.update');
         Route::delete('events/{event}', [EventController::class, 'destroy'])->name('admin.events.destroy');
+        Route::get('shirts', [ShirtOrderController::class, 'index'])->name('admin.shirts.index');
+        Route::post('shirts/{order}/payments/{payment}', [ShirtOrderPaymentController::class, 'update'])->name('admin.shirts.payments.update');
+        Route::get('shirts/{order}/payments/{payment}/receipt', ShirtOrderReceiptController::class)->name('admin.shirts.payments.receipt');
+        Route::get('shirt-sizes', [ShirtSizeController::class, 'index'])->name('admin.shirt-sizes.index');
+        Route::post('shirt-sizes', [ShirtSizeController::class, 'store'])->name('admin.shirt-sizes.store');
+        Route::put('shirt-sizes/{size}', [ShirtSizeController::class, 'update'])->name('admin.shirt-sizes.update');
+        Route::delete('shirt-sizes/{size}', [ShirtSizeController::class, 'destroy'])->name('admin.shirt-sizes.destroy');
+        Route::post('shirt-sizes/{size}/restore', [ShirtSizeController::class, 'restore'])->name('admin.shirt-sizes.restore');
         Route::get('registrations', [RegistrationController::class, 'index'])->name('admin.registrations.index');
         Route::get('emergency-contacts', EmergencyContactsController::class)->name('admin.emergency-contacts');
         Route::get('exemptions', ExemptionController::class)->name('admin.exemptions.index');
         Route::get('registrations/{registration}', [RegistrationController::class, 'show'])->name('admin.registrations.show');
+        Route::patch('registrations/{registration}/group', RegistrationGroupController::class)->name('admin.registrations.group.update');
         Route::get('registrations/{registration}/photos/{photo}', RegistrationPhotoController::class)->name('admin.registrations.photos.show');
         Route::post('registrations/{registration}/payments/{payment}', [PaymentController::class, 'update'])->name('admin.registrations.payments.update');
         Route::get('registrations/{registration}/payments/{payment}/receipt', PaymentReceiptController::class)->name('admin.registrations.payments.receipt');

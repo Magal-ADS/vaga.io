@@ -70,6 +70,8 @@ class AdminEventManagementTest extends TestCase
         $this->get(route('admin.events.create'))->assertOk()->assertSee('Criar evento')->assertSee('Ainda não há tamanhos cadastrados');
         $this->post(route('admin.events.store'), $this->eventData([
             'banner' => UploadedFile::fake()->image('arte-oficial.png'),
+            'shirt_image' => UploadedFile::fake()->image('camiseta.png'),
+            'shirt_size_chart' => UploadedFile::fake()->image('medidas.png'),
         ]))->assertRedirect();
 
         app(TenantContext::class)->set($organization);
@@ -83,12 +85,16 @@ class AdminEventManagementTest extends TestCase
         $this->assertSame('https://chat.whatsapp.com/ConviteDeTeste2027', $event->whatsapp_group_url);
         $this->assertFalse($event->paymentWindows()->where('label', 'Data a confirmar')->firstOrFail()->confirmed);
         Storage::disk('public')->assertExists($event->banner_path);
+        Storage::disk('public')->assertExists($event->shirt_image_path);
+        Storage::disk('public')->assertExists($event->shirt_size_chart_path);
+        $this->assertNotSame($event->shirt_image_path, $event->shirt_size_chart_path);
         $this->assertSame('event.created', AuditLog::query()->firstOrFail()->action);
 
         $this->get(route('organizations.events.show', [$organization->slug, $event->slug]))
             ->assertOk()->assertSee('Acolhida e abertura')->assertSee('Celebrações, oração e convivência durante cinco dias.')->assertSee('https://chat.whatsapp.com/ConviteDeTeste2027')->assertSee(Storage::disk('public')->url($event->banner_path));
         $this->get(route('organizations.home', $organization->slug))->assertOk()->assertSee('Retiro de Carnaval 2027')->assertSee(Storage::disk('public')->url($event->banner_path));
         $this->get(route('organizations.events.registration', [$organization->slug, $event->slug]))->assertOk()->assertSee('Os tamanhos da camiseta ainda não foram divulgados.');
+        $this->get(route('organizations.events.registration', [$organization->slug, $event->slug]))->assertSee(Storage::disk('public')->url($event->shirt_image_path))->assertSee(Storage::disk('public')->url($event->shirt_size_chart_path));
     }
 
     public function test_event_can_be_updated_without_changing_its_public_url_and_old_art_is_removed(): void
@@ -99,7 +105,9 @@ class AdminEventManagementTest extends TestCase
         $event = Event::factory()->published()->create(['title' => 'Retiro original', 'slug' => 'retiro-original']);
         $event->paymentWindows()->create(['label' => 'Antigo', 'starts_on' => '2027-01-01', 'ends_on' => '2027-01-02', 'confirmed' => true]);
         $oldBanner = UploadedFile::fake()->image('antigo.png')->storePublicly('event-banners/test', 'public');
-        $event->update(['banner_path' => $oldBanner]);
+        $oldShirt = UploadedFile::fake()->image('camiseta-antiga.png')->storePublicly('event-images/test', 'public');
+        $oldChart = UploadedFile::fake()->image('medidas-antigas.png')->storePublicly('event-images/test', 'public');
+        $event->update(['banner_path' => $oldBanner, 'shirt_image_path' => $oldShirt, 'shirt_size_chart_path' => $oldChart]);
         app(TenantContext::class)->clear();
 
         $this->get(route('admin.events.edit', $event))->assertOk()->assertSee('Retiro original');
@@ -108,6 +116,8 @@ class AdminEventManagementTest extends TestCase
             'status' => 'draft',
             'registrations_open' => '0',
             'banner' => UploadedFile::fake()->image('novo.png'),
+            'shirt_image' => UploadedFile::fake()->image('camiseta-nova.png'),
+            'remove_shirt_size_chart' => '1',
         ]))->assertRedirect(route('admin.events.show', $event));
 
         app(TenantContext::class)->set($organization);
@@ -117,7 +127,11 @@ class AdminEventManagementTest extends TestCase
         $this->assertFalse($event->registrations_open);
         $this->assertSame(2, $event->paymentWindows()->count());
         Storage::disk('public')->assertMissing($oldBanner);
+        Storage::disk('public')->assertMissing($oldShirt);
+        Storage::disk('public')->assertMissing($oldChart);
         Storage::disk('public')->assertExists($event->banner_path);
+        Storage::disk('public')->assertExists($event->shirt_image_path);
+        $this->assertNull($event->shirt_size_chart_path);
         $this->assertSame('event.updated', AuditLog::query()->firstOrFail()->action);
         $this->get(route('organizations.events.show', [$organization->slug, $event->slug]))->assertNotFound();
     }

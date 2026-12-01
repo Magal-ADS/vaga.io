@@ -32,6 +32,8 @@
                 <p><strong>Inscrição</strong><br>R$ {{ number_format((float) $event->registration_price, 2, ',', '.') }}</p>
                 <p><strong>Idade mínima</strong><br>{{ $event->minimum_age }} anos</p>
                 @if ($event->shirt_enabled)<p><strong>Camiseta</strong><br>R$ {{ number_format((float) $event->shirt_price, 2, ',', '.') }}</p>@endif
+                @if ($shirtImageUrl)<p><strong>Imagem da camiseta</strong><br><a href="{{ $shirtImageUrl }}" target="_blank" rel="noopener">Visualizar imagem ↗</a></p>@endif
+                @if ($shirtSizeChartUrl)<p><strong>Tabela de medidas</strong><br><a href="{{ $shirtSizeChartUrl }}" target="_blank" rel="noopener">Visualizar tabela ↗</a></p>@endif
                 @if ($event->status === \App\Enums\EventStatus::Published)<p><a href="{{ route('organizations.events.show', ['organizationSlug' => $event->organization->slug, 'slug' => $event->slug]) }}" target="_blank" rel="noopener">Ver página pública ↗</a></p>@endif
             </aside>
         </div>

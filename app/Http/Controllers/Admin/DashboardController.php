@@ -25,6 +25,7 @@ class DashboardController extends Controller
             'exemptCount' => Payment::query()->where('type', 'registration')->where('status', PaymentStatus::Exempt->value)->count(),
             'collectedAmount' => Payment::query()->where('status', PaymentStatus::Paid->value)->sum('amount'),
             'receivableAmount' => Payment::query()->where('status', PaymentStatus::Unpaid->value)->sum('amount'),
+            'missingGroupCount' => Registration::query()->where('joined_group', false)->count(),
             'demoEventCount' => Event::query()->where('is_demo', true)->count(),
             'demoRegistrationCount' => Registration::query()->where('is_demo', true)->count(),
         ]);

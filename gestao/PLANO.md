@@ -22,9 +22,15 @@ Fonte de requisitos: [`CONSTRUCAO.md`](../CONSTRUCAO.md). Este plano organiza o 
 - [ ] **07. Operação administrativa** — Gerir eventos, inscrições e demais ações operacionais exigidas no painel, com auditoria das mudanças sensíveis. Referência: **Painel administrativo (login)**, **Modelagem (migrations)**.
   - [x] ~~Permitir que administradores criem e gerenciem contas individuais de outros administradores da própria organização. Origem: pedido do usuário em 2026-11-30; requisito já previsto em **Painel administrativo (login) → Usuários** de `CONSTRUCAO.md`.~~ [Histórico](atualizacoes/007-operacao-administrativa.md)
   - [x] ~~Criar e editar eventos no painel com programação geral, horários, prazos, valores, WhatsApp, upload de arte e publicação. O primeiro evento é o [Retiro de Carnaval 2027](REFERENCIA-RETIRO-2027.md). Origem: pedido do usuário em 2026-11-30 e requisito de **Eventos** em `CONSTRUCAO.md`.~~ [Histórico](atualizacoes/007-operacao-administrativa.md)
+  - [ ] Permitir que o admin marque a entrada no grupo de WhatsApp, filtre quem ainda não entrou e veja esse total no painel. Origem: pedido do usuário em 2026-12-01 e seção **Painel administrativo (login)** de `CONSTRUCAO.md`.
+  - [ ] Permitir carregar separadamente a imagem da camiseta e a tabela de medidas na edição do evento, exibindo ambas na escolha do tamanho. Origem: pedido do usuário em 2026-12-01.
 - [ ] **08. Camisetas, patrocinadores e relatórios** — Entregar esses fluxos e suas verificações conforme o documento de construção. Referência: **Modelagem (migrations)**, **Painel administrativo (login)**.
   - [ ] Permitir cadastrar tamanhos de camiseta da organização antes de liberar pedidos no primeiro retiro; o usuário ainda receberá a lista de tamanhos da cliente. Origem: referência do evento enviada em 2026-11-30.
+  - [ ] Criar painel de pedidos de camiseta com filtros, resumo por tamanho, gestão de pagamento e comprovante privado. Origem: pedido do usuário em 2026-12-01 e seção **Painel administrativo (login)** de `CONSTRUCAO.md`.
+  - [ ] Permitir pedido apenas de camiseta na área pública, com tamanho, modelo, quantidade, valor e aceite de privacidade. Origem: pedido do usuário em 2026-12-01.
+  - [ ] Implementar patrocinadores e relatórios exportáveis previstos para a etapa 08.
 - [ ] **09. PWA, acabamento e entrega** — Tornar a aplicação instalável, concluir a interface responsiva, revisar testes, documentação e entregáveis. Referência: **PWA instalável**, **Design**, **Entregáveis**.
+  - [ ] Entregar PWA instalável com manifesto, ícones, service worker, página offline e instrução alternativa para iOS. Origem: urgência indicada pelo usuário em 2026-12-01.
   - [x] ~~Aplicar a paleta do cartaz conceito ao app e divulgar o primeiro retiro com uma composição do padrão visual e dados corretos. Origem: pedido do usuário em 2026-11-30.~~ [Histórico](atualizacoes/007-operacao-administrativa.md)
   - [ ] Substituir a composição do Retiro de Carnaval 2027 pela arte oficial quando a cliente enviar o arquivo corrigido. Origem: divergências de nome, data e local no cartaz conceito recebido em 2026-11-30.
 

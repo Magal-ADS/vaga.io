@@ -20,6 +20,7 @@
                 ['Isentos', $exemptCount, route('admin.registrations.index', ['payment_status' => 'exempt'])],
                 ['Valor arrecadado', 'R$ '.number_format((float) $collectedAmount, 2, ',', '.'), route('admin.registrations.index', ['payment_status' => 'paid'])],
                 ['Valor a receber', 'R$ '.number_format((float) $receivableAmount, 2, ',', '.'), route('admin.registrations.index', ['payment_status' => 'unpaid'])],
+                ['Fora do grupo', $missingGroupCount, route('admin.registrations.index', ['group_status' => 'missing'])],
             ] as [$label, $value, $url])
                 <a class="stat-card stat-link" href="{{ $url }}"><span class="stat-label">{{ $label }}</span><strong>{{ $value }}</strong><span class="small">Ver detalhes →</span></a>
             @endforeach

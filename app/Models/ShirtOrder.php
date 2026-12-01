@@ -26,6 +26,7 @@ class ShirtOrder extends Model
             'quantity' => 'integer',
             'total_amount' => 'decimal:2',
             'payment_status' => PaymentStatus::class,
+            'privacy_accepted_at' => 'datetime',
         ];
     }
 
@@ -41,7 +42,7 @@ class ShirtOrder extends Model
 
     public function size(): BelongsTo
     {
-        return $this->belongsTo(ShirtSize::class, 'shirt_size_id');
+        return $this->belongsTo(ShirtSize::class, 'shirt_size_id')->withTrashed();
     }
 
     public function payments(): MorphMany

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\PaymentMethod;
 use App\Models\Event;
+use App\Models\ShirtSize;
 use App\Support\PublicEventFinder;
 use App\Support\SafeWhatsappInvite;
 use Illuminate\Support\Facades\Storage;
@@ -33,7 +34,11 @@ class PublicEventController extends Controller
             'homeUrl' => $organizationSlug ? route('organizations.home', $organizationSlug) : route('home'),
             'registrationUrl' => route($organizationSlug ? 'organizations.events.registration' : 'events.registration', $eventParams),
             'trackingUrl' => route($organizationSlug ? 'organizations.events.tracking' : 'events.tracking', $eventParams),
+            'shirtOrderUrl' => route($organizationSlug ? 'organizations.events.shirts.create' : 'events.shirts.create', $eventParams),
+            'shirtOrdersAvailable' => $event->shirt_enabled && $event->ends_on->gte(today()) && ShirtSize::query()->exists(),
             'bannerUrl' => $this->publicImageUrl($event->banner_path),
+            'shirtImageUrl' => $this->publicImageUrl($event->shirt_image_path),
+            'shirtSizeChartUrl' => $this->publicImageUrl($event->shirt_size_chart_path),
             'logoUrl' => $this->publicImageUrl($event->organization->logo_path),
             'whatsappUrl' => SafeWhatsappInvite::url($event->whatsapp_group_url),
             'paymentMethods' => collect($event->payment_methods ?? [])

@@ -54,13 +54,13 @@ Alpine.data('eventCatalog', () => ({
     },
 }));
 
-Alpine.data('eventEditor', (initialSchedule, initialWindows, initialBanner, initialStatus) => ({
+Alpine.data('eventEditor', (initialSchedule, initialWindows, initialImages, initialStatus) => ({
     status: initialStatus,
     scheduleRows: (initialSchedule ?? []).map((row, index) => ({ ...row, key: `schedule-${index}` })),
     windowRows: (initialWindows ?? []).map((row, index) => ({ ...row, confirmed: String(row.confirmed), key: `window-${index}` })),
     nextKey: 1000,
-    bannerPreview: initialBanner,
-    bannerName: '',
+    imagePreviews: { ...initialImages },
+    imageNames: { banner: '', shirt_image: '', shirt_size_chart: '' },
     formatDate: formatBrazilianDate,
     addSchedule() {
         this.scheduleRows.push({ key: `schedule-${this.nextKey++}`, day: '', time: '', activity: '' });
@@ -68,24 +68,24 @@ Alpine.data('eventEditor', (initialSchedule, initialWindows, initialBanner, init
     addWindow() {
         this.windowRows.push({ key: `window-${this.nextKey++}`, label: '', starts_on: '', ends_on: '', confirmed: '1' });
     },
-    bannerChanged(event) {
+    imageChanged(event, field) {
         const file = event.target.files?.[0];
-        if (this.bannerPreview?.startsWith('blob:')) URL.revokeObjectURL(this.bannerPreview);
-        this.bannerPreview = initialBanner;
-        this.bannerName = '';
+        if (this.imagePreviews[field]?.startsWith('blob:')) URL.revokeObjectURL(this.imagePreviews[field]);
+        this.imagePreviews[field] = initialImages[field];
+        this.imageNames[field] = '';
         event.target.setCustomValidity('');
         if (!file) return;
 
         if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
             event.target.setCustomValidity('Escolha uma imagem JPG, PNG ou WebP.');
         } else if (file.size > 5 * 1024 * 1024) {
-            event.target.setCustomValidity('A arte deve ter no máximo 5 MB.');
+            event.target.setCustomValidity('A imagem deve ter no máximo 5 MB.');
         } else {
-            this.bannerPreview = URL.createObjectURL(file);
-            const removeBanner = this.$el.querySelector('[name="remove_banner"]');
-            if (removeBanner) removeBanner.checked = false;
+            this.imagePreviews[field] = URL.createObjectURL(file);
+            const removeImage = this.$el.querySelector(`[name="remove_${field}"]`);
+            if (removeImage) removeImage.checked = false;
         }
-        this.bannerName = event.target.validationMessage || file.name;
+        this.imageNames[field] = event.target.validationMessage || file.name;
     },
 }));
 
@@ -172,6 +172,16 @@ Alpine.data('trackingLookup', () => ({
     formatPhone: formatBrazilianPhone,
 }));
 
+Alpine.data('shirtOrderForm', (price) => ({
+    price,
+    quantity: Number(document.getElementById('shirt-quantity')?.value ?? 1),
+    submitting: false,
+    formatPhone: formatBrazilianPhone,
+    get total() {
+        return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(this.price * (Number(this.quantity) || 0));
+    },
+}));
+
 Alpine.data('copyTrackingCode', () => ({
     copied: false,
     copyError: false,
@@ -201,3 +211,55 @@ Alpine.data('copyTrackingCode', () => ({
 }));
 
 Alpine.start();
+
+if ('serviceWorker' in navigator && window.isSecureContext) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+    });
+}
+
+let deferredInstallPrompt = null;
+const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isInstalled = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+function updateInstallButtons() {
+    const available = !isInstalled() && (deferredInstallPrompt !== null || isIos);
+    document.querySelectorAll('[data-install-app]').forEach((button) => {
+        button.hidden = !available;
+        button.textContent = deferredInstallPrompt ? 'Instalar app' : 'Como instalar';
+    });
+}
+
+window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    updateInstallButtons();
+});
+
+window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    updateInstallButtons();
+});
+
+function setupInstallButtons() {
+    document.querySelectorAll('[data-install-app]').forEach((button) => {
+        button.addEventListener('click', async () => {
+            if (deferredInstallPrompt) {
+                await deferredInstallPrompt.prompt();
+                await deferredInstallPrompt.userChoice;
+                deferredInstallPrompt = null;
+                updateInstallButtons();
+            } else {
+                document.getElementById('pwa-install-help')?.showModal();
+            }
+        });
+    });
+    updateInstallButtons();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupInstallButtons, { once: true });
+} else {
+    setupInstallButtons();
+}

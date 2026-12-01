@@ -22,6 +22,12 @@ use Throwable;
 
 class EventController extends Controller
 {
+    private const IMAGE_FIELDS = [
+        'banner' => 'banner_path',
+        'shirt_image' => 'shirt_image_path',
+        'shirt_size_chart' => 'shirt_size_chart_path',
+    ];
+
     public function index(): View
     {
         Gate::authorize('viewAny', Event::class);
@@ -42,23 +48,20 @@ class EventController extends Controller
     {
         Gate::authorize('create', Event::class);
         $data = $request->validated();
-        $bannerPath = $this->storeBanner($request);
+        $images = $this->storeImages($request);
 
         try {
-            $event = DB::transaction(function () use ($request, $data, $bannerPath): Event {
+            $event = DB::transaction(function () use ($request, $data, $images): Event {
                 $event = Event::query()->create($this->eventAttributes($data) + [
                     'slug' => $this->availableSlug($data['title']),
-                    'banner_path' => $bannerPath,
-                ]);
+                ] + $this->imageAttributes($data, null, $images));
                 $this->replacePaymentWindows($event, $data['payment_windows'] ?? []);
                 $this->audit($request, $event, 'event.created', null, $this->auditValues($event));
 
                 return $event;
             });
         } catch (Throwable $exception) {
-            if ($bannerPath) {
-                Storage::disk('public')->delete($bannerPath);
-            }
+            Storage::disk('public')->delete(array_values($images));
             throw $exception;
         }
 
@@ -72,9 +75,9 @@ class EventController extends Controller
 
         return view('admin.events.show', [
             'event' => $record,
-            'bannerUrl' => $record->banner_path && Storage::disk('public')->exists($record->banner_path)
-                ? Storage::disk('public')->url($record->banner_path)
-                : null,
+            'bannerUrl' => $this->imageUrl($record->banner_path),
+            'shirtImageUrl' => $this->imageUrl($record->shirt_image_path),
+            'shirtSizeChartUrl' => $this->imageUrl($record->shirt_size_chart_path),
         ]);
     }
 
@@ -91,28 +94,26 @@ class EventController extends Controller
         $record = Event::query()->with('paymentWindows')->findOrFail($event);
         Gate::authorize('update', $record);
         $data = $request->validated();
-        $newBannerPath = $this->storeBanner($request);
-        $previousBannerPath = $record->banner_path;
+        $images = $this->storeImages($request);
+        $previousImages = array_filter($record->only(array_values(self::IMAGE_FIELDS)));
 
         try {
-            DB::transaction(function () use ($request, $record, $data, $newBannerPath): void {
+            DB::transaction(function () use ($request, $record, $data, $images): void {
                 $before = $this->auditValues($record);
-                $record->update($this->eventAttributes($data) + [
-                    'banner_path' => $newBannerPath ?? ($data['remove_banner'] ? null : $record->banner_path),
-                ]);
+                $record->update($this->eventAttributes($data) + $this->imageAttributes($data, $record, $images));
                 $this->replacePaymentWindows($record, $data['payment_windows'] ?? []);
                 $record->load('paymentWindows');
                 $this->audit($request, $record, 'event.updated', $before, $this->auditValues($record));
             });
         } catch (Throwable $exception) {
-            if ($newBannerPath) {
-                Storage::disk('public')->delete($newBannerPath);
-            }
+            Storage::disk('public')->delete(array_values($images));
             throw $exception;
         }
 
-        if ($previousBannerPath && $previousBannerPath !== $record->banner_path) {
-            Storage::disk('public')->delete($previousBannerPath);
+        foreach ($previousImages as $column => $path) {
+            if ($path !== $record->$column) {
+                Storage::disk('public')->delete($path);
+            }
         }
 
         return redirect()->route('admin.events.show', $record)->with('success', 'Evento atualizado.');
@@ -127,17 +128,15 @@ class EventController extends Controller
             throw ValidationException::withMessages(['event' => 'Este evento já tem registros vinculados. Despublique-o em vez de excluí-lo.']);
         }
 
-        $bannerPath = $record->banner_path;
+        $imagePaths = array_filter($record->only(array_values(self::IMAGE_FIELDS)));
         DB::transaction(function () use ($request, $record): void {
             $before = $this->auditValues($record);
-            $record->update(['banner_path' => null]);
+            $record->update(array_fill_keys(array_values(self::IMAGE_FIELDS), null));
             $record->delete();
             $this->audit($request, $record, 'event.deleted', $before, $this->auditValues($record));
         });
 
-        if ($bannerPath) {
-            Storage::disk('public')->delete($bannerPath);
-        }
+        Storage::disk('public')->delete(array_values($imagePaths));
 
         return redirect()->route('admin.events.index')->with('success', 'Evento excluído.');
     }
@@ -160,9 +159,9 @@ class EventController extends Controller
             'event' => $event,
             'scheduleRows' => old('schedule', $schedule),
             'windowRows' => old('payment_windows', $windows),
-            'bannerUrl' => $event?->banner_path && Storage::disk('public')->exists($event->banner_path)
-                ? Storage::disk('public')->url($event->banner_path)
-                : null,
+            'bannerUrl' => $this->imageUrl($event?->banner_path),
+            'shirtImageUrl' => $this->imageUrl($event?->shirt_image_path),
+            'shirtSizeChartUrl' => $this->imageUrl($event?->shirt_size_chart_path),
             'shirtSizeCount' => ShirtSize::query()->count(),
         ]);
     }
@@ -207,22 +206,46 @@ class EventController extends Controller
         }
     }
 
-    private function storeBanner(SaveEventRequest $request): ?string
+    private function storeImages(SaveEventRequest $request): array
     {
-        if (! $request->hasFile('banner')) {
-            return null;
+        $images = [];
+        try {
+            foreach (self::IMAGE_FIELDS as $field => $column) {
+                if (! $request->hasFile($field)) {
+                    continue;
+                }
+                $path = $request->file($field)->storePublicly(
+                    'event-images/'.app(TenantContext::class)->id().'/'.Str::uuid(),
+                    'public',
+                );
+                if ($path === false) {
+                    throw ValidationException::withMessages([$field => 'Não foi possível salvar a imagem. Tente novamente.']);
+                }
+                $images[$field] = $path;
+            }
+        } catch (Throwable $exception) {
+            Storage::disk('public')->delete(array_values($images));
+            throw $exception;
         }
 
-        $path = $request->file('banner')->storePublicly(
-            'event-banners/'.app(TenantContext::class)->id().'/'.Str::uuid(),
-            'public',
-        );
+        return $images;
+    }
 
-        if ($path === false) {
-            throw ValidationException::withMessages(['banner' => 'Não foi possível salvar a arte. Tente novamente.']);
+    private function imageAttributes(array $data, ?Event $event, array $images): array
+    {
+        $attributes = [];
+        foreach (self::IMAGE_FIELDS as $field => $column) {
+            $attributes[$column] = $images[$field] ?? ($data['remove_'.$field] ? null : $event?->$column);
         }
 
-        return $path;
+        return $attributes;
+    }
+
+    private function imageUrl(?string $path): ?string
+    {
+        return $path && Storage::disk('public')->exists($path)
+            ? Storage::disk('public')->url($path)
+            : null;
     }
 
     private function availableSlug(string $title): string
@@ -269,6 +292,8 @@ class EventController extends Controller
             'registration_price' => $event->registration_price,
             'shirt_price' => $event->shirt_price,
             'banner_path' => $event->banner_path,
+            'shirt_image_path' => $event->shirt_image_path,
+            'shirt_size_chart_path' => $event->shirt_size_chart_path,
             'status' => $event->status->value,
             'registrations_open' => $event->registrations_open,
             'payment_methods' => $event->payment_methods,
