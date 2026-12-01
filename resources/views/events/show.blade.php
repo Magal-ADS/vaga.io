@@ -85,12 +85,7 @@
                     <div class="event-price"><strong>R$ {{ number_format((float) $event->registration_price, 2, ',', '.') }}</strong><span>por inscrição</span></div>
                     @if ($event->shirt_enabled)
                         <div class="event-price-line"><span>Camiseta opcional</span><strong>R$ {{ number_format((float) $event->shirt_price, 2, ',', '.') }}</strong></div>
-                        @if ($shirtImageUrl || $shirtSizeChartUrl)
-                            <div class="shirt-art-grid">
-                                @if ($shirtImageUrl)<figure class="shirt-art-card"><img src="{{ $shirtImageUrl }}" alt="Imagem da camiseta" loading="lazy"><figcaption>Imagem da camiseta</figcaption></figure>@endif
-                                @if ($shirtSizeChartUrl)<figure class="shirt-art-card"><a href="{{ $shirtSizeChartUrl }}" target="_blank" rel="noopener"><img src="{{ $shirtSizeChartUrl }}" alt="Tabela de medidas da camiseta; toque para ampliar" loading="lazy"></a><figcaption><a href="{{ $shirtSizeChartUrl }}" target="_blank" rel="noopener">Ver medidas ↗</a></figcaption></figure>@endif
-                            </div>
-                        @endif
+                        @include('events.partials.shirt-artwork')
                     @endif
                     @if ($shirtOrdersAvailable)<a class="btn btn-outline event-full-button" href="{{ $shirtOrderUrl }}">Pedir apenas a camiseta</a>@endif
                     <div class="event-payment-methods"><h3>Formas de pagamento</h3>

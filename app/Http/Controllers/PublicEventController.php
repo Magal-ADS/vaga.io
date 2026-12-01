@@ -39,6 +39,8 @@ class PublicEventController extends Controller
             'bannerUrl' => $this->publicImageUrl($event->banner_path),
             'shirtImageUrl' => $this->publicImageUrl($event->shirt_image_path),
             'shirtSizeChartUrl' => $this->publicImageUrl($event->shirt_size_chart_path),
+            'shirtSizeChartAdultUrl' => $this->publicImageUrl($event->shirt_size_chart_adult_path),
+            'shirtSizeChartBabyLookUrl' => $this->publicImageUrl($event->shirt_size_chart_baby_look_path),
             'logoUrl' => $this->publicImageUrl($event->organization->logo_path),
             'whatsappUrl' => SafeWhatsappInvite::url($event->whatsapp_group_url),
             'paymentMethods' => collect($event->payment_methods ?? [])

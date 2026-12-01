@@ -57,6 +57,8 @@ class PublicShirtOrderController extends Controller
             'storeUrl' => route($organizationSlug ? 'organizations.events.shirts.store' : 'events.shirts.store', $this->params($slug, $organizationSlug)),
             'shirtImageUrl' => $this->imageUrl($event->shirt_image_path),
             'shirtSizeChartUrl' => $this->imageUrl($event->shirt_size_chart_path),
+            'shirtSizeChartAdultUrl' => $this->imageUrl($event->shirt_size_chart_adult_path),
+            'shirtSizeChartBabyLookUrl' => $this->imageUrl($event->shirt_size_chart_baby_look_path),
         ]);
     }
 

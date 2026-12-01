@@ -26,6 +26,8 @@ class EventController extends Controller
         'banner' => 'banner_path',
         'shirt_image' => 'shirt_image_path',
         'shirt_size_chart' => 'shirt_size_chart_path',
+        'shirt_size_chart_adult' => 'shirt_size_chart_adult_path',
+        'shirt_size_chart_baby_look' => 'shirt_size_chart_baby_look_path',
     ];
 
     public function index(): View
@@ -75,9 +77,12 @@ class EventController extends Controller
 
         return view('admin.events.show', [
             'event' => $record,
+            'shirtSizeCount' => ShirtSize::query()->count(),
             'bannerUrl' => $this->imageUrl($record->banner_path),
             'shirtImageUrl' => $this->imageUrl($record->shirt_image_path),
             'shirtSizeChartUrl' => $this->imageUrl($record->shirt_size_chart_path),
+            'shirtSizeChartAdultUrl' => $this->imageUrl($record->shirt_size_chart_adult_path),
+            'shirtSizeChartBabyLookUrl' => $this->imageUrl($record->shirt_size_chart_baby_look_path),
         ]);
     }
 
@@ -162,6 +167,8 @@ class EventController extends Controller
             'bannerUrl' => $this->imageUrl($event?->banner_path),
             'shirtImageUrl' => $this->imageUrl($event?->shirt_image_path),
             'shirtSizeChartUrl' => $this->imageUrl($event?->shirt_size_chart_path),
+            'shirtSizeChartAdultUrl' => $this->imageUrl($event?->shirt_size_chart_adult_path),
+            'shirtSizeChartBabyLookUrl' => $this->imageUrl($event?->shirt_size_chart_baby_look_path),
             'shirtSizeCount' => ShirtSize::query()->count(),
         ]);
     }
@@ -300,6 +307,8 @@ class EventController extends Controller
             'banner_path' => $event->banner_path,
             'shirt_image_path' => $event->shirt_image_path,
             'shirt_size_chart_path' => $event->shirt_size_chart_path,
+            'shirt_size_chart_adult_path' => $event->shirt_size_chart_adult_path,
+            'shirt_size_chart_baby_look_path' => $event->shirt_size_chart_baby_look_path,
             'status' => $event->status->value,
             'registrations_open' => $event->registrations_open,
             'payment_methods' => $event->payment_methods,

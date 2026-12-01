@@ -16,3 +16,11 @@ Na área pública, a pessoa pode pedir somente a camiseta, sem se inscrever no e
 ## Verificações e pendências
 
 O conjunto final passou com 46 testes e 483 asserções; Pint, build Vite e `git diff --check` também passaram. As migrações foram aplicadas no SQLite e no PostgreSQL locais. O formulário público de pedido avulso foi aberto e inspecionado no navegador. O commit `e15e1fe` foi enviado ao GitHub em 2026-12-01; o Dokploy implantou a nova imagem e a migration dos pedidos avulsos terminou com `DONE` na produção. O acesso administrativo novo redireciona visitantes ao login, como esperado. Falta a revisão funcional do usuário; patrocinadores e relatórios exportáveis permanecem pendentes. Nenhum seeder foi executado em produção.
+
+## Correção da disponibilidade da camiseta
+
+Em 2026-12-01, o usuário mostrou que a opção “Sim” não aparecia na inscrição do primeiro retiro. A causa foi confirmada no banco de produção: o evento oferece camiseta por R$ 45,00, mas a organização não tinha nenhum tamanho ativo cadastrado. O formulário permite o pedido apenas quando existe ao menos um tamanho para selecionar. A arte de medidas enviada ao evento lista tamanhos infantis 02 a 16, enquanto a imagem da camiseta mostra o modelo do retiro; foi pedido ao usuário confirmar quais tamanhos serão realmente vendidos antes de cadastrar opções de compra. O editor do evento ganhou um link direto para a gestão de tamanhos, e a mensagem pública passou a explicar a ausência do catálogo. A configuração dos tamanhos de produção e o aceite desta correção ainda estão pendentes.
+
+## Tabelas de medidas por modelo
+
+Em 2026-12-01, o usuário pediu imagens separadas de medidas infantis, adultas e baby look. O editor passa a oferecer três uploads independentes, além da imagem da camiseta. O campo e o arquivo já existentes passam a representar a categoria infantil, preservando o upload de produção. As novas colunas são opcionais e são exibidas, quando preenchidas, na página do evento, na inscrição e no pedido avulso. Upload, substituição e remoção de cada imagem continuam separados e registrados na auditoria do evento. Migration: `2026_12_01_000005_add_adult_and_baby_look_shirt_charts.php`. O catálogo de tamanhos continua pendente da confirmação da cliente; imagens de medidas não criam tamanhos vendáveis automaticamente.

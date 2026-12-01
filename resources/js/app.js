@@ -60,7 +60,7 @@ Alpine.data('eventEditor', (initialSchedule, initialWindows, initialImages, init
     windowRows: (initialWindows ?? []).map((row, index) => ({ ...row, confirmed: String(row.confirmed), key: `window-${index}` })),
     nextKey: 1000,
     imagePreviews: { ...initialImages },
-    imageNames: { banner: '', shirt_image: '', shirt_size_chart: '' },
+    imageNames: { banner: '', shirt_image: '', shirt_size_chart: '', shirt_size_chart_adult: '', shirt_size_chart_baby_look: '' },
     formatDate: formatBrazilianDate,
     addSchedule() {
         this.scheduleRows.push({ key: `schedule-${this.nextKey++}`, day: '', time: '', activity: '' });

@@ -40,6 +40,8 @@ class SaveEventRequest extends FormRequest
             'remove_banner' => $this->boolean('remove_banner'),
             'remove_shirt_image' => $this->boolean('remove_shirt_image'),
             'remove_shirt_size_chart' => $this->boolean('remove_shirt_size_chart'),
+            'remove_shirt_size_chart_adult' => $this->boolean('remove_shirt_size_chart_adult'),
+            'remove_shirt_size_chart_baby_look' => $this->boolean('remove_shirt_size_chart_baby_look'),
         ];
 
         foreach (['schedule', 'payment_windows'] as $field) {
@@ -85,9 +87,13 @@ class SaveEventRequest extends FormRequest
             'banner' => ['nullable', 'file', 'mimes:jpeg,png,webp', 'max:5120'],
             'shirt_image' => ['nullable', 'file', 'mimes:jpeg,png,webp', 'max:5120'],
             'shirt_size_chart' => ['nullable', 'file', 'mimes:jpeg,png,webp', 'max:5120'],
+            'shirt_size_chart_adult' => ['nullable', 'file', 'mimes:jpeg,png,webp', 'max:5120'],
+            'shirt_size_chart_baby_look' => ['nullable', 'file', 'mimes:jpeg,png,webp', 'max:5120'],
             'remove_banner' => ['required', 'boolean'],
             'remove_shirt_image' => ['required', 'boolean'],
             'remove_shirt_size_chart' => ['required', 'boolean'],
+            'remove_shirt_size_chart_adult' => ['required', 'boolean'],
+            'remove_shirt_size_chart_baby_look' => ['required', 'boolean'],
             'schedule' => ['array', 'max:60'],
             'schedule.*.day' => ['required', 'date_format:d/m/Y'],
             'schedule.*.time' => ['required', 'date_format:H:i'],
@@ -159,6 +165,10 @@ class SaveEventRequest extends FormRequest
             'shirt_image.max' => 'A foto da camiseta deve ter no máximo 5 MB.',
             'shirt_size_chart.mimes' => 'A tabela de medidas deve ser JPG, PNG ou WebP.',
             'shirt_size_chart.max' => 'A tabela de medidas deve ter no máximo 5 MB.',
+            'shirt_size_chart_adult.mimes' => 'A tabela de medidas adultas deve ser JPG, PNG ou WebP.',
+            'shirt_size_chart_adult.max' => 'A tabela de medidas adultas deve ter no máximo 5 MB.',
+            'shirt_size_chart_baby_look.mimes' => 'A tabela de medidas baby look deve ser JPG, PNG ou WebP.',
+            'shirt_size_chart_baby_look.max' => 'A tabela de medidas baby look deve ter no máximo 5 MB.',
             'payment_methods.required' => 'Escolha pelo menos uma forma de pagamento.',
             'payment_methods.min' => 'Escolha pelo menos uma forma de pagamento.',
             'shirt_price.required_if' => 'Informe o valor da camiseta.',

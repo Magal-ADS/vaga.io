@@ -12,6 +12,7 @@
         </div>
         @if (session('success'))<div class="admin-success" role="status">{{ session('success') }}</div>@endif
         @error('event')<div class="registration-alert" role="alert">{{ $message }}</div>@enderror
+        @if ($event->shirt_enabled && $shirtSizeCount === 0)<div class="registration-alert" role="alert">A camiseta está ativada, mas ainda não há tamanhos cadastrados. A opção “Sim” só aparece na inscrição depois que você <a href="{{ route('admin.shirt-sizes.index') }}">cadastrar os tamanhos disponíveis</a>.</div>@endif
         <div class="panel detail-grid">
             <div>
                 <p><span class="badge {{ $event->status === \App\Enums\EventStatus::Published ? 'badge-paid' : 'badge-pending' }}">{{ $event->status === \App\Enums\EventStatus::Published ? 'Publicado' : 'Rascunho' }}</span> · {{ $event->registrations_open ? 'Inscrições abertas' : 'Inscrições fechadas' }}</p>
@@ -35,7 +36,9 @@
                 <p><strong>Fotos solicitadas</strong><br>{{ implode(', ', array_intersect_key($photoLabels, array_flip($event->requiredPhotoFields()))) ?: 'Nenhuma' }}</p>
                 @if ($event->shirt_enabled)<p><strong>Camiseta</strong><br>R$ {{ number_format((float) $event->shirt_price, 2, ',', '.') }}</p>@endif
                 @if ($shirtImageUrl)<p><strong>Imagem da camiseta</strong><br><a href="{{ $shirtImageUrl }}" target="_blank" rel="noopener">Visualizar imagem ↗</a></p>@endif
-                @if ($shirtSizeChartUrl)<p><strong>Tabela de medidas</strong><br><a href="{{ $shirtSizeChartUrl }}" target="_blank" rel="noopener">Visualizar tabela ↗</a></p>@endif
+                @foreach (['Infantil' => $shirtSizeChartUrl, 'Adulto' => $shirtSizeChartAdultUrl, 'Baby look' => $shirtSizeChartBabyLookUrl] as $chartLabel => $chartUrl)
+                    @if ($chartUrl)<p><strong>Tabela de medidas {{ strtolower($chartLabel) }}</strong><br><a href="{{ $chartUrl }}" target="_blank" rel="noopener">Visualizar tabela ↗</a></p>@endif
+                @endforeach
                 @if ($event->status === \App\Enums\EventStatus::Published)<p><a href="{{ route('organizations.events.show', ['organizationSlug' => $event->organization->slug, 'slug' => $event->slug]) }}" target="_blank" rel="noopener">Ver página pública ↗</a></p>@endif
             </aside>
         </div>

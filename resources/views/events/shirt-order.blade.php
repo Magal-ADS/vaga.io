@@ -13,12 +13,7 @@
             @if ($errors->any())<div class="registration-alert" role="alert"><strong>Revise os campos indicados.</strong><ul>@foreach ($errors->all() as $message)<li>{{ $message }}</li>@endforeach</ul></div>@endif
             <form method="post" action="{{ $storeUrl }}" class="panel shirt-order-form" x-data="shirtOrderForm({{ (float) $event->shirt_price }})" x-on:submit="submitting = true">
                 @csrf
-                @if ($shirtImageUrl || $shirtSizeChartUrl)
-                    <div class="shirt-art-grid">
-                        @if ($shirtImageUrl)<figure class="shirt-art-card"><img src="{{ $shirtImageUrl }}" alt="Imagem da camiseta do evento"><figcaption>Imagem da camiseta</figcaption></figure>@endif
-                        @if ($shirtSizeChartUrl)<figure class="shirt-art-card"><a href="{{ $shirtSizeChartUrl }}" target="_blank" rel="noopener"><img src="{{ $shirtSizeChartUrl }}" alt="Tabela de medidas da camiseta; toque para ampliar"></a><figcaption><a href="{{ $shirtSizeChartUrl }}" target="_blank" rel="noopener">Ver tabela de medidas ampliada ↗</a></figcaption></figure>@endif
-                    </div>
-                @endif
+                @include('events.partials.shirt-artwork')
                 <div class="form-grid two">
                     <div class="field full"><label for="shirt-name">Nome completo *</label><input class="input" id="shirt-name" name="name" value="{{ old('name') }}" autocomplete="name" maxlength="255" required></div>
                     <div class="field"><label for="shirt-phone">Telefone com DDD *</label><input class="input" id="shirt-phone" name="phone" type="tel" inputmode="tel" value="{{ old('phone') }}" placeholder="(16) 99999-9999" autocomplete="tel" x-on:input="formatPhone($event.target)" required></div>

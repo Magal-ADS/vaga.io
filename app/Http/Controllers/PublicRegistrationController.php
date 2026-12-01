@@ -60,6 +60,8 @@ class PublicRegistrationController extends Controller
             'sizes' => ShirtSize::query()->orderBy('sort_order')->get(),
             'shirtImageUrl' => $this->publicImageUrl($event->shirt_image_path),
             'shirtSizeChartUrl' => $this->publicImageUrl($event->shirt_size_chart_path),
+            'shirtSizeChartAdultUrl' => $this->publicImageUrl($event->shirt_size_chart_adult_path),
+            'shirtSizeChartBabyLookUrl' => $this->publicImageUrl($event->shirt_size_chart_baby_look_path),
             'homeUrl' => $this->homeUrl($organizationSlug),
             'eventUrl' => $this->eventUrl($slug, $organizationSlug),
             'storeUrl' => route($organizationSlug ? 'organizations.events.registration.store' : 'events.registration.store', $this->params($slug, $organizationSlug)),

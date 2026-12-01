@@ -105,13 +105,8 @@
                     @if ($event->shirt_enabled)
                         <p>Valor unitário: <strong>R$ {{ number_format((float) $event->shirt_price, 2, ',', '.') }}</strong>. O pedido será registrado junto com a inscrição.</p>
                         <p class="muted small">Quer somente a camiseta? <a href="{{ $shirtOrderUrl }}">Faça um pedido separado.</a></p>
-                        @if ($shirtImageUrl || $shirtSizeChartUrl)
-                            <div class="shirt-art-grid">
-                                @if ($shirtImageUrl)<figure class="shirt-art-card"><img src="{{ $shirtImageUrl }}" alt="Imagem da camiseta do evento" loading="lazy"><figcaption>Imagem da camiseta</figcaption></figure>@endif
-                                @if ($shirtSizeChartUrl)<figure class="shirt-art-card"><a href="{{ $shirtSizeChartUrl }}" target="_blank" rel="noopener"><img src="{{ $shirtSizeChartUrl }}" alt="Tabela de medidas da camiseta; toque para ampliar" loading="lazy"></a><figcaption><a href="{{ $shirtSizeChartUrl }}" target="_blank" rel="noopener">Ver tabela de medidas ampliada ↗</a></figcaption></figure>@endif
-                            </div>
-                        @endif
-                        @if ($sizes->isEmpty())<p class="demo-notice">Os tamanhos da camiseta ainda não foram divulgados. Você pode concluir a inscrição sem camiseta e consultar a organização depois.</p>@endif
+                        @include('events.partials.shirt-artwork')
+                        @if ($sizes->isEmpty())<p class="demo-notice">A organização ainda precisa cadastrar os tamanhos disponíveis. Por enquanto, é possível concluir a inscrição sem camiseta.</p>@endif
                         <div class="form-grid two">
                             <div class="field"><label for="shirt_requested">Deseja uma camiseta? *</label><select class="select" id="shirt_requested" name="shirt_requested" x-model="shirtRequested" required><option value="">Selecione</option><option value="0" @selected(old('shirt_requested') === '0')>Não</option>@if ($sizes->isNotEmpty())<option value="1" @selected(old('shirt_requested') === '1')>Sim</option>@endif</select>@error('shirt_requested')<p class="form-error">{{ $message }}</p>@enderror</div>
                             @if ($sizes->isNotEmpty())
