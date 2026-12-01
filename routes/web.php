@@ -46,7 +46,12 @@ Route::prefix('admin')->middleware(ResolveAdminOrganization::class)->group(funct
         Route::delete('users/{user}', [AdminUserController::class, 'destroy'])->name('admin.users.destroy');
         Route::post('users/{user}/restore', [AdminUserController::class, 'restore'])->name('admin.users.restore');
         Route::get('events', [EventController::class, 'index'])->name('admin.events.index');
+        Route::get('events/create', [EventController::class, 'create'])->name('admin.events.create');
+        Route::post('events', [EventController::class, 'store'])->name('admin.events.store');
         Route::get('events/{event}', [EventController::class, 'show'])->name('admin.events.show');
+        Route::get('events/{event}/edit', [EventController::class, 'edit'])->name('admin.events.edit');
+        Route::put('events/{event}', [EventController::class, 'update'])->name('admin.events.update');
+        Route::delete('events/{event}', [EventController::class, 'destroy'])->name('admin.events.destroy');
         Route::get('registrations', [RegistrationController::class, 'index'])->name('admin.registrations.index');
         Route::get('emergency-contacts', EmergencyContactsController::class)->name('admin.emergency-contacts');
         Route::get('exemptions', ExemptionController::class)->name('admin.exemptions.index');

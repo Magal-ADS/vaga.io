@@ -97,13 +97,18 @@
                     <span class="eyebrow">05 · Camiseta</span><h2 id="step-shirt">Camiseta opcional</h2>
                     @if ($event->shirt_enabled)
                         <p>Valor unitário: <strong>R$ {{ number_format((float) $event->shirt_price, 2, ',', '.') }}</strong>. O pedido será registrado junto com a inscrição.</p>
+                        @if ($sizes->isEmpty())<p class="demo-notice">Os tamanhos da camiseta ainda não foram divulgados. Você pode concluir a inscrição sem camiseta e consultar a organização depois.</p>@endif
                         <div class="form-grid two">
-                            <div class="field"><label for="shirt_requested">Deseja uma camiseta? *</label><select class="select" id="shirt_requested" name="shirt_requested" x-model="shirtRequested" required><option value="">Selecione</option><option value="0" @selected(old('shirt_requested') === '0')>Não</option><option value="1" @selected(old('shirt_requested') === '1')>Sim</option></select>@error('shirt_requested')<p class="form-error">{{ $message }}</p>@enderror</div>
+                            <div class="field"><label for="shirt_requested">Deseja uma camiseta? *</label><select class="select" id="shirt_requested" name="shirt_requested" x-model="shirtRequested" required><option value="">Selecione</option><option value="0" @selected(old('shirt_requested') === '0')>Não</option>@if ($sizes->isNotEmpty())<option value="1" @selected(old('shirt_requested') === '1')>Sim</option>@endif</select>@error('shirt_requested')<p class="form-error">{{ $message }}</p>@enderror</div>
+                            @if ($sizes->isNotEmpty())
                             <div class="field" x-show="shirtRequested === '1'"><label for="shirt_size_id">Tamanho *</label><select class="select" id="shirt_size_id" name="shirt_size_id" :required="shirtRequested === '1'"><option value="">Selecione</option>@foreach ($sizes as $size)<option value="{{ $size->id }}" @selected(old('shirt_size_id') == $size->id)>{{ $size->label }}</option>@endforeach</select>@error('shirt_size_id')<p class="form-error">{{ $message }}</p>@enderror</div>
                             <div class="field" x-show="shirtRequested === '1'"><label for="shirt_model">Modelo *</label><select class="select" id="shirt_model" name="shirt_model" :required="shirtRequested === '1'"><option value="">Selecione</option><option value="normal" @selected(old('shirt_model') === 'normal')>Normal</option><option value="baby_look" @selected(old('shirt_model') === 'baby_look')>Baby look</option></select>@error('shirt_model')<p class="form-error">{{ $message }}</p>@enderror</div>
                             <div class="field" x-show="shirtRequested === '1'"><label for="shirt_quantity">Quantidade *</label><input class="input" id="shirt_quantity" name="shirt_quantity" type="number" min="1" max="10" value="{{ old('shirt_quantity', 1) }}" x-model.number="shirtQuantity" :required="shirtRequested === '1'">@error('shirt_quantity')<p class="form-error">{{ $message }}</p>@enderror</div>
+                            @endif
                         </div>
+                        @if ($sizes->isNotEmpty())
                         <p class="registration-total" x-show="shirtRequested === '1'">Total da camiseta: <strong x-text="shirtTotal">R$ 0,00</strong></p>
+                        @endif
                     @else
                         <p>A organização não oferece camiseta neste evento.</p>
                     @endif

@@ -13,7 +13,7 @@
                     <a href="#events-section" class="btn btn-primary">Explorar eventos →</a>
                 </div>
                 <div class="hero-art" aria-hidden="true">
-                    <svg viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="75" fill="#f2e5cb"/><path d="M27 142c23-30 48-37 73-11 25-26 50-19 73 11" fill="#8eaeb1"/><path d="M54 154c17-31 35-42 46-42s29 11 46 42" fill="#fff8e9"/><path d="M94 50h12v59H94z" fill="#c39051"/><path d="M76 66h48v10H76z" fill="#c39051"/><circle cx="151" cy="59" r="13" fill="#f1c47f"/></svg>
+                    <svg viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="75" fill="#f3e6d6"/><path d="M27 142c23-30 48-37 73-11 25-26 50-19 73 11" fill="#2e7bb6"/><path d="M54 154c17-31 35-42 46-42s29 11 46 42" fill="#fff8e9"/><path d="M94 50h12v59H94z" fill="#f0a328"/><path d="M76 66h48v10H76z" fill="#f0a328"/><circle cx="151" cy="59" r="13" fill="#f0a328"/></svg>
                 </div>
             </section>
 
@@ -52,7 +52,13 @@
                         <article class="event-card" data-title="{{ $event->title }}" data-category="{{ $event->category }}" x-show="matches($el.dataset.title, $el.dataset.category)">
                             <div class="card-cover cover-{{ $cover }}">
                                 <span class="cover-tag">{{ $event->category ?? 'Evento' }}</span>
-                                <span class="cover-icon" aria-hidden="true">{{ $icon }}</span>
+                                @if ($event->banner_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($event->banner_path))
+                                    <img class="card-cover-image" src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($event->banner_path) }}" alt="">
+                                @elseif ($event->usesRetreat2027ConceptArt())
+                                    <span class="card-cover-concept" aria-hidden="true"><strong>RETIRO DE CARNAVAL</strong><span>05–09 FEV · 2027</span></span>
+                                @else
+                                    <span class="cover-icon" aria-hidden="true">{{ $icon }}</span>
+                                @endif
                             </div>
                             <div class="card-body">
                                 <h3>{{ $event->title }}</h3>

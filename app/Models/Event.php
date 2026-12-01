@@ -33,6 +33,12 @@ class Event extends Model
         ];
     }
 
+    public function usesRetreat2027ConceptArt(): bool
+    {
+        return $this->slug === 'retiro-de-carnaval-2027'
+            && $this->starts_on?->toDateString() === '2027-02-05';
+    }
+
     public function paymentWindows(): HasMany
     {
         return $this->hasMany(EventPaymentWindow::class);

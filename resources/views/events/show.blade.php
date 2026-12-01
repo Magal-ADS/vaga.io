@@ -11,7 +11,7 @@
             <div class="event-hero-copy">
                 <span class="eyebrow">{{ $event->category ?? 'Evento' }} · {{ $event->organization->name }}</span>
                 <h1 id="event-heading">{{ $event->title }}</h1>
-                <p>{{ $event->description }}</p>
+                <p>{{ \Illuminate\Support\Str::before($event->description, "\n") }}</p>
                 <div class="event-hero-actions">
                     @if ($event->registrations_open && $event->ends_on->gte(today()))
                         <a class="btn btn-primary" href="{{ $registrationUrl }}">Inscrever-se</a>
@@ -26,9 +26,17 @@
                     <a class="btn btn-hero-outline" href="{{ $trackingUrl }}">Acompanhar inscrição</a>
                 </div>
             </div>
-            <div class="event-hero-art" aria-label="{{ $bannerUrl ? 'Arte do evento' : 'Ilustração decorativa do evento' }}">
+            <div class="event-hero-art">
                 @if ($bannerUrl)
                     <img src="{{ $bannerUrl }}" alt="Arte de {{ $event->title }}">
+                @elseif ($event->usesRetreat2027ConceptArt())
+                    <div class="retreat-concept-art" aria-label="Arte conceito do Retiro de Carnaval 2027, com os dados corretos do evento">
+                        <span class="retreat-concept-kicker">{{ $event->organization->name }}</span>
+                        <strong>Retiro<br>de Carnaval <span>2027</span></strong>
+                        <span class="retreat-concept-date">05 a 09 de fevereiro</span>
+                        <span class="retreat-concept-place">Escola Norival Mendes<br>Monte Alto · SP</span>
+                        <span class="retreat-concept-note">Arte conceito adaptada</span>
+                    </div>
                 @else
                     <div class="event-symbol" aria-hidden="true">✦</div>
                     <span class="event-art-note">Arte oficial ainda não cadastrada</span>
@@ -47,7 +55,7 @@
                 <section class="panel" aria-labelledby="about-heading">
                     <span class="eyebrow">Sobre o encontro</span>
                     <h2 id="about-heading">Uma experiência para compartilhar</h2>
-                    <p>{{ $event->description }}</p>
+                    <p class="event-description">{{ $event->description }}</p>
                     <div class="event-organizer">
                         @if ($logoUrl)<img src="{{ $logoUrl }}" alt="Logo de {{ $event->organization->name }}">@else<span class="brand-mark" aria-hidden="true">✦</span>@endif
                         <div><span class="small muted">Organização</span><strong>{{ $event->organization->name }}</strong></div>
@@ -57,13 +65,14 @@
                 <section class="panel" aria-labelledby="schedule-heading">
                     <span class="eyebrow">Planeje sua participação</span>
                     <h2 id="schedule-heading">Programação</h2>
+                    @if ($event->schedule_overview)<p>{{ $event->schedule_overview }}</p>@endif
                     @if ($event->schedule)
                         <ol class="event-schedule">
                             @foreach ($event->schedule as $item)
                                 <li><span class="schedule-date">{{ \Carbon\Carbon::parse($item['day'])->format('d/m') }}</span><div><strong>{{ $item['activity'] }}</strong><span>{{ $item['time'] }}</span></div></li>
                             @endforeach
                         </ol>
-                    @else
+                    @elseif (! $event->schedule_overview)
                         <p class="muted">A programação ainda não foi publicada pela organização.</p>
                     @endif
                 </section>

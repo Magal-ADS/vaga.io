@@ -68,6 +68,9 @@ O acesso exige uma organização ativa. Com uma só organização no banco, ela 
 
 Depois de entrar, use **Equipe** (`/admin/users`) para criar contas individuais de administradores da mesma organização. Cada conta recebe seu próprio e-mail e senha, com pelo menos 8 caracteres. A tela também permite editar, desativar e reativar acessos. A conta `owner` não pode ser desativada; só o próprio titular pode alterar seus dados. O sistema ainda não envia convites por e-mail, então a senha inicial precisa ser informada diretamente à pessoa.
 
+Em **Eventos** (`/admin/events`), administradores podem criar e editar a página pública de cada evento: descrição, datas, local, valores, programação geral e horários, prazos e formas de pagamento, convite do WhatsApp, arte JPG/PNG/WebP e estado de publicação e inscrições. A arte é guardada no volume público de `storage` e aparece na página e no cartão do evento. O endereço público é gerado na criação e permanece estável quando o título muda. Eventos com inscrições, pedidos de camiseta ou patrocinadores não podem ser excluídos; despublique-os quando necessário. Após atualizar o código em produção, execute `php artisan migrate --force` para adicionar o campo de programação geral.
+No Retiro de Carnaval 2027, a página pública usa uma composição provisória com o padrão do cartaz conceito e os dados corretos enquanto não houver arte oficial. O primeiro upload de imagem pelo painel substitui essa composição automaticamente.
+
 ## Estrutura
 
 - `app/Models`, `app/Enums` e `app/Support`: entidades, estados e contexto da organização.

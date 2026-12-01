@@ -54,6 +54,41 @@ Alpine.data('eventCatalog', () => ({
     },
 }));
 
+Alpine.data('eventEditor', (initialSchedule, initialWindows, initialBanner, initialStatus) => ({
+    status: initialStatus,
+    scheduleRows: (initialSchedule ?? []).map((row, index) => ({ ...row, key: `schedule-${index}` })),
+    windowRows: (initialWindows ?? []).map((row, index) => ({ ...row, confirmed: String(row.confirmed), key: `window-${index}` })),
+    nextKey: 1000,
+    bannerPreview: initialBanner,
+    bannerName: '',
+    formatDate: formatBrazilianDate,
+    addSchedule() {
+        this.scheduleRows.push({ key: `schedule-${this.nextKey++}`, day: '', time: '', activity: '' });
+    },
+    addWindow() {
+        this.windowRows.push({ key: `window-${this.nextKey++}`, label: '', starts_on: '', ends_on: '', confirmed: '1' });
+    },
+    bannerChanged(event) {
+        const file = event.target.files?.[0];
+        if (this.bannerPreview?.startsWith('blob:')) URL.revokeObjectURL(this.bannerPreview);
+        this.bannerPreview = initialBanner;
+        this.bannerName = '';
+        event.target.setCustomValidity('');
+        if (!file) return;
+
+        if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+            event.target.setCustomValidity('Escolha uma imagem JPG, PNG ou WebP.');
+        } else if (file.size > 5 * 1024 * 1024) {
+            event.target.setCustomValidity('A arte deve ter no máximo 5 MB.');
+        } else {
+            this.bannerPreview = URL.createObjectURL(file);
+            const removeBanner = this.$el.querySelector('[name="remove_banner"]');
+            if (removeBanner) removeBanner.checked = false;
+        }
+        this.bannerName = event.target.validationMessage || file.name;
+    },
+}));
+
 Alpine.data('registrationWizard', (initialStep, shirtPrice) => ({
     step: initialStep,
     submitting: false,

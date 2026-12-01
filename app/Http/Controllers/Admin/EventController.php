@@ -2,10 +2,23 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\EventStatus;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\SaveEventRequest;
+use App\Models\AuditLog;
 use App\Models\Event;
+use App\Models\ShirtSize;
+use App\Support\TenantContext;
+use Carbon\Carbon;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Throwable;
 
 class EventController extends Controller
 {
@@ -18,11 +31,255 @@ class EventController extends Controller
         ]);
     }
 
+    public function create(): View
+    {
+        Gate::authorize('create', Event::class);
+
+        return $this->form(null);
+    }
+
+    public function store(SaveEventRequest $request): RedirectResponse
+    {
+        Gate::authorize('create', Event::class);
+        $data = $request->validated();
+        $bannerPath = $this->storeBanner($request);
+
+        try {
+            $event = DB::transaction(function () use ($request, $data, $bannerPath): Event {
+                $event = Event::query()->create($this->eventAttributes($data) + [
+                    'slug' => $this->availableSlug($data['title']),
+                    'banner_path' => $bannerPath,
+                ]);
+                $this->replacePaymentWindows($event, $data['payment_windows'] ?? []);
+                $this->audit($request, $event, 'event.created', null, $this->auditValues($event));
+
+                return $event;
+            });
+        } catch (Throwable $exception) {
+            if ($bannerPath) {
+                Storage::disk('public')->delete($bannerPath);
+            }
+            throw $exception;
+        }
+
+        return redirect()->route('admin.events.show', $event)->with('success', 'Evento criado.');
+    }
+
     public function show(int $event): View
     {
-        $record = Event::query()->withCount('registrations')->findOrFail($event);
+        $record = Event::query()->withCount('registrations')->with('paymentWindows')->findOrFail($event);
         Gate::authorize('view', $record);
 
-        return view('admin.events.show', ['event' => $record]);
+        return view('admin.events.show', [
+            'event' => $record,
+            'bannerUrl' => $record->banner_path && Storage::disk('public')->exists($record->banner_path)
+                ? Storage::disk('public')->url($record->banner_path)
+                : null,
+        ]);
+    }
+
+    public function edit(int $event): View
+    {
+        $record = Event::query()->with('paymentWindows')->findOrFail($event);
+        Gate::authorize('update', $record);
+
+        return $this->form($record);
+    }
+
+    public function update(SaveEventRequest $request, int $event): RedirectResponse
+    {
+        $record = Event::query()->with('paymentWindows')->findOrFail($event);
+        Gate::authorize('update', $record);
+        $data = $request->validated();
+        $newBannerPath = $this->storeBanner($request);
+        $previousBannerPath = $record->banner_path;
+
+        try {
+            DB::transaction(function () use ($request, $record, $data, $newBannerPath): void {
+                $before = $this->auditValues($record);
+                $record->update($this->eventAttributes($data) + [
+                    'banner_path' => $newBannerPath ?? ($data['remove_banner'] ? null : $record->banner_path),
+                ]);
+                $this->replacePaymentWindows($record, $data['payment_windows'] ?? []);
+                $record->load('paymentWindows');
+                $this->audit($request, $record, 'event.updated', $before, $this->auditValues($record));
+            });
+        } catch (Throwable $exception) {
+            if ($newBannerPath) {
+                Storage::disk('public')->delete($newBannerPath);
+            }
+            throw $exception;
+        }
+
+        if ($previousBannerPath && $previousBannerPath !== $record->banner_path) {
+            Storage::disk('public')->delete($previousBannerPath);
+        }
+
+        return redirect()->route('admin.events.show', $record)->with('success', 'Evento atualizado.');
+    }
+
+    public function destroy(Request $request, int $event): RedirectResponse
+    {
+        $record = Event::query()->findOrFail($event);
+        Gate::authorize('delete', $record);
+
+        if ($record->registrations()->exists() || $record->shirtOrders()->exists() || $record->sponsors()->exists()) {
+            throw ValidationException::withMessages(['event' => 'Este evento já tem registros vinculados. Despublique-o em vez de excluí-lo.']);
+        }
+
+        $bannerPath = $record->banner_path;
+        DB::transaction(function () use ($request, $record): void {
+            $before = $this->auditValues($record);
+            $record->update(['banner_path' => null]);
+            $record->delete();
+            $this->audit($request, $record, 'event.deleted', $before, $this->auditValues($record));
+        });
+
+        if ($bannerPath) {
+            Storage::disk('public')->delete($bannerPath);
+        }
+
+        return redirect()->route('admin.events.index')->with('success', 'Evento excluído.');
+    }
+
+    private function form(?Event $event): View
+    {
+        $schedule = collect($event?->schedule ?? [])->map(fn (array $row): array => [
+            'day' => Carbon::parse($row['day'])->format('d/m/Y'),
+            'time' => $row['time'],
+            'activity' => $row['activity'],
+        ])->all();
+        $windows = $event?->paymentWindows->map(fn ($window): array => [
+            'label' => $window->label,
+            'starts_on' => $window->starts_on->format('d/m/Y'),
+            'ends_on' => $window->ends_on->format('d/m/Y'),
+            'confirmed' => $window->confirmed ? '1' : '0',
+        ])->all() ?? [];
+
+        return view('admin.events.form', [
+            'event' => $event,
+            'scheduleRows' => old('schedule', $schedule),
+            'windowRows' => old('payment_windows', $windows),
+            'bannerUrl' => $event?->banner_path && Storage::disk('public')->exists($event->banner_path)
+                ? Storage::disk('public')->url($event->banner_path)
+                : null,
+            'shirtSizeCount' => ShirtSize::query()->count(),
+        ]);
+    }
+
+    private function eventAttributes(array $data): array
+    {
+        return [
+            'title' => $data['title'],
+            'category' => $data['category'],
+            'description' => $data['description'],
+            'schedule_overview' => $data['schedule_overview'] ?? null,
+            'starts_on' => $this->toIsoDate($data['starts_on']),
+            'ends_on' => $this->toIsoDate($data['ends_on']),
+            'location' => $data['location'],
+            'minimum_age' => $data['minimum_age'],
+            'registration_price' => $data['registration_price'],
+            'shirt_enabled' => $data['shirt_enabled'],
+            'shirt_price' => $data['shirt_enabled'] ? $data['shirt_price'] : null,
+            'payment_methods' => $data['payment_methods'],
+            'whatsapp_group_url' => $data['whatsapp_group_url'] ?: null,
+            'status' => EventStatus::from($data['status']),
+            'registrations_open' => $data['registrations_open'],
+            'schedule' => collect($data['schedule'] ?? [])->map(fn (array $row): array => [
+                'day' => $this->toIsoDate($row['day']),
+                'time' => $row['time'],
+                'activity' => $row['activity'],
+            ])->all(),
+        ];
+    }
+
+    private function replacePaymentWindows(Event $event, array $rows): void
+    {
+        $event->paymentWindows()->delete();
+
+        foreach ($rows as $row) {
+            $event->paymentWindows()->create([
+                'label' => $row['label'],
+                'starts_on' => $this->toIsoDate($row['starts_on']),
+                'ends_on' => $this->toIsoDate($row['ends_on']),
+                'confirmed' => (bool) $row['confirmed'],
+            ]);
+        }
+    }
+
+    private function storeBanner(SaveEventRequest $request): ?string
+    {
+        if (! $request->hasFile('banner')) {
+            return null;
+        }
+
+        $path = $request->file('banner')->storePublicly(
+            'event-banners/'.app(TenantContext::class)->id().'/'.Str::uuid(),
+            'public',
+        );
+
+        if ($path === false) {
+            throw ValidationException::withMessages(['banner' => 'Não foi possível salvar a arte. Tente novamente.']);
+        }
+
+        return $path;
+    }
+
+    private function availableSlug(string $title): string
+    {
+        $base = Str::slug($title) ?: 'evento';
+        $candidate = $base;
+        $suffix = 2;
+
+        while (Event::query()->withTrashed()->where('slug', $candidate)->exists()) {
+            $candidate = $base.'-'.$suffix++;
+        }
+
+        return $candidate;
+    }
+
+    private function toIsoDate(string $date): string
+    {
+        return Carbon::createFromFormat('!d/m/Y', $date)->toDateString();
+    }
+
+    private function audit(Request $request, Event $event, string $action, ?array $before, array $after): void
+    {
+        AuditLog::query()->create([
+            'user_id' => $request->user()->id,
+            'auditable_type' => Event::class,
+            'auditable_id' => $event->id,
+            'action' => $action,
+            'before_values' => $before,
+            'after_values' => $after,
+            'ip_address' => $request->ip(),
+        ]);
+    }
+
+    private function auditValues(Event $event): array
+    {
+        return [
+            'title' => $event->title,
+            'slug' => $event->slug,
+            'description' => $event->description,
+            'schedule_overview' => $event->schedule_overview,
+            'starts_on' => $event->starts_on->toDateString(),
+            'ends_on' => $event->ends_on->toDateString(),
+            'location' => $event->location,
+            'registration_price' => $event->registration_price,
+            'shirt_price' => $event->shirt_price,
+            'banner_path' => $event->banner_path,
+            'status' => $event->status->value,
+            'registrations_open' => $event->registrations_open,
+            'payment_methods' => $event->payment_methods,
+            'schedule' => $event->schedule,
+            'payment_windows' => $event->paymentWindows->map(fn ($window): array => [
+                'label' => $window->label,
+                'starts_on' => $window->starts_on->toDateString(),
+                'ends_on' => $window->ends_on->toDateString(),
+                'confirmed' => $window->confirmed,
+            ])->all(),
+            'deleted' => $event->trashed(),
+        ];
     }
 }
