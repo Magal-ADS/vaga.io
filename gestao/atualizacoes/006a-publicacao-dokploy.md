@@ -1,6 +1,6 @@
 # Atualização 06A — Publicação inicial no Dokploy
 
-Status: Preparação local concluída; publicação pendente sob responsabilidade do usuário
+Status: Aplicação publicada e atualizada; aceite do acesso administrativo pelo usuário pendente
 Data do trabalho: 2026-11-30
 
 ## Objetivo
@@ -40,3 +40,10 @@ Em 2026-11-30, o usuário pediu somente o commit da preparação e assumiu o res
 - Com autorização explícita do usuário, foi criada diretamente no banco de produção a organização inicial **Grupo de Oração Bom Pastor – RCC** e uma conta `owner`. A senha foi recebida pela entrada padrão do processo, sem constar do comando, e a gravação do hash foi verificada.
 - Verificação após a criação: página de login HTTP 200; uma organização, um usuário, nenhum evento e nenhuma inscrição. Nenhum dado fictício foi carregado.
 - A publicação ainda depende de o usuário testar o acesso administrativo e confirmar a conclusão da etapa. O evento de produção ainda precisa ser cadastrado.
+
+## Atualização da aplicação em 2026-12-01
+
+- Com autorização do usuário, os cinco commits locais até `890f072` foram enviados para `origin/main`. O Dokploy iniciou e concluiu automaticamente uma implantação com o título `docs: registrar aceite da gestão de eventos`.
+- O novo contêiner ficou saudável; `/up` e `/admin/login` responderam HTTP 200. A rota `/admin/events/create` redirecionou visitantes ao login. Os novos arquivos de CSS foram servidos com HTTP 200.
+- A única migration pendente, `2026_11_30_000002_add_schedule_overview_to_events_table`, foi executada no contêiner de produção com `php artisan migrate --force` e terminou com `DONE`.
+- O banco mantém uma organização e nenhum evento; nenhum seeder foi executado. O primeiro retiro pode ser cadastrado pelo painel. O acesso administrativo do usuário ainda precisa ser confirmado por ele antes do encerramento da etapa 06A.

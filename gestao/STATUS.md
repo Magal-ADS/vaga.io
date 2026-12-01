@@ -12,7 +12,7 @@ Atualizado em: 2026-12-01
 
 ## Em andamento
 
-A atualização 06A — publicação inicial no Dokploy — está implantada, mas ainda aguarda o teste do acesso pelo usuário e seu aceite para encerramento. Registro: [006A — Publicação no Dokploy](atualizacoes/006a-publicacao-dokploy.md). A arte oficial final do primeiro retiro ainda depende do arquivo corrigido da cliente; a composição adaptada permanece na página pública até o upload. Os dados do evento estão em [Referência do Retiro de Carnaval 2027](REFERENCIA-RETIRO-2027.md).
+A atualização 06A — publicação inicial no Dokploy — recebeu o código até `890f072` em 2026-12-01, com implantação saudável e migration aplicada; ainda aguarda o teste do acesso pelo usuário e seu aceite para encerramento. O banco de produção não tem eventos cadastrados. Registro: [006A — Publicação no Dokploy](atualizacoes/006a-publicacao-dokploy.md). A arte oficial final do primeiro retiro ainda depende do arquivo corrigido da cliente; a composição adaptada permanece na página pública até o upload. Os dados do evento estão em [Referência do Retiro de Carnaval 2027](REFERENCIA-RETIRO-2027.md).
 
 ## Como manter este arquivo
 
