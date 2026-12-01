@@ -89,9 +89,10 @@ Alpine.data('eventEditor', (initialSchedule, initialWindows, initialImages, init
     },
 }));
 
-Alpine.data('registrationWizard', (initialStep, shirtPrice, hasPhotos) => ({
+Alpine.data('registrationWizard', (initialStep, shirtPrice, hasPhotos, initialHasPhone) => ({
     step: initialStep,
     hasPhotos,
+    hasParticipantPhone: initialHasPhone,
     get totalSteps() { return this.hasPhotos ? 6 : 5; },
     get displayStep() { return this.step + 1 - (!this.hasPhotos && this.step > 3 ? 1 : 0); },
     submitting: false,

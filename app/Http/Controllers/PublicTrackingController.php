@@ -53,7 +53,7 @@ class PublicTrackingController extends Controller
                 ->with(['payments', 'shirtOrders.payments', 'shirtOrders.size'])
                 ->where('event_id', $event->id)
                 ->where('tracking_code', $code)
-                ->where('phone', $phone)
+                ->matchesContactPhone($phone)
                 ->first();
 
             // Códigos antigos podiam conter tanto a letra O quanto o número 0.
@@ -62,7 +62,7 @@ class PublicTrackingController extends Controller
                 $matches = Registration::query()
                     ->with(['payments', 'shirtOrders.payments', 'shirtOrders.size'])
                     ->where('event_id', $event->id)
-                    ->where('phone', $phone)
+                    ->matchesContactPhone($phone)
                     ->whereRaw("REPLACE(tracking_code, 'O', '0') = ?", [str_replace('O', '0', $code)])
                     ->limit(2)
                     ->get();
@@ -89,6 +89,7 @@ class PublicTrackingController extends Controller
             'homeUrl' => $organizationSlug ? route('organizations.home', $organizationSlug) : route('home'),
             'eventUrl' => route($organizationSlug ? 'organizations.events.show' : 'events.show', $params),
             'lookupUrl' => route($organizationSlug ? 'organizations.events.tracking.lookup' : 'events.tracking.lookup', $params),
+            'recoveryUrl' => route($organizationSlug ? 'organizations.events.tracking.recovery' : 'events.tracking.recovery', $params),
             'whatsappUrl' => SafeWhatsappInvite::url($event->whatsapp_group_url),
         ])->header('Cache-Control', 'no-store, private');
     }

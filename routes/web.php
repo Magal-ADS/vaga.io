@@ -20,6 +20,7 @@ use App\Http\Controllers\PublicHomeController;
 use App\Http\Controllers\PublicRegistrationController;
 use App\Http\Controllers\PublicShirtOrderController;
 use App\Http\Controllers\PublicTrackingController;
+use App\Http\Controllers\PublicTrackingRecoveryController;
 use App\Http\Middleware\ResolveAdminOrganization;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +31,10 @@ Route::post('/e/{slug}/inscricao', [PublicRegistrationController::class, 'store'
 Route::get('/e/{slug}/inscricao/concluida/{code}', [PublicRegistrationController::class, 'confirmation'])->name('events.registration.confirmation');
 Route::get('/e/{slug}/acompanhar', [PublicTrackingController::class, 'create'])->name('events.tracking');
 Route::post('/e/{slug}/acompanhar', [PublicTrackingController::class, 'lookup'])->middleware('throttle:10,1')->name('events.tracking.lookup');
+Route::get('/e/{slug}/recuperar-codigo', [PublicTrackingRecoveryController::class, 'create'])->name('events.tracking.recovery');
+Route::post('/e/{slug}/recuperar-codigo', [PublicTrackingRecoveryController::class, 'search'])->middleware('throttle:5,1')->name('events.tracking.recovery.search');
+Route::post('/e/{slug}/recuperar-codigo/{registration}', [PublicTrackingRecoveryController::class, 'renew'])->middleware('throttle:5,1')->name('events.tracking.recovery.renew');
+Route::get('/e/{slug}/recuperar-codigo/confirmado', [PublicTrackingRecoveryController::class, 'confirmation'])->name('events.tracking.recovery.confirmation');
 Route::get('/e/{slug}/camisetas', [PublicShirtOrderController::class, 'create'])->name('events.shirts.create');
 Route::post('/e/{slug}/camisetas', [PublicShirtOrderController::class, 'store'])->middleware('throttle:5,1')->name('events.shirts.store');
 Route::get('/e/{slug}/camisetas/recebido/{code}', [PublicShirtOrderController::class, 'confirmation'])->name('events.shirts.confirmation');
@@ -40,6 +45,10 @@ Route::post('/o/{organizationSlug}/e/{slug}/inscricao', [PublicRegistrationContr
 Route::get('/o/{organizationSlug}/e/{slug}/inscricao/concluida/{code}', [PublicRegistrationController::class, 'confirmationForOrganization'])->name('organizations.events.registration.confirmation');
 Route::get('/o/{organizationSlug}/e/{slug}/acompanhar', [PublicTrackingController::class, 'createForOrganization'])->name('organizations.events.tracking');
 Route::post('/o/{organizationSlug}/e/{slug}/acompanhar', [PublicTrackingController::class, 'lookupForOrganization'])->middleware('throttle:10,1')->name('organizations.events.tracking.lookup');
+Route::get('/o/{organizationSlug}/e/{slug}/recuperar-codigo', [PublicTrackingRecoveryController::class, 'createForOrganization'])->name('organizations.events.tracking.recovery');
+Route::post('/o/{organizationSlug}/e/{slug}/recuperar-codigo', [PublicTrackingRecoveryController::class, 'searchForOrganization'])->middleware('throttle:5,1')->name('organizations.events.tracking.recovery.search');
+Route::post('/o/{organizationSlug}/e/{slug}/recuperar-codigo/{registration}', [PublicTrackingRecoveryController::class, 'renewForOrganization'])->middleware('throttle:5,1')->name('organizations.events.tracking.recovery.renew');
+Route::get('/o/{organizationSlug}/e/{slug}/recuperar-codigo/confirmado', [PublicTrackingRecoveryController::class, 'confirmationForOrganization'])->name('organizations.events.tracking.recovery.confirmation');
 Route::get('/o/{organizationSlug}/e/{slug}/camisetas', [PublicShirtOrderController::class, 'createForOrganization'])->name('organizations.events.shirts.create');
 Route::post('/o/{organizationSlug}/e/{slug}/camisetas', [PublicShirtOrderController::class, 'storeForOrganization'])->middleware('throttle:5,1')->name('organizations.events.shirts.store');
 Route::get('/o/{organizationSlug}/e/{slug}/camisetas/recebido/{code}', [PublicShirtOrderController::class, 'confirmationForOrganization'])->name('organizations.events.shirts.confirmation');

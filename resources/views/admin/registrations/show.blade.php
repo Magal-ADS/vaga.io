@@ -11,7 +11,7 @@
         <div class="section-heading"><div><span class="eyebrow">Inscrição {{ $registration->tracking_code }}</span><h2>{{ $registration->full_name }} @if ($registration->is_demo)<span class="soon">Demonstração</span>@endif</h2><p class="muted">{{ $registration->event->title }}</p></div></div>
         <div class="panel detail-grid">
             <div>
-                <div class="info-block"><h4>Contato</h4><p>{{ $registration->phone }}</p></div>
+                <div class="info-block"><h4>Contato do participante</h4><p>{{ $registration->phone ?: 'Não possui telefone' }}</p></div>
                 <div class="info-block"><h4>Data de nascimento</h4><p>{{ $registration->birth_date->format('d/m/Y') }} · {{ $registration->age }} anos</p></div>
                 <div class="info-block"><h4>Endereço</h4><p>{{ $registration->address }}</p></div>
                 <div class="emergency-block"><h3>Contatos de emergência</h3>

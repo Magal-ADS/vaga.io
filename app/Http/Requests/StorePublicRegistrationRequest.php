@@ -29,30 +29,37 @@ class StorePublicRegistrationRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
+        $hasPhone = array_key_exists('has_phone', $this->all())
+            ? $this->input('has_phone')
+            : ($this->filled('phone') ? '1' : '0');
         $phones = [];
         foreach (['phone', 'guardian_one_phone', 'guardian_two_phone'] as $field) {
             if ($this->filled($field)) {
                 $phones[$field] = BrazilianPhone::normalize((string) $this->input($field));
             }
         }
-        $this->merge($phones);
+        if ($hasPhone === '0') {
+            $phones['phone'] = null;
+        }
+        $this->merge(['has_phone' => $hasPhone, ...$phones]);
     }
 
     public function rules(): array
     {
         $event = $this->eventForRegistration();
         $requiredPhotos = $event->requiredPhotoFields();
-        $phone = ['required', 'regex:/^[1-9][0-9](?:9[0-9]{8}|[2-9][0-9]{7})$/'];
+        $phonePattern = 'regex:/^[1-9][0-9](?:9[0-9]{8}|[2-9][0-9]{7})$/';
 
         return [
             'full_name' => ['required', 'string', 'min:3', 'max:255'],
             'birth_date' => ['required', 'date_format:d/m/Y'],
-            'phone' => $phone,
+            'has_phone' => ['required', 'boolean'],
+            'phone' => ['required_if:has_phone,1', 'nullable', $phonePattern],
             'address' => ['required', 'string', 'min:10', 'max:1000'],
             'guardian_one_name' => ['required', 'string', 'min:3', 'max:255'],
-            'guardian_one_phone' => $phone,
+            'guardian_one_phone' => ['required', $phonePattern],
             'guardian_two_name' => ['required', 'string', 'min:3', 'max:255'],
-            'guardian_two_phone' => $phone,
+            'guardian_two_phone' => ['required', $phonePattern],
             'allergy' => ['nullable', 'string', 'max:1000'],
             'dietary_restriction' => ['nullable', 'string', 'max:1000'],
             'sport' => ['nullable', 'string', 'max:255'],
@@ -111,6 +118,8 @@ class StorePublicRegistrationRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'has_phone.required' => 'Informe se o participante possui telefone.',
+            'phone.required_if' => 'Informe o telefone do participante ou marque que ele não possui número.',
             'phone.regex' => 'Informe um telefone brasileiro com DDD válido.',
             'guardian_one_phone.regex' => 'Informe um telefone brasileiro com DDD válido.',
             'guardian_two_phone.regex' => 'Informe um telefone brasileiro com DDD válido.',

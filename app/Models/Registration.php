@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\RegistrationStatus;
 use App\Models\Concerns\BelongsToOrganization;
 use Database\Factories\RegistrationFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -44,6 +45,14 @@ class Registration extends Model
     protected function age(): Attribute
     {
         return Attribute::get(fn (): int => $this->birth_date->age);
+    }
+
+    public function scopeMatchesContactPhone(Builder $query, string $phone): Builder
+    {
+        return $query->where(fn (Builder $phones): Builder => $phones
+            ->where('phone', $phone)
+            ->orWhere('guardian_one_phone', $phone)
+            ->orWhere('guardian_two_phone', $phone));
     }
 
     public function event(): BelongsTo

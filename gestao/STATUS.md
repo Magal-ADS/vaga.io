@@ -18,6 +18,8 @@ Em 2026-12-01, o recorte das etapas 07, 08 e 09 — imagens da camiseta e das me
 
 Um novo recorte urgente da etapa 07 foi publicado no Dokploy em 2026-12-01, no commit `72eb353`: o administrador pode escolher separadamente quais fotos serão obrigatórias em cada evento. A migration foi aplicada em produção e os eventos anteriores conservaram as três opções ativas por padrão. O teste funcional e o aceite do usuário ainda estão pendentes. Registro: [007 — Operação administrativa](atualizacoes/007-operacao-administrativa.md).
 
+A atualização 06B foi iniciada em 2026-12-01 por pedido do usuário: recuperação do código de acompanhamento pelo telefone do participante ou de um responsável, e telefone do participante opcional quando ele não possuir número. O código está em verificação local e ainda não foi publicado. Registro: [006B — Recuperação e telefone opcional](atualizacoes/006b-recuperacao-e-telefone-opcional.md).
+
 ## Como manter este arquivo
 
 Atualize este resumo quando o usuário confirmar a conclusão de uma atualização. O histórico detalhado fica em `atualizacoes/`; tarefas e ordem ficam em `PLANO.md`.

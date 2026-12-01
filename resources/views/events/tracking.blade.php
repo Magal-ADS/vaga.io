@@ -6,7 +6,7 @@
     @include('partials.public-header', ['active' => 'events'])
     <main class="main container tracking-page">
         <a href="{{ $eventUrl }}" class="back-link">← Voltar ao evento</a>
-        <div class="section-heading"><div><span class="eyebrow">{{ $event->title }}</span><h1>Acompanhar inscrição</h1><p class="muted">Informe o código recebido ao se inscrever e o telefone do participante preenchido em Dados pessoais.</p></div></div>
+        <div class="section-heading"><div><span class="eyebrow">{{ $event->title }}</span><h1>Acompanhar inscrição</h1><p class="muted">Informe o código recebido ao se inscrever e o telefone do participante ou de um dos responsáveis.</p></div></div>
 
         <form method="post" action="{{ $lookupUrl }}" class="panel tracking-form" x-data="trackingLookup()">
             @csrf
@@ -14,9 +14,9 @@
             @if ($errors->any())<div class="registration-alert" role="alert">Confira o código e o telefone informados.</div>@endif
             <div class="form-grid two">
                 <div class="field"><label for="code">Código de acompanhamento</label><input class="input tracking-code-input" id="code" name="code" value="{{ old('code', $code) }}" maxlength="16" required autocomplete="off" autocapitalize="characters" placeholder="Ex.: ABCD2345">@error('code')<p class="form-error">{{ $message }}</p>@enderror</div>
-                <div class="field"><label for="tracking-phone">Telefone do participante com DDD</label><input class="input" id="tracking-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="(16) 99999-9999" x-on:input="formatPhone($event.target)" x-on:change="formatPhone($event.target)">@error('phone')<p class="form-error">{{ $message }}</p>@enderror</div>
+                <div class="field"><label for="tracking-phone">Telefone do participante ou responsável com DDD</label><input class="input" id="tracking-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="(16) 99999-9999" x-on:input="formatPhone($event.target)" x-on:change="formatPhone($event.target)">@error('phone')<p class="form-error">{{ $message }}</p>@enderror</div>
             </div>
-            <button class="btn btn-primary" type="submit">Consultar situação</button>
+            <div class="tracking-form-actions"><button class="btn btn-primary" type="submit">Consultar situação</button><a class="btn btn-outline" href="{{ $recoveryUrl }}">Perdi meu código de acompanhamento</a></div>
         </form>
 
         @if ($registration)

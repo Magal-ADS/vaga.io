@@ -124,6 +124,32 @@ class PublicRegistrationTest extends TestCase
         $this->assertSame(0, Registration::query()->latest('id')->firstOrFail()->photos()->count());
     }
 
+    public function test_participant_without_phone_can_register_and_use_guardian_contact(): void
+    {
+        $event = $this->event();
+        $size = ShirtSize::factory()->create(['label' => 'P']);
+        $data = $this->data([
+            'has_phone' => '0',
+            'phone' => null,
+            'shirt_requested' => '1',
+            'shirt_size_id' => $size->id,
+            'shirt_model' => 'normal',
+            'shirt_quantity' => '1',
+        ]);
+
+        $this->post(route('events.registration.store', $event->slug), $data)->assertRedirect();
+        $registration = Registration::query()->firstOrFail();
+        $this->assertNull($registration->phone);
+        $this->assertSame($registration->guardian_one_phone, $registration->shirtOrders()->firstOrFail()->phone);
+        $this->post(route('events.tracking.lookup', $event->slug), [
+            'code' => $registration->tracking_code,
+            'phone' => $registration->guardian_two_phone,
+        ])->assertOk()->assertSee('Inscrição de Maria');
+
+        $this->post(route('events.registration.store', $event->slug), $this->data(['has_phone' => '1', 'phone' => null]))
+            ->assertSessionHasErrors('phone');
+    }
+
     public function test_minor_needs_guardian_consent_and_minimum_age_is_checked_on_event_start(): void
     {
         $event = $this->event();

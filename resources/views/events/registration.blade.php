@@ -26,7 +26,7 @@
             @php
                 $initialStep = 0;
                 $stepFields = [
-                    ['full_name', 'birth_date', 'phone', 'address'],
+                    ['full_name', 'birth_date', 'has_phone', 'phone', 'address'],
                     ['guardian_one_name', 'guardian_one_phone', 'guardian_two_name', 'guardian_two_phone'],
                     ['allergy', 'dietary_restriction', 'sport', 'likes_dancing', 'likes_games', 'instrument', 'sings', 'dances', 'talent', 'previous_retreat', 'previous_retreat_name', 'ministry'],
                     array_keys($requestedPhotos),
@@ -37,7 +37,7 @@
                     if ($errors->hasAny($fields)) { $initialStep = $index; break; }
                 }
             @endphp
-            <form action="{{ $storeUrl }}" method="post" enctype="multipart/form-data" class="registration-form panel" x-data="registrationWizard({{ $initialStep }}, {{ (float) $event->shirt_price }}, @js((bool) $requestedPhotos))" x-on:submit="submitting = true">
+            <form action="{{ $storeUrl }}" method="post" enctype="multipart/form-data" class="registration-form panel" x-data="registrationWizard({{ $initialStep }}, {{ (float) $event->shirt_price }}, @js((bool) $requestedPhotos), @js(old('has_phone', old('phone') ? '1' : '')))" x-on:submit="submitting = true">
                 @csrf
                 <div class="registration-progress"><span>Etapa <span x-text="displayStep">1</span> de <span x-text="totalSteps">{{ $requestedPhotos ? 6 : 5 }}</span></span><div class="progress" aria-hidden="true"><span :style="`width: ${(displayStep / totalSteps) * 100}%`"></span></div></div>
 
@@ -46,7 +46,8 @@
                     <div class="form-grid two">
                         <div class="field full"><label for="full_name">Nome completo *</label><input class="input" id="full_name" name="full_name" value="{{ old('full_name') }}" required maxlength="255" autocomplete="name">@error('full_name')<p class="form-error">{{ $message }}</p>@enderror</div>
                         <div class="field"><label for="birth_date">Data de nascimento *</label><input class="input" id="birth_date" name="birth_date" type="text" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" maxlength="10" value="{{ old('birth_date') }}" x-on:input="formatBirthDate($event)" required><span class="field-hint">Digite dia, mês e ano. Idade mínima: {{ $event->minimum_age }} anos no início do evento.</span>@error('birth_date')<p class="form-error">{{ $message }}</p>@enderror</div>
-                        <div class="field"><label for="phone">Telefone com DDD *</label><input class="input" id="phone" name="phone" type="tel" inputmode="tel" value="{{ old('phone') }}" required autocomplete="tel" placeholder="(16) 99999-9999" data-phone-mask x-on:input="formatPhone($event.target)" x-on:change="formatPhone($event.target)">@error('phone')<p class="form-error">{{ $message }}</p>@enderror</div>
+                        <div class="field"><label for="has_phone">O participante possui telefone? *</label><select class="select" id="has_phone" name="has_phone" x-model="hasParticipantPhone" x-on:change="if (hasParticipantPhone === '0') $refs.participantPhone.value = ''" required><option value="">Selecione</option><option value="1" @selected(old('has_phone') === '1')>Sim</option><option value="0" @selected(old('has_phone') === '0')>Não</option></select>@error('has_phone')<p class="form-error">{{ $message }}</p>@enderror</div>
+                        <div class="field" x-show="hasParticipantPhone === '1'" x-cloak><label for="phone">Telefone do participante com DDD *</label><input class="input" id="phone" name="phone" type="tel" inputmode="tel" value="{{ old('phone') }}" x-ref="participantPhone" :required="hasParticipantPhone === '1'" :disabled="hasParticipantPhone !== '1'" autocomplete="tel" placeholder="(16) 99999-9999" data-phone-mask x-on:input="formatPhone($event.target)" x-on:change="formatPhone($event.target)">@error('phone')<p class="form-error">{{ $message }}</p>@enderror</div>
                         <div class="field full"><label for="address">Endereço completo *</label><textarea class="textarea" id="address" name="address" required maxlength="1000" autocomplete="street-address" placeholder="Rua, número, complemento, bairro, cidade, estado e CEP">{{ old('address') }}</textarea>@error('address')<p class="form-error">{{ $message }}</p>@enderror</div>
                     </div>
                 </section>
