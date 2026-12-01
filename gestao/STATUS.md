@@ -22,7 +22,7 @@ A atualização 06B foi publicada no Dokploy em 2026-12-01, no commit `053a442`:
 
 Na revisão da etapa 08, o usuário identificou que “Sim” não aparece no pedido de camiseta da inscrição. O evento de produção está com camisetas habilitadas, mas sem tamanhos ativos na organização. A arte de medidas mostra somente tamanhos infantis; a lista de tamanhos realmente disponíveis foi solicitada ao usuário antes de aceitar pedidos. Registro: [008 — Camisetas](atualizacoes/008-camisetas-patrocinadores-relatorios.md).
 
-Está em desenvolvimento o upload separado de tabelas de medidas infantil, adulto e baby look no editor do evento. A tabela atual será preservada como infantil. O catálogo de tamanhos em produção continua aguardando a lista real da cliente; nenhuma opção de compra será inventada. Registro: [008 — Camisetas](atualizacoes/008-camisetas-patrocinadores-relatorios.md).
+O upload separado de tabelas de medidas infantil, adulto e baby look foi publicado no Dokploy em 2026-12-01, no commit `9b2f281`, com migration aplicada e contêiner saudável. A tabela atual foi preservada como infantil. O catálogo de tamanhos em produção continua aguardando a lista real da cliente; nenhuma opção de compra foi inventada. O teste funcional e o aceite do usuário ainda estão pendentes. Registro: [008 — Camisetas](atualizacoes/008-camisetas-patrocinadores-relatorios.md).
 
 ## Como manter este arquivo
 
