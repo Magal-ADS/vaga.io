@@ -12,11 +12,11 @@ Atualizado em: 2026-12-01
 
 ## Em andamento
 
-A atualização 06A — publicação inicial no Dokploy — recebeu o código até `e15e1fe` em 2026-12-01, com implantação saudável e migrations aplicadas; ainda aguarda o teste do acesso pelo usuário e seu aceite para encerramento. O banco de produção não recebeu dados fictícios e o primeiro evento ainda precisa ser cadastrado no painel. Registro: [006A — Publicação no Dokploy](atualizacoes/006a-publicacao-dokploy.md). A arte oficial final do primeiro retiro ainda depende do arquivo corrigido da cliente; a composição adaptada permanece na página pública até o upload. Os dados do evento estão em [Referência do Retiro de Carnaval 2027](REFERENCIA-RETIRO-2027.md).
+A atualização 06A — publicação inicial no Dokploy — recebeu o código até `72eb353` em 2026-12-01, com implantação saudável e migrations aplicadas; ainda aguarda o teste do acesso pelo usuário e seu aceite para encerramento. O banco de produção não recebeu dados fictícios e já contém um evento criado pelo painel. Registro: [006A — Publicação no Dokploy](atualizacoes/006a-publicacao-dokploy.md). A arte oficial final do primeiro retiro ainda depende do arquivo corrigido da cliente; a composição adaptada permanece na página pública até o upload. Os dados do evento estão em [Referência do Retiro de Carnaval 2027](REFERENCIA-RETIRO-2027.md).
 
 Em 2026-12-01, o recorte das etapas 07, 08 e 09 — imagens da camiseta e das medidas, controle do grupo de WhatsApp, tamanhos e pedidos de camiseta, e PWA instalável — foi publicado no Dokploy após autorização do usuário. As duas migrations foram aplicadas e o PWA passou na verificação de instalação do Chrome no domínio HTTPS. Ainda depende de teste funcional e aceite do usuário; patrocinadores, relatórios e outras ações da etapa 07 seguem pendentes. Registros: [007](atualizacoes/007-operacao-administrativa.md), [008](atualizacoes/008-camisetas-patrocinadores-relatorios.md) e [009](atualizacoes/009-pwa-acabamento.md).
 
-Um novo recorte urgente da etapa 07 está em andamento: o administrador pode escolher separadamente quais fotos serão obrigatórias em cada evento. Os eventos anteriores conservam as três opções ativas após a migration. Registro: [007 — Operação administrativa](atualizacoes/007-operacao-administrativa.md).
+Um novo recorte urgente da etapa 07 foi publicado no Dokploy em 2026-12-01, no commit `72eb353`: o administrador pode escolher separadamente quais fotos serão obrigatórias em cada evento. A migration foi aplicada em produção e os eventos anteriores conservaram as três opções ativas por padrão. O teste funcional e o aceite do usuário ainda estão pendentes. Registro: [007 — Operação administrativa](atualizacoes/007-operacao-administrativa.md).
 
 ## Como manter este arquivo
 

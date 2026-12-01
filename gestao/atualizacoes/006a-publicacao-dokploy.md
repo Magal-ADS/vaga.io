@@ -54,3 +54,9 @@ Em 2026-11-30, o usuário pediu somente o commit da preparação e assumiu o res
 - As migrations `2026_12_01_000001_add_shirt_artwork_to_events_table` e `2026_12_01_000002_add_public_shirt_order_fields` foram executadas com `php artisan migrate --force` no contêiner de produção; ambas terminaram com `DONE`. Nenhum seeder foi executado.
 - `/up`, `/admin/login`, `/manifest.webmanifest`, `/pwa-icons/icon-192.png` e `/sw.js` responderam HTTP 200. `/admin/shirts` redirecionou o visitante ao login. No Chrome, o manifesto e os critérios de instalação PWA no domínio HTTPS não apresentaram erros e o service worker estava ativo.
 - A revisão funcional e o aceite do usuário continuam pendentes para encerrar os respectivos recortes; o primeiro evento ainda precisa ser cadastrado no banco de produção.
+
+## Configuração de fotos por evento em 2026-12-01
+
+- O commit `72eb353` foi enviado para `origin/main` após pedido urgente do usuário e implantado automaticamente pelo Dokploy.
+- A migration `2026_12_01_000003_add_event_photo_requirements` terminou com `DONE` no contêiner de produção. As três opções têm valor padrão ativado, preservando o comportamento das inscrições anteriores até o admin alterá-las em cada evento.
+- O serviço ficou saudável; `/up` e `/admin/login` responderam HTTP 200. Nenhum seeder foi executado. O usuário ainda precisa testar e aceitar este recorte.
