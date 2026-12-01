@@ -21,8 +21,12 @@ Fonte de requisitos: [`CONSTRUCAO.md`](../CONSTRUCAO.md). Este plano organiza o 
   - [ ] Configurar e publicar a aplicação e o banco no Dokploy. O usuário assumiu esta parte em 2026-11-30.
 - [ ] **07. Operação administrativa** — Gerir eventos, inscrições e demais ações operacionais exigidas no painel, com auditoria das mudanças sensíveis. Referência: **Painel administrativo (login)**, **Modelagem (migrations)**.
   - [x] ~~Permitir que administradores criem e gerenciem contas individuais de outros administradores da própria organização. Origem: pedido do usuário em 2026-11-30; requisito já previsto em **Painel administrativo (login) → Usuários** de `CONSTRUCAO.md`.~~ [Histórico](atualizacoes/007-operacao-administrativa.md)
+  - [x] ~~Criar e editar eventos no painel com programação geral, horários, prazos, valores, WhatsApp, upload de arte e publicação. O primeiro evento é o [Retiro de Carnaval 2027](REFERENCIA-RETIRO-2027.md). Origem: pedido do usuário em 2026-11-30 e requisito de **Eventos** em `CONSTRUCAO.md`.~~ [Histórico](atualizacoes/007-operacao-administrativa.md)
 - [ ] **08. Camisetas, patrocinadores e relatórios** — Entregar esses fluxos e suas verificações conforme o documento de construção. Referência: **Modelagem (migrations)**, **Painel administrativo (login)**.
+  - [ ] Permitir cadastrar tamanhos de camiseta da organização antes de liberar pedidos no primeiro retiro; o usuário ainda receberá a lista de tamanhos da cliente. Origem: referência do evento enviada em 2026-11-30.
 - [ ] **09. PWA, acabamento e entrega** — Tornar a aplicação instalável, concluir a interface responsiva, revisar testes, documentação e entregáveis. Referência: **PWA instalável**, **Design**, **Entregáveis**.
+  - [x] ~~Aplicar a paleta do cartaz conceito ao app e divulgar o primeiro retiro com uma composição do padrão visual e dados corretos. Origem: pedido do usuário em 2026-11-30.~~ [Histórico](atualizacoes/007-operacao-administrativa.md)
+  - [ ] Substituir a composição do Retiro de Carnaval 2027 pela arte oficial quando a cliente enviar o arquivo corrigido. Origem: divergências de nome, data e local no cartaz conceito recebido em 2026-11-30.
 
 ## Fora da implementação atual
 

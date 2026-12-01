@@ -1,6 +1,6 @@
 # Atualização 07 — Operação administrativa
 
-Status: Gestão de administradores concluída após aceite do usuário; atualização 07 em andamento
+Status: Gestão de administradores e gestão de eventos concluídas após aceite do usuário; atualização 07 em andamento
 Data do trabalho: 2026-11-30
 
 ## Objetivo
@@ -25,7 +25,7 @@ Testes de criação e login individual, isolamento entre organizações, valida�
 
 ## Pendências
 
-- Eventos, inscrições e as demais ações operacionais da atualização 07 continuam pendentes.
+- Inscrições e as demais ações operacionais da atualização 07 continuam pendentes. A gestão de eventos foi concluída no segundo recorte abaixo.
 
 ## Ajuste após revisão do usuário
 
@@ -36,3 +36,23 @@ Em 2026-11-30, o usuário pediu reduzir de 12 para 8 caracteres o mínimo da sen
 O usuário testou a criação da conta no app local, confirmou que funcionou após o ajuste para 8 caracteres e autorizou o commit em 2026-11-30. O recorte de gestão de administradores foi marcado como concluído no plano; a etapa 07 permanece aberta.
 
 Referência do commit de implementação: `1a43ade`.
+
+## Segundo recorte: eventos e identidade visual
+
+Em 2026-11-30, o usuário enviou os dados completos do primeiro evento e o cartaz conceito, pedindo a paleta visual e ferramentas para criar eventos pelo painel. A referência funcional foi preservada em [Referência do Retiro de Carnaval 2027](../REFERENCIA-RETIRO-2027.md). O cartaz mostra nome, data e local diferentes dos dados confirmados do retiro; foi pedida uma decisão ao usuário antes de publicar a imagem integral.
+
+O formulário administrativo de eventos foi ampliado para editar descrição, período, local, idade mínima, valores, camiseta, formas e janelas de pagamento, programação geral e atividades com horário, WhatsApp, arte e publicação. A imagem pública é armazenada no disco público persistente e o painel registra auditoria das mudanças. A paleta do cartaz (azul, vinho, creme e dourado) foi aplicada ao app local. Como os tamanhos de camiseta ainda não foram informados, o painel avisa quando não existem tamanhos e a inscrição pública não oferece pedido de camiseta nessa situação. Os demais itens da etapa 07 seguem pendentes.
+
+Verificações em 2026-11-30: `php artisan test` passou com 40 testes e 417 asserções; `vendor/bin/pint --test`, `npm run build` e `git diff --check` passaram. A migration de programação geral foi aplicada no banco Docker local; `/up` e `/admin/login` responderam HTTP 200. O armazenamento público montado foi testado com um arquivo temporário, removido em seguida. O formulário foi aberto no navegador e o botão de adicionar horário funcionou. Não houve implantação em produção neste recorte.
+
+Após o usuário autorizar a continuação, foi extraído somente o padrão azul do cartaz e criado um banner conceito com nome, data e local corretos. Ele aparece exclusivamente no Retiro de Carnaval 2027 enquanto não há upload; a arte oficial carregada pelo administrador tem prioridade. Os registros locais SQLite e Docker do evento receberam a descrição fornecida pelo usuário e a programação demonstrativa foi retirada, pois os horários reais não foram informados. Os demais dados locais do evento e as inscrições existentes foram preservados. Isso não altera o banco de produção.
+
+Verificação final em 2026-11-30: 41 testes e 426 asserções passaram; Pint, build Vite e `git diff --check` passaram. A imagem Docker local foi reconstruída; `/up` e a página pública do retiro retornam HTTP 200. A arte e o layout foram inspecionados em capturas de tela desktop e mobile; o conteúdo correto foi confirmado na página pública.
+
+### Aceite em 2026-12-01
+
+O usuário revisou a atualização local, disse que ficou perfeita e autorizou o commit. O recorte de eventos e a composição visual provisória foram marcados como concluídos no plano. A atualização 07 permanece aberta para inscrições e as outras operações do painel; o item de substituição pela arte oficial final permanece pendente. A implantação em produção e a migration nova não foram executadas nesta entrega.
+
+Arquivos principais: `app/Http/Controllers/Admin/EventController.php`, `app/Http/Requests/SaveEventRequest.php`, `app/Models/Event.php`, `database/migrations/2026_11_30_000002_add_schedule_overview_to_events_table.php`, `resources/views/admin/events/`, `resources/views/events/show.blade.php`, `resources/views/home.blade.php`, `resources/css/`, `resources/images/retiro-2027-conceito-padrao.png`, `tests/Feature/AdminEventManagementTest.php` e `gestao/REFERENCIA-RETIRO-2027.md`.
+
+Referência do commit de implementação: `579f099`.
