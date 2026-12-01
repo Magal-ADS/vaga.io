@@ -86,22 +86,27 @@ class ShirtSizeController extends Controller
     private function validateSize(Request $request, ?ShirtSize $size = null): array
     {
         $request->merge(['label' => mb_strtoupper(trim((string) $request->input('label')))]);
+        if (! $request->has('category')) {
+            $request->merge(['category' => $size?->category ?? 'adulto']);
+        }
         $unique = Rule::unique('shirt_sizes', 'label')->where('organization_id', app(TenantContext::class)->id());
         $unique = $size ? $unique->ignore($size->id) : $unique->whereNull('deleted_at');
 
         return $request->validate([
             'label' => ['required', 'string', 'max:20', $unique],
+            'category' => ['required', Rule::in(['infantil', 'adulto'])],
             'sort_order' => ['required', 'integer', 'between:0,9999'],
         ], [
             'label.required' => 'Informe o tamanho.',
             'label.unique' => 'Este tamanho já está cadastrado ou arquivado.',
+            'category.in' => 'Escolha infantil ou adulto para o tamanho.',
             'sort_order.required' => 'Informe a ordem de exibição.',
         ]);
     }
 
     private function values(ShirtSize $size): array
     {
-        return ['label' => $size->label, 'sort_order' => $size->sort_order, 'archived' => $size->trashed()];
+        return ['label' => $size->label, 'category' => $size->category, 'sort_order' => $size->sort_order, 'archived' => $size->trashed()];
     }
 
     private function audit(Request $request, ShirtSize $size, string $action, ?array $before, array $after): void

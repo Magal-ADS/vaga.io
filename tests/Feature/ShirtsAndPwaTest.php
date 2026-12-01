@@ -94,6 +94,31 @@ class ShirtsAndPwaTest extends TestCase
         $this->assertDatabaseCount('shirt_orders', 0);
     }
 
+    public function test_baby_look_rejects_child_size_but_normal_accepts_it(): void
+    {
+        $organization = Organization::factory()->create();
+        app(TenantContext::class)->set($organization);
+        $event = Event::factory()->published()->create(['shirt_price' => 45]);
+        $child = ShirtSize::factory()->create(['label' => '12', 'category' => 'infantil']);
+        $adult = ShirtSize::factory()->create(['label' => 'M', 'category' => 'adulto']);
+        app(TenantContext::class)->clear();
+
+        $url = route('organizations.events.shirts.store', [$organization->slug, $event->slug]);
+        $data = [
+            'name' => 'Maria da Silva',
+            'phone' => '16999991234',
+            'shirt_size_id' => $child->id,
+            'model' => 'baby_look',
+            'quantity' => 1,
+            'privacy_accepted' => '1',
+        ];
+
+        $this->post($url, $data)->assertSessionHasErrors('shirt_size_id');
+        $this->assertDatabaseCount('shirt_orders', 0);
+        $this->post($url, [...$data, 'model' => 'normal'])->assertRedirect();
+        $this->post($url, [...$data, 'shirt_size_id' => $adult->id])->assertRedirect();
+    }
+
     public function test_admin_can_manage_sizes_and_preserve_archived_size_on_existing_order(): void
     {
         $organization = Organization::factory()->create();
@@ -105,8 +130,10 @@ class ShirtsAndPwaTest extends TestCase
         ShirtOrder::factory()->create(['event_id' => $event->id, 'shirt_size_id' => $size->id]);
         app(TenantContext::class)->clear();
         $this->assertSame('GG', $size->label);
+        $this->assertSame('adulto', $size->category);
 
-        $this->put(route('admin.shirt-sizes.update', $size), ['label' => 'XG', 'sort_order' => 6])->assertRedirect();
+        $this->put(route('admin.shirt-sizes.update', $size), ['label' => 'XG', 'category' => 'infantil', 'sort_order' => 6])->assertRedirect();
+        $this->assertSame('infantil', $size->fresh()->category);
         $this->delete(route('admin.shirt-sizes.destroy', $size))->assertRedirect();
         app(TenantContext::class)->set($organization);
         $this->assertSoftDeleted($size);

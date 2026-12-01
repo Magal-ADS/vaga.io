@@ -29,6 +29,7 @@ Fonte de requisitos: [`CONSTRUCAO.md`](../CONSTRUCAO.md). Este plano organiza o 
   - [ ] Permitir ativar e desativar, por evento, cada uma das três fotos da inscrição (atual, de criança e com a família). Origem: pedido urgente do usuário em 2026-12-01.
 - [ ] **08. Camisetas, patrocinadores e relatórios** — Entregar esses fluxos e suas verificações conforme o documento de construção. Referência: **Modelagem (migrations)**, **Painel administrativo (login)**.
   - [ ] Permitir cadastrar tamanhos de camiseta da organização antes de liberar pedidos no primeiro retiro. Os tamanhos infantis 02 a 16 foram cadastrados em produção a pedido do usuário em 2026-12-01; os tamanhos adultos e baby look ainda dependem da lista da cliente. Origem: referência do evento enviada em 2026-11-30.
+  - [ ] Classificar tamanhos como infantis ou adultos e oferecer baby look apenas nos tamanhos adultos, na inscrição e no pedido avulso. Cadastrar P, M, G e GG e anexar as tabelas normal e baby look ao primeiro retiro. Origem: artes e tamanhos enviados pelo usuário em 2026-12-01.
   - [ ] Criar painel de pedidos de camiseta com filtros, resumo por tamanho, gestão de pagamento e comprovante privado. Origem: pedido do usuário em 2026-12-01 e seção **Painel administrativo (login)** de `CONSTRUCAO.md`.
   - [ ] Permitir pedido apenas de camiseta na área pública, com tamanho, modelo, quantidade, valor e aceite de privacidade. Origem: pedido do usuário em 2026-12-01.
   - [ ] Implementar patrocinadores e relatórios exportáveis previstos para a etapa 08.

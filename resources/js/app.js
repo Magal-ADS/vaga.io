@@ -38,6 +38,17 @@ function formatBrazilianPhone(field) {
     }
 }
 
+function filterShirtSizes(modelField, sizeField) {
+    if (!modelField || !sizeField) return;
+    const babyLook = modelField.value === 'baby_look';
+    for (const option of sizeField.options) {
+        const unavailable = babyLook && option.dataset.category === 'infantil';
+        option.hidden = unavailable;
+        option.disabled = unavailable;
+    }
+    if (sizeField.selectedOptions[0]?.disabled) sizeField.value = '';
+}
+
 Alpine.data('eventCatalog', () => ({
     search: '',
     category: '',
@@ -103,6 +114,7 @@ Alpine.data('registrationWizard', (initialStep, shirtPrice, hasPhotos, initialHa
     init() {
         this.$nextTick(() => {
             this.$el.querySelectorAll('[data-phone-mask]').forEach((field) => this.formatPhone(field));
+            this.filterShirtSizes(this.$refs.shirtModel, this.$refs.shirtSize);
         });
     },
     get shirtTotal() {
@@ -113,6 +125,7 @@ Alpine.data('registrationWizard', (initialStep, shirtPrice, hasPhotos, initialHa
         formatBrazilianDate(event);
     },
     formatPhone: formatBrazilianPhone,
+    filterShirtSizes,
     photoChanged(event, key) {
         const previous = this.photoStates[key];
         if (previous?.preview) URL.revokeObjectURL(previous.preview);
@@ -184,6 +197,10 @@ Alpine.data('shirtOrderForm', (price) => ({
     quantity: Number(document.getElementById('shirt-quantity')?.value ?? 1),
     submitting: false,
     formatPhone: formatBrazilianPhone,
+    filterShirtSizes,
+    init() {
+        this.$nextTick(() => this.filterShirtSizes(this.$refs.shirtModel, this.$refs.shirtSize));
+    },
     get total() {
         return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(this.price * (Number(this.quantity) || 0));
     },

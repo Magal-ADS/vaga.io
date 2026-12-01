@@ -41,7 +41,7 @@ class StorePublicShirtOrderRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'min:3', 'max:255'],
             'phone' => ['required', 'regex:/^[1-9][0-9](?:9[0-9]{8}|[2-9][0-9]{7})$/'],
-            'shirt_size_id' => ['required', 'integer', Rule::exists('shirt_sizes', 'id')->where('organization_id', $event->organization_id)->whereNull('deleted_at')],
+            'shirt_size_id' => ['required', 'integer', Rule::exists('shirt_sizes', 'id')->where('organization_id', $event->organization_id)->whereNull('deleted_at')->when($this->input('model') === 'baby_look', fn ($rule) => $rule->where('category', 'adulto'))],
             'model' => ['required', Rule::in(['normal', 'baby_look'])],
             'quantity' => ['required', 'integer', 'between:1,10'],
             'privacy_accepted' => ['accepted'],
@@ -64,7 +64,7 @@ class StorePublicShirtOrderRequest extends FormRequest
         return [
             'name.required' => 'Informe o nome completo.',
             'phone.regex' => 'Informe um telefone brasileiro com DDD válido.',
-            'shirt_size_id.exists' => 'Escolha um tamanho disponível.',
+            'shirt_size_id.exists' => 'Escolha um tamanho disponível para o modelo selecionado.',
             'privacy_accepted.accepted' => 'Aceite o aviso de privacidade para enviar o pedido.',
             'website.max' => 'Não foi possível enviar o pedido.',
         ];

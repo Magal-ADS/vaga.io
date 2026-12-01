@@ -24,6 +24,8 @@ Na revisão da etapa 08, o usuário identificou que “Sim” não aparecia no p
 
 O upload separado de tabelas de medidas infantil, adulto e baby look foi publicado no Dokploy em 2026-12-01, no commit `9b2f281`, com migration aplicada e contêiner saudável. A tabela atual foi preservada como infantil. Os campos de imagens adultas e baby look aguardam as artes correspondentes. O teste funcional e o aceite do usuário ainda estão pendentes. Registro: [008 — Camisetas](atualizacoes/008-camisetas-patrocinadores-relatorios.md).
 
+O usuário enviou em 2026-12-01 as tabelas de medidas normal e baby look e confirmou P, M, G e GG para adultos. Está em preparação a classificação dos tamanhos por categoria, a restrição do baby look aos tamanhos adultos e o cadastro das artes e tamanhos no retiro de produção. Registro: [008 — Camisetas](atualizacoes/008-camisetas-patrocinadores-relatorios.md).
+
 ## Como manter este arquivo
 
 Atualize este resumo quando o usuário confirmar a conclusão de uma atualização. O histórico detalhado fica em `atualizacoes/`; tarefas e ordem ficam em `PLANO.md`.
