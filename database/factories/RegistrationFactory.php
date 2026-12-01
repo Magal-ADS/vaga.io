@@ -30,6 +30,8 @@ class RegistrationFactory extends Factory
             'guardian_two_phone' => null,
             'allergy' => null,
             'dietary_restriction' => null,
+            'uses_continuous_medication' => null,
+            'continuous_medication_details' => null,
             'sport' => fake()->randomElement(['Futebol', 'Vôlei', 'Nenhum']),
             'likes_dancing' => fake()->boolean(),
             'likes_games' => fake()->boolean(),

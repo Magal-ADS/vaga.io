@@ -104,6 +104,7 @@ Alpine.data('registrationWizard', (initialStep, shirtPrice, hasPhotos, initialHa
     step: initialStep,
     hasPhotos,
     hasParticipantPhone: initialHasPhone,
+    usesContinuousMedication: document.getElementById('uses_continuous_medication')?.value ?? '',
     get totalSteps() { return this.hasPhotos ? 6 : 5; },
     get displayStep() { return this.step + 1 - (!this.hasPhotos && this.step > 3 ? 1 : 0); },
     submitting: false,

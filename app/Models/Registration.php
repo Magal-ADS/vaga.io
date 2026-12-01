@@ -27,6 +27,8 @@ class Registration extends Model
             'birth_date' => 'date',
             'allergy' => 'encrypted',
             'dietary_restriction' => 'encrypted',
+            'uses_continuous_medication' => 'encrypted',
+            'continuous_medication_details' => 'encrypted',
             'likes_dancing' => 'boolean',
             'likes_games' => 'boolean',
             'sings' => 'boolean',

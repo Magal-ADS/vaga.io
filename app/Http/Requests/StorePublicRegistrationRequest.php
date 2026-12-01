@@ -41,7 +41,11 @@ class StorePublicRegistrationRequest extends FormRequest
         if ($hasPhone === '0') {
             $phones['phone'] = null;
         }
-        $this->merge(['has_phone' => $hasPhone, ...$phones]);
+        $data = ['has_phone' => $hasPhone, ...$phones];
+        if ($this->input('uses_continuous_medication') === '0') {
+            $data['continuous_medication_details'] = null;
+        }
+        $this->merge($data);
     }
 
     public function rules(): array
@@ -62,6 +66,8 @@ class StorePublicRegistrationRequest extends FormRequest
             'guardian_two_phone' => ['required', $phonePattern],
             'allergy' => ['nullable', 'string', 'max:1000'],
             'dietary_restriction' => ['nullable', 'string', 'max:1000'],
+            'uses_continuous_medication' => ['required', 'boolean'],
+            'continuous_medication_details' => ['required_if:uses_continuous_medication,1', 'nullable', 'string', 'max:1000'],
             'sport' => ['nullable', 'string', 'max:255'],
             'likes_dancing' => ['required', 'boolean'],
             'likes_games' => ['required', 'boolean'],
@@ -123,6 +129,8 @@ class StorePublicRegistrationRequest extends FormRequest
             'phone.regex' => 'Informe um telefone brasileiro com DDD válido.',
             'guardian_one_phone.regex' => 'Informe um telefone brasileiro com DDD válido.',
             'guardian_two_phone.regex' => 'Informe um telefone brasileiro com DDD válido.',
+            'uses_continuous_medication.required' => 'Informe se usa algum remédio de uso contínuo.',
+            'continuous_medication_details.required_if' => 'Informe qual remédio de uso contínuo você usa.',
             'shirt_size_id.exists' => 'Escolha um tamanho disponível para o modelo selecionado.',
             'privacy_accepted.accepted' => 'É necessário aceitar o aviso de privacidade para enviar a inscrição.',
             'birth_date.date_format' => 'Informe uma data válida no formato dd/mm/aaaa.',

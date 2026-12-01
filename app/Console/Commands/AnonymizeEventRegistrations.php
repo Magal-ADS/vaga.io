@@ -79,6 +79,8 @@ class AnonymizeEventRegistrations extends Command
                     'guardian_two_phone' => null,
                     'allergy' => null,
                     'dietary_restriction' => null,
+                    'uses_continuous_medication' => null,
+                    'continuous_medication_details' => null,
                     'sport' => null,
                     'instrument' => null,
                     'talent' => null,

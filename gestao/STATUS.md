@@ -26,6 +26,8 @@ O upload separado de tabelas de medidas infantil, adulto e baby look foi publica
 
 O usuário enviou em 2026-12-01 as tabelas de medidas normal e baby look e confirmou P, M, G e GG para adultos. A classificação dos tamanhos por categoria e a restrição do baby look aos tamanhos adultos foram publicadas no Dokploy no commit `de119fe`. A migration foi aplicada antes do deploy; os oito tamanhos anteriores foram classificados como infantis, e os quatro adultos foram cadastrados depois. As artes já estavam no evento e foram preservadas após conferência visual. As páginas públicas mostram as três tabelas e os 12 tamanhos; `/up` respondeu HTTP 200. O aceite do usuário segue pendente. Registro: [008 — Camisetas](atualizacoes/008-camisetas-patrocinadores-relatorios.md).
 
+O recorte 05B acrescenta à etapa “Perfil e saúde” uma pergunta obrigatória sobre remédio de uso contínuo e pede o nome do remédio quando a resposta for “Sim”. Os 53 testes passaram; a migration já foi aplicada em produção antes do deploy. A publicação do código e o aceite do usuário seguem pendentes. Registro: [005B — Remédio de uso contínuo](atualizacoes/005b-medicacao-continua.md).
+
 ## Como manter este arquivo
 
 Atualize este resumo quando o usuário confirmar a conclusão de uma atualização. O histórico detalhado fica em `atualizacoes/`; tarefas e ordem ficam em `PLANO.md`.

@@ -48,6 +48,7 @@ class PublicRegistrationTest extends TestCase
             'guardian_two_phone' => '(16) 99999-3456',
             'allergy' => 'Alergia a amendoim',
             'dietary_restriction' => 'Sem lactose',
+            'uses_continuous_medication' => '0',
             'sport' => 'Vôlei',
             'likes_dancing' => '1',
             'likes_games' => '0',
@@ -73,6 +74,7 @@ class PublicRegistrationTest extends TestCase
         $response = $this->post(route('events.registration.store', $event->slug), $this->data([
             'phone' => '+55 16 99999-1234', 'guardian_two_phone' => '016999993456',
             'shirt_requested' => '1', 'shirt_size_id' => $size->id, 'shirt_model' => 'normal', 'shirt_quantity' => '2',
+            'uses_continuous_medication' => '1', 'continuous_medication_details' => 'Medicamento informado ao responsável',
         ]));
 
         $registration = Registration::query()->firstOrFail();
@@ -83,7 +85,11 @@ class PublicRegistrationTest extends TestCase
         $this->assertSame('16999993456', $registration->guardian_two_phone);
         $this->assertSame('Alergia a amendoim', $registration->allergy);
         $this->assertSame('Sem lactose', $registration->dietary_restriction);
+        $this->assertSame('1', $registration->uses_continuous_medication);
+        $this->assertSame('Medicamento informado ao responsável', $registration->continuous_medication_details);
         $this->assertNotSame('Alergia a amendoim', DB::table('registrations')->value('allergy'));
+        $this->assertNotSame('1', DB::table('registrations')->value('uses_continuous_medication'));
+        $this->assertNotSame('Medicamento informado ao responsável', DB::table('registrations')->value('continuous_medication_details'));
         $this->assertNotNull($registration->privacy_accepted_at);
         $this->assertNotNull($registration->privacy_acceptance_ip);
         $this->assertFalse($registration->authorizes_image);
@@ -99,6 +105,9 @@ class PublicRegistrationTest extends TestCase
         $this->assertSame(PaymentStatus::Unpaid, $order->payments->first()->status);
         $this->get($response->headers->get('Location'))->assertOk()->assertSee($registration->tracking_code)->assertSee('Copiar código')->assertSee('Como acompanhar agora?')->assertDontSee('Maria de Souza');
         $this->post(route('events.tracking.lookup', $event->slug), ['code' => $registration->tracking_code, 'phone' => $registration->phone])->assertOk()->assertSee('Inscrição de Maria');
+        $owner = User::factory()->create();
+        $this->actingAs($owner)->withSession(['admin_organization_id' => $event->organization_id]);
+        $this->get(route('admin.registrations.show', $registration))->assertOk()->assertSee('Remédio de uso contínuo:')->assertSee('Medicamento informado ao responsável');
     }
 
     public function test_event_controls_each_required_photo_and_can_request_none(): void
@@ -162,6 +171,24 @@ class PublicRegistrationTest extends TestCase
             'shirt_quantity' => '1',
         ]))->assertSessionHasErrors('shirt_size_id');
         $this->assertDatabaseCount('registrations', 0);
+    }
+
+    public function test_continuous_medication_answer_is_required_and_details_only_saved_for_yes(): void
+    {
+        $event = $this->event();
+        $url = route('events.registration.store', $event->slug);
+
+        $this->post($url, $this->data(['uses_continuous_medication' => null]))
+            ->assertSessionHasErrors('uses_continuous_medication');
+        $this->post($url, $this->data(['uses_continuous_medication' => '1', 'continuous_medication_details' => null]))
+            ->assertSessionHasErrors('continuous_medication_details');
+        $this->assertDatabaseCount('registrations', 0);
+
+        $this->post($url, $this->data(['uses_continuous_medication' => '0', 'continuous_medication_details' => 'Não deve ser salvo']))
+            ->assertRedirect();
+        $registration = Registration::query()->firstOrFail();
+        $this->assertSame('0', $registration->uses_continuous_medication);
+        $this->assertNull($registration->continuous_medication_details);
     }
 
     public function test_minor_needs_guardian_consent_and_minimum_age_is_checked_on_event_start(): void
@@ -248,7 +275,7 @@ class PublicRegistrationTest extends TestCase
     public function test_anonymization_command_respects_retention_period_and_deletes_private_files(): void
     {
         $event = $this->event();
-        $registration = Registration::factory()->create(['event_id' => $event->id, 'full_name' => 'Dados a excluir', 'allergy' => 'Poeira']);
+        $registration = Registration::factory()->create(['event_id' => $event->id, 'full_name' => 'Dados a excluir', 'allergy' => 'Poeira', 'uses_continuous_medication' => '1', 'continuous_medication_details' => 'Medicamento privado']);
         Storage::disk('local')->put('registrations/old/photo.jpg', 'foto');
         Storage::disk('local')->put('receipts/old/registration.pdf', 'recibo');
         Storage::disk('local')->put('receipts/old/shirt.pdf', 'recibo');
@@ -265,6 +292,8 @@ class PublicRegistrationTest extends TestCase
         $this->artisan('registrations:anonymize', ['event' => $event->id])->assertSuccessful();
         $this->assertSame('Participante anonimizado', $registration->fresh()->full_name);
         $this->assertNull($registration->fresh()->allergy);
+        $this->assertNull($registration->fresh()->uses_continuous_medication);
+        $this->assertNull($registration->fresh()->continuous_medication_details);
         $this->assertCount(0, $registration->photos()->get());
         $this->assertNull($payment->fresh()->receipt_path);
         $this->assertNull($shirtPayment->fresh()->receipt_path);

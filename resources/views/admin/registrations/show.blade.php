@@ -19,9 +19,12 @@
                     @if ($registration->guardian_two_name)<p><strong>Responsável 2:</strong> {{ $registration->guardian_two_name }} · {{ $registration->guardian_two_phone }}</p>@endif
                     @unless ($registration->guardian_one_name || $registration->guardian_two_name)<p>Não informados.</p>@endunless
                 </div>
-                @if ($registration->allergy || $registration->dietary_restriction)
-                    <div class="info-block"><h4>Cuidados de saúde</h4><p>@if ($registration->allergy)Alergias: {{ $registration->allergy }}@endif @if ($registration->dietary_restriction)Restrições alimentares: {{ $registration->dietary_restriction }}@endif</p></div>
-                @endif
+                <div class="info-block"><h4>Cuidados de saúde</h4>
+                    <p><strong>Alergias:</strong> {{ $registration->allergy ?: 'Não informadas' }}</p>
+                    <p><strong>Restrições alimentares:</strong> {{ $registration->dietary_restriction ?: 'Não informadas' }}</p>
+                    <p><strong>Remédio de uso contínuo:</strong> {{ match ($registration->uses_continuous_medication) {'1' => 'Sim', '0' => 'Não', default => 'Não informado'} }}</p>
+                    @if ($registration->uses_continuous_medication === '1')<p><strong>Qual(is):</strong> {{ $registration->continuous_medication_details }}</p>@endif
+                </div>
                 @if ($registration->photos->isNotEmpty())
                     <div class="info-block"><h4>Fotos privadas</h4><div class="registration-actions">@foreach ($registration->photos as $photo)<a class="btn btn-outline btn-sm" href="{{ route('admin.registrations.photos.show', ['registration' => $registration->id, 'photo' => $photo->id]) }}" target="_blank" rel="noopener">{{ match ($photo->type->value) {'current' => 'Foto atual', 'childhood' => 'Foto de criança', default => 'Foto com a família'} }}</a>@endforeach</div></div>
                 @endif

@@ -90,6 +90,8 @@ class PublicRegistrationController extends Controller
                     'guardian_two_phone' => $data['guardian_two_phone'],
                     'allergy' => $data['allergy'] ?? null,
                     'dietary_restriction' => $data['dietary_restriction'] ?? null,
+                    'uses_continuous_medication' => $data['uses_continuous_medication'],
+                    'continuous_medication_details' => $data['continuous_medication_details'] ?? null,
                     'sport' => $data['sport'] ?? null,
                     'likes_dancing' => $data['likes_dancing'],
                     'likes_games' => $data['likes_games'],
