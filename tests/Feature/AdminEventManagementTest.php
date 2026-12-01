@@ -113,6 +113,9 @@ class AdminEventManagementTest extends TestCase
         $this->get(route('admin.events.edit', $event))->assertOk()->assertSee('Retiro original');
         $this->put(route('admin.events.update', $event), $this->eventData([
             'title' => 'Retiro atualizado',
+            'requires_photo_current' => '0',
+            'requires_photo_childhood' => '1',
+            'requires_photo_family' => '0',
             'status' => 'draft',
             'registrations_open' => '0',
             'banner' => UploadedFile::fake()->image('novo.png'),
@@ -125,6 +128,9 @@ class AdminEventManagementTest extends TestCase
         $this->assertSame('retiro-original', $event->slug);
         $this->assertSame(EventStatus::Draft, $event->status);
         $this->assertFalse($event->registrations_open);
+        $this->assertFalse($event->requires_photo_current);
+        $this->assertTrue($event->requires_photo_childhood);
+        $this->assertFalse($event->requires_photo_family);
         $this->assertSame(2, $event->paymentWindows()->count());
         Storage::disk('public')->assertMissing($oldBanner);
         Storage::disk('public')->assertMissing($oldShirt);

@@ -101,6 +101,29 @@ class PublicRegistrationTest extends TestCase
         $this->post(route('events.tracking.lookup', $event->slug), ['code' => $registration->tracking_code, 'phone' => $registration->phone])->assertOk()->assertSee('Inscrição de Maria');
     }
 
+    public function test_event_controls_each_required_photo_and_can_request_none(): void
+    {
+        $event = $this->event();
+        $event->update([
+            'requires_photo_current' => false,
+            'requires_photo_childhood' => true,
+            'requires_photo_family' => false,
+        ]);
+        $url = route('events.registration.store', $event->slug);
+
+        $this->get(route('events.registration', $event->slug))
+            ->assertOk()->assertSee('Foto de quando era criança')->assertDontSee('Foto atual *')->assertDontSee('Foto com a família *');
+        $this->post($url, $this->data(['photo_childhood' => null]))->assertSessionHasErrors('photo_childhood');
+        $this->post($url, $this->data())->assertRedirect();
+        $this->assertSame(['childhood'], Registration::query()->firstOrFail()->photos->pluck('type')->map->value->all());
+
+        $event->update(['requires_photo_childhood' => false]);
+        $this->get(route('events.registration', $event->slug))->assertOk()->assertSee('de <span x-text="totalSteps">5</span>', false)->assertDontSee('Envie as fotos solicitadas');
+        $withoutPhotos = array_diff_key($this->data(), array_flip(['photo_current', 'photo_childhood', 'photo_family']));
+        $this->post($url, $withoutPhotos)->assertRedirect();
+        $this->assertSame(0, Registration::query()->latest('id')->firstOrFail()->photos()->count());
+    }
+
     public function test_minor_needs_guardian_consent_and_minimum_age_is_checked_on_event_start(): void
     {
         $event = $this->event();

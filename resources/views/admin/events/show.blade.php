@@ -31,6 +31,8 @@
                 <p><strong>Data</strong><br>{{ $event->starts_on->format('d/m/Y') }} a {{ $event->ends_on->format('d/m/Y') }}</p>
                 <p><strong>Inscrição</strong><br>R$ {{ number_format((float) $event->registration_price, 2, ',', '.') }}</p>
                 <p><strong>Idade mínima</strong><br>{{ $event->minimum_age }} anos</p>
+                @php $photoLabels = ['photo_current' => 'atual', 'photo_childhood' => 'de criança', 'photo_family' => 'com a família']; @endphp
+                <p><strong>Fotos solicitadas</strong><br>{{ implode(', ', array_intersect_key($photoLabels, array_flip($event->requiredPhotoFields()))) ?: 'Nenhuma' }}</p>
                 @if ($event->shirt_enabled)<p><strong>Camiseta</strong><br>R$ {{ number_format((float) $event->shirt_price, 2, ',', '.') }}</p>@endif
                 @if ($shirtImageUrl)<p><strong>Imagem da camiseta</strong><br><a href="{{ $shirtImageUrl }}" target="_blank" rel="noopener">Visualizar imagem ↗</a></p>@endif
                 @if ($shirtSizeChartUrl)<p><strong>Tabela de medidas</strong><br><a href="{{ $shirtSizeChartUrl }}" target="_blank" rel="noopener">Visualizar tabela ↗</a></p>@endif

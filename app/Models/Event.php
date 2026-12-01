@@ -12,6 +12,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Event extends Model
 {
+    public const PHOTO_REQUIREMENTS = [
+        'photo_current' => 'requires_photo_current',
+        'photo_childhood' => 'requires_photo_childhood',
+        'photo_family' => 'requires_photo_family',
+    ];
+
     /** @use HasFactory<EventFactory> */
     use BelongsToOrganization, HasFactory, SoftDeletes;
 
@@ -25,12 +31,23 @@ class Event extends Model
             'registration_price' => 'decimal:2',
             'shirt_price' => 'decimal:2',
             'shirt_enabled' => 'boolean',
+            'requires_photo_current' => 'boolean',
+            'requires_photo_childhood' => 'boolean',
+            'requires_photo_family' => 'boolean',
             'schedule' => 'array',
             'payment_methods' => 'array',
             'status' => EventStatus::class,
             'registrations_open' => 'boolean',
             'is_demo' => 'boolean',
         ];
+    }
+
+    public function requiredPhotoFields(): array
+    {
+        return array_keys(array_filter(
+            self::PHOTO_REQUIREMENTS,
+            fn (string $column): bool => $this->$column,
+        ));
     }
 
     public function usesRetreat2027ConceptArt(): bool

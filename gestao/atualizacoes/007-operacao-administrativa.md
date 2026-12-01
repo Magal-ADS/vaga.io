@@ -64,3 +64,11 @@ Em 2026-12-01, o usuário priorizou o controle de entrada no grupo e pediu dois 
 Arquivos principais: `app/Http/Controllers/Admin/EventController.php`, `app/Http/Controllers/Admin/RegistrationGroupController.php`, `app/Http/Requests/SaveEventRequest.php`, `database/migrations/2026_12_01_000001_add_shirt_artwork_to_events_table.php`, `resources/views/admin/events/`, `resources/views/admin/registrations/`, `resources/views/events/`, `resources/js/app.js`, `routes/web.php` e `tests/Feature/`.
 
 Status: implementado no commit `e15e1fe` e publicado no Dokploy em 2026-12-01, aguardando revisão funcional e aceite do usuário. A migration das duas imagens foi aplicada; o volume público persistente já estava configurado. As demais ações administrativas da etapa 07 continuam pendentes.
+
+## Quarto recorte: fotos opcionais por evento
+
+Em 2026-12-01, o usuário pediu com urgência três controles independentes no editor de evento para exigir ou dispensar a foto atual, a foto de criança e a foto com a família. A migration adiciona três opções ativadas por padrão para preservar o comportamento dos eventos existentes. A inscrição mostra e valida apenas as fotos escolhidas pelo administrador; se nenhuma for exigida, a etapa de fotos é pulada. O servidor armazena somente as fotos ativas, em disco privado. A configuração é incluída na auditoria da edição do evento.
+
+Arquivos principais: `database/migrations/2026_12_01_000003_add_event_photo_requirements.php`, `app/Models/Event.php`, `app/Http/Requests/SaveEventRequest.php`, `app/Http/Requests/StorePublicRegistrationRequest.php`, `app/Http/Controllers/Admin/EventController.php`, `app/Http/Controllers/PublicRegistrationController.php`, `resources/views/admin/events/`, `resources/views/events/registration.blade.php`, `resources/js/app.js` e `tests/Feature/`.
+
+Status: os testes locais do recorte passaram (14 testes, 174 asserções) e a suíte completa passou (47 testes, 499 asserções). Pint, build Vite, compilação das views e `git diff --check` passaram. A migration foi aplicada no SQLite e no PostgreSQL locais; `/up` respondeu HTTP 200 no Docker. Publicação e aceite ainda pendentes.

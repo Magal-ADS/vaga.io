@@ -89,8 +89,11 @@ Alpine.data('eventEditor', (initialSchedule, initialWindows, initialImages, init
     },
 }));
 
-Alpine.data('registrationWizard', (initialStep, shirtPrice) => ({
+Alpine.data('registrationWizard', (initialStep, shirtPrice, hasPhotos) => ({
     step: initialStep,
+    hasPhotos,
+    get totalSteps() { return this.hasPhotos ? 6 : 5; },
+    get displayStep() { return this.step + 1 - (!this.hasPhotos && this.step > 3 ? 1 : 0); },
     submitting: false,
     photoStates: {},
     shirtRequested: document.getElementById('shirt_requested')?.value ?? '',
@@ -145,8 +148,11 @@ Alpine.data('registrationWizard', (initialStep, shirtPrice) => ({
                 return;
             }
         }
-        this.step = Math.min(this.step + 1, 5);
+        this.step = Math.min(this.step + (this.step === 2 && !this.hasPhotos ? 2 : 1), 5);
         window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    previous() {
+        this.step = Math.max(0, this.step - (this.step === 4 && !this.hasPhotos ? 2 : 1));
     },
 }));
 

@@ -4,19 +4,23 @@
 
 @section('content')
     @include('partials.public-header', ['active' => 'events'])
+    @php
+        $photoLabels = ['photo_current' => 'Foto atual', 'photo_childhood' => 'Foto de quando era criança', 'photo_family' => 'Foto com a família'];
+        $requestedPhotos = array_intersect_key($photoLabels, array_flip($event->requiredPhotoFields()));
+    @endphp
     <main class="main container public-registration">
         <a href="{{ $eventUrl }}" class="back-link">← Voltar ao evento</a>
         <div class="registration-heading">
             <span class="eyebrow">{{ $event->organization->name }}</span>
             <h1>Inscrição para {{ $event->title }}</h1>
-            <p>Preencha os dados com atenção. Campos com * são obrigatórios. As fotos ficam em armazenamento privado.</p>
+            <p>Preencha os dados com atenção. Campos com * são obrigatórios.@if ($requestedPhotos) As fotos solicitadas ficam em armazenamento privado.@endif</p>
         </div>
 
         @if (! $event->registrations_open || $event->ends_on->lt(today()))
             <div class="empty-state"><h2>Inscrições encerradas</h2><p>Este evento não está recebendo novas inscrições.</p></div>
         @else
             @if ($errors->any())
-                <div class="registration-alert" role="alert"><strong>Revise os campos destacados.</strong><p>A inscrição ainda não foi enviada. Depois de corrigir os dados, envie novamente. As fotos precisam ser selecionadas outra vez.</p></div>
+                <div class="registration-alert" role="alert"><strong>Revise os campos destacados.</strong><p>A inscrição ainda não foi enviada. Depois de corrigir os dados, envie novamente.@if ($requestedPhotos) As fotos precisam ser selecionadas outra vez.@endif</p></div>
             @endif
 
             @php
@@ -25,7 +29,7 @@
                     ['full_name', 'birth_date', 'phone', 'address'],
                     ['guardian_one_name', 'guardian_one_phone', 'guardian_two_name', 'guardian_two_phone'],
                     ['allergy', 'dietary_restriction', 'sport', 'likes_dancing', 'likes_games', 'instrument', 'sings', 'dances', 'talent', 'previous_retreat', 'previous_retreat_name', 'ministry'],
-                    ['photo_current', 'photo_childhood', 'photo_family'],
+                    array_keys($requestedPhotos),
                     ['shirt_requested', 'shirt_size_id', 'shirt_model', 'shirt_quantity'],
                     ['authorizes_image', 'guardians_consent', 'privacy_accepted', 'website', 'event'],
                 ];
@@ -33,9 +37,9 @@
                     if ($errors->hasAny($fields)) { $initialStep = $index; break; }
                 }
             @endphp
-            <form action="{{ $storeUrl }}" method="post" enctype="multipart/form-data" class="registration-form panel" x-data="registrationWizard({{ $initialStep }}, {{ (float) $event->shirt_price }})" x-on:submit="submitting = true">
+            <form action="{{ $storeUrl }}" method="post" enctype="multipart/form-data" class="registration-form panel" x-data="registrationWizard({{ $initialStep }}, {{ (float) $event->shirt_price }}, @js((bool) $requestedPhotos))" x-on:submit="submitting = true">
                 @csrf
-                <div class="registration-progress"><span>Etapa <span x-text="step + 1">1</span> de 6</span><div class="progress" aria-hidden="true"><span :style="`width: ${((step + 1) / 6) * 100}%`"></span></div></div>
+                <div class="registration-progress"><span>Etapa <span x-text="displayStep">1</span> de <span x-text="totalSteps">{{ $requestedPhotos ? 6 : 5 }}</span></span><div class="progress" aria-hidden="true"><span :style="`width: ${(displayStep / totalSteps) * 100}%`"></span></div></div>
 
                 <section class="registration-step" x-show="step === 0" aria-labelledby="step-personal">
                     <span class="eyebrow">01 · Dados pessoais</span><h2 id="step-personal">Quem vai participar?</h2>
@@ -76,10 +80,11 @@
                 </section>
 
                 <section class="registration-step" x-show="step === 3" aria-labelledby="step-photos">
-                    <span class="eyebrow">04 · Fotos</span><h2 id="step-photos">Envie três fotos</h2>
+                    @if ($requestedPhotos)
+                    <span class="eyebrow">04 · Fotos</span><h2 id="step-photos">{{ count($requestedPhotos) === 1 ? 'Envie a foto solicitada' : 'Envie as fotos solicitadas' }}</h2>
                     <p>Arquivos JPG, PNG ou WebP, até 5 MB cada. As fotos serão usadas pela equipe do evento e não ficam públicas.</p>
                     <div class="form-grid">
-                        @foreach (['photo_current' => 'Foto atual', 'photo_childhood' => 'Foto de criança', 'photo_family' => 'Foto com a família'] as $name => $label)
+                        @foreach ($requestedPhotos as $name => $label)
                             <div class="field">
                                 <label for="{{ $name }}">{{ $label }} *</label>
                                 <input class="input" id="{{ $name }}" name="{{ $name }}" type="file" accept="image/jpeg,image/png,image/webp" x-on:change="photoChanged($event, '{{ $name }}')" required>
@@ -91,6 +96,7 @@
                             </div>
                         @endforeach
                     </div>
+                    @endif
                 </section>
 
                 <section class="registration-step" x-show="step === 4" aria-labelledby="step-shirt">
@@ -123,7 +129,7 @@
 
                 <section class="registration-step" x-show="step === 5" aria-labelledby="step-consent">
                     <span class="eyebrow">06 · Autorizações</span><h2 id="step-consent">Revise e autorize</h2>
-                    <div class="privacy-notice"><h3>Aviso de privacidade</h3><p>{{ $event->organization->name }} usará seus dados para organizar o evento, entrar em contato, cuidar dos participantes e registrar pagamentos. Dados de saúde e fotos exigem cuidado especial: as informações de saúde são criptografadas e as fotos ficam em armazenamento privado, com acesso administrativo da organização. Você pode solicitar correção ou exclusão à organização, observados os prazos legais de guarda. O aceite, a data e o IP serão registrados.</p></div>
+                    <div class="privacy-notice"><h3>Aviso de privacidade</h3><p>{{ $event->organization->name }} usará seus dados para organizar o evento, entrar em contato, cuidar dos participantes e registrar pagamentos. As informações de saúde são criptografadas.@if ($requestedPhotos) As fotos solicitadas ficam em armazenamento privado, com acesso administrativo da organização.@endif Você pode solicitar correção ou exclusão à organização, observados os prazos legais de guarda. O aceite, a data e o IP serão registrados.</p></div>
                     <div class="form-grid">
                         <div class="field"><label for="authorizes_image">Autoriza o uso da sua imagem em registros e divulgação do evento? *</label><select class="select" id="authorizes_image" name="authorizes_image" required><option value="">Selecione</option><option value="1" @selected(old('authorizes_image') === '1')>Sim, autorizo</option><option value="0" @selected(old('authorizes_image') === '0')>Não autorizo</option></select>@error('authorizes_image')<p class="form-error">{{ $message }}</p>@enderror</div>
                         <label class="consent-row"><input type="checkbox" name="guardians_consent" value="1" @checked(old('guardians_consent'))><span>Se o participante for menor de 18 anos, declaro que sou um dos responsáveis informados e autorizo sua participação e o tratamento dos dados necessários. *</span></label>@error('guardians_consent')<p class="form-error">{{ $message }}</p>@enderror
@@ -132,7 +138,7 @@
                     <div class="registration-honeypot" aria-hidden="true"><label for="website">Site</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
                 </section>
 
-                <div class="registration-actions"><button type="button" class="btn btn-outline" x-show="step > 0" x-on:click="step--">Voltar</button><button type="button" class="btn" x-show="step < 5" x-on:click="next($event)">Continuar</button><button type="submit" class="btn btn-primary" x-show="step === 5" :disabled="submitting">Enviar inscrição</button></div>
+                <div class="registration-actions"><button type="button" class="btn btn-outline" x-show="step > 0" x-on:click="previous()">Voltar</button><button type="button" class="btn" x-show="step < 5" x-on:click="next($event)">Continuar</button><button type="submit" class="btn btn-primary" x-show="step === 5" :disabled="submitting">Enviar inscrição</button></div>
             </form>
         @endif
     </main>

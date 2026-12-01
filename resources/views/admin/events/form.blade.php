@@ -30,6 +30,13 @@
                     <div class="field"><label for="minimum_age">Idade mínima *</label><input class="input" id="minimum_age" name="minimum_age" type="number" min="0" max="100" value="{{ old('minimum_age', $event?->minimum_age ?? 12) }}" required></div>
                     <div class="field full"><label for="description">Descrição pública *</label><textarea class="textarea" id="description" name="description" rows="7" maxlength="10000" required>{{ old('description', $event?->description) }}</textarea><span class="field-hint">Conte o objetivo do encontro, a organização, o local e o que os participantes viverão.</span></div>
                 </div>
+                <div class="event-editor-subheading"><h4>Fotos solicitadas na inscrição</h4></div>
+                <p class="muted small">Escolha quais fotos cada participante precisa enviar neste evento. Você pode desativar todas.</p>
+                <div class="event-editor-checks">
+                    @foreach (['requires_photo_current' => 'Foto atual', 'requires_photo_childhood' => 'Foto de quando era criança', 'requires_photo_family' => 'Foto com a família'] as $field => $label)
+                        <label class="check-row"><input type="hidden" name="{{ $field }}" value="0"><input type="checkbox" name="{{ $field }}" value="1" @checked(old($field, $event?->$field ?? true))> {{ $label }}</label>
+                    @endforeach
+                </div>
             </section>
 
             <section class="panel" aria-labelledby="event-payment-heading">

@@ -41,6 +41,7 @@ class StorePublicRegistrationRequest extends FormRequest
     public function rules(): array
     {
         $event = $this->eventForRegistration();
+        $requiredPhotos = $event->requiredPhotoFields();
         $phone = ['required', 'regex:/^[1-9][0-9](?:9[0-9]{8}|[2-9][0-9]{7})$/'];
 
         return [
@@ -64,9 +65,9 @@ class StorePublicRegistrationRequest extends FormRequest
             'previous_retreat' => ['required', 'boolean'],
             'previous_retreat_name' => ['required_if:previous_retreat,1', 'nullable', 'string', 'max:255'],
             'ministry' => ['nullable', 'string', 'max:255'],
-            'photo_current' => ['required', 'file', 'mimes:jpeg,png,webp', 'max:5120'],
-            'photo_childhood' => ['required', 'file', 'mimes:jpeg,png,webp', 'max:5120'],
-            'photo_family' => ['required', 'file', 'mimes:jpeg,png,webp', 'max:5120'],
+            'photo_current' => [in_array('photo_current', $requiredPhotos, true) ? 'required' : 'nullable', 'file', 'mimes:jpeg,png,webp', 'max:5120'],
+            'photo_childhood' => [in_array('photo_childhood', $requiredPhotos, true) ? 'required' : 'nullable', 'file', 'mimes:jpeg,png,webp', 'max:5120'],
+            'photo_family' => [in_array('photo_family', $requiredPhotos, true) ? 'required' : 'nullable', 'file', 'mimes:jpeg,png,webp', 'max:5120'],
             'shirt_requested' => [$event->shirt_enabled ? 'required' : 'prohibited', 'boolean'],
             'shirt_size_id' => ['required_if:shirt_requested,1', 'nullable', 'integer', Rule::exists('shirt_sizes', 'id')->where('organization_id', $event->organization_id)->whereNull('deleted_at')],
             'shirt_model' => ['required_if:shirt_requested,1', 'nullable', Rule::in(['normal', 'baby_look'])],

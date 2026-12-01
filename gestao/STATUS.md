@@ -16,6 +16,8 @@ A atualização 06A — publicação inicial no Dokploy — recebeu o código at
 
 Em 2026-12-01, o recorte das etapas 07, 08 e 09 — imagens da camiseta e das medidas, controle do grupo de WhatsApp, tamanhos e pedidos de camiseta, e PWA instalável — foi publicado no Dokploy após autorização do usuário. As duas migrations foram aplicadas e o PWA passou na verificação de instalação do Chrome no domínio HTTPS. Ainda depende de teste funcional e aceite do usuário; patrocinadores, relatórios e outras ações da etapa 07 seguem pendentes. Registros: [007](atualizacoes/007-operacao-administrativa.md), [008](atualizacoes/008-camisetas-patrocinadores-relatorios.md) e [009](atualizacoes/009-pwa-acabamento.md).
 
+Um novo recorte urgente da etapa 07 está em andamento: o administrador pode escolher separadamente quais fotos serão obrigatórias em cada evento. Os eventos anteriores conservam as três opções ativas após a migration. Registro: [007 — Operação administrativa](atualizacoes/007-operacao-administrativa.md).
+
 ## Como manter este arquivo
 
 Atualize este resumo quando o usuário confirmar a conclusão de uma atualização. O histórico detalhado fica em `atualizacoes/`; tarefas e ordem ficam em `PLANO.md`.

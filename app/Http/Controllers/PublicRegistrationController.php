@@ -110,6 +110,9 @@ class PublicRegistrationController extends Controller
                 ]);
 
                 foreach (['photo_current' => RegistrationPhotoType::Current, 'photo_childhood' => RegistrationPhotoType::Childhood, 'photo_family' => RegistrationPhotoType::Family] as $field => $type) {
+                    if (! in_array($field, $event->requiredPhotoFields(), true)) {
+                        continue;
+                    }
                     $path = $request->file($field)->store($directory, 'local');
                     if ($path === false) {
                         throw new \RuntimeException('Não foi possível salvar as fotos.');
