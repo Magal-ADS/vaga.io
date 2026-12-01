@@ -1,6 +1,6 @@
 # Atualização 06B — Recuperação do código e telefone opcional
 
-Status: implementação em verificação local; publicação e aceite pendentes
+Status: publicado no Dokploy; teste funcional e aceite pendentes
 Data do trabalho: 2026-12-01
 
 ## Origem e objetivo
@@ -20,4 +20,6 @@ O usuário pediu um botão “Perdi meu código” na página de acompanhamento.
 
 ## Verificações e pendências
 
-Os testes de inscrição e recuperação passaram localmente; a suíte completa passou com 50 testes e 534 asserções. Pint, build Vite, compilação das views Blade e `git diff --check` passaram. A migration foi aplicada no SQLite e no PostgreSQL locais; `/up` e a página de recuperação responderam HTTP 200 no Docker. O botão e o formulário foram conferidos em capturas do navegador, inclusive no tamanho de celular. A publicação e a revisão funcional do usuário ainda estão pendentes.
+Os testes de inscrição e recuperação passaram localmente; a suíte completa passou com 50 testes e 534 asserções. Pint, build Vite, compilação das views Blade e `git diff --check` passaram. A migration foi aplicada no SQLite e no PostgreSQL locais; `/up` e a página de recuperação responderam HTTP 200 no Docker. O botão e o formulário foram conferidos em capturas do navegador, inclusive no tamanho de celular.
+
+O commit `053a442` foi enviado ao GitHub e implantado no Dokploy em 2026-12-01. O contêiner novo ficou saudável, a migration `2026_12_01_000004_make_registration_phone_optional` terminou com `DONE` em produção, e `/up`, `/e/retiro-de-carnaval-2027/acompanhar` e `/e/retiro-de-carnaval-2027/recuperar-codigo` responderam HTTP 200. O botão “Perdi meu código de acompanhamento” apareceu na página de produção. Nenhum seeder foi executado. O teste funcional e o aceite do usuário ainda estão pendentes.

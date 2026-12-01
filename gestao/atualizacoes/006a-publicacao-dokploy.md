@@ -60,3 +60,9 @@ Em 2026-11-30, o usuário pediu somente o commit da preparação e assumiu o res
 - O commit `72eb353` foi enviado para `origin/main` após pedido urgente do usuário e implantado automaticamente pelo Dokploy.
 - A migration `2026_12_01_000003_add_event_photo_requirements` terminou com `DONE` no contêiner de produção. As três opções têm valor padrão ativado, preservando o comportamento das inscrições anteriores até o admin alterá-las em cada evento.
 - O serviço ficou saudável; `/up` e `/admin/login` responderam HTTP 200. Nenhum seeder foi executado. O usuário ainda precisa testar e aceitar este recorte.
+
+## Recuperação do código e telefone opcional em 2026-12-01
+
+- O commit `053a442` foi implantado automaticamente pelo Dokploy após pedido do usuário.
+- A migration `2026_12_01_000004_make_registration_phone_optional` terminou com `DONE`; o serviço ficou saudável. `/up`, a página de acompanhamento e a nova página de recuperação responderam HTTP 200.
+- Nenhum seeder foi executado. A revisão funcional e o aceite do usuário continuam pendentes.
