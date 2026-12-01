@@ -63,4 +63,4 @@ Em 2026-12-01, o usuário priorizou o controle de entrada no grupo e pediu dois 
 
 Arquivos principais: `app/Http/Controllers/Admin/EventController.php`, `app/Http/Controllers/Admin/RegistrationGroupController.php`, `app/Http/Requests/SaveEventRequest.php`, `database/migrations/2026_12_01_000001_add_shirt_artwork_to_events_table.php`, `resources/views/admin/events/`, `resources/views/admin/registrations/`, `resources/views/events/`, `resources/js/app.js`, `routes/web.php` e `tests/Feature/`.
 
-Status: implementado no ambiente local, aguardando revisão e aceite do usuário. As demais ações administrativas da etapa 07 continuam pendentes. As duas imagens exigem migração e o volume público persistente no Dokploy. Nenhum commit ou implantação foi feito neste recorte.
+Status: implementado no commit `e15e1fe` e publicado no Dokploy em 2026-12-01, aguardando revisão funcional e aceite do usuário. A migration das duas imagens foi aplicada; o volume público persistente já estava configurado. As demais ações administrativas da etapa 07 continuam pendentes.

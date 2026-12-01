@@ -1,6 +1,6 @@
 # Atualização 08 — Camisetas, patrocinadores e relatórios
 
-Status: recorte de camisetas implementado localmente; aguardando revisão e aceite
+Status: recorte de camisetas publicado no Dokploy; aguardando revisão e aceite
 Data do trabalho: 2026-12-01
 
 ## Escopo deste recorte
@@ -15,4 +15,4 @@ Na área pública, a pessoa pode pedir somente a camiseta, sem se inscrever no e
 
 ## Verificações e pendências
 
-O conjunto final passou com 46 testes e 483 asserções; Pint, build Vite e `git diff --check` também passaram. As migrações foram aplicadas no SQLite e no PostgreSQL locais. O formulário público de pedido avulso foi aberto e inspecionado no navegador. Falta a revisão funcional do usuário; patrocinadores e relatórios exportáveis permanecem pendentes. Este recorte ainda não foi commitado nem implantado.
+O conjunto final passou com 46 testes e 483 asserções; Pint, build Vite e `git diff --check` também passaram. As migrações foram aplicadas no SQLite e no PostgreSQL locais. O formulário público de pedido avulso foi aberto e inspecionado no navegador. O commit `e15e1fe` foi enviado ao GitHub em 2026-12-01; o Dokploy implantou a nova imagem e a migration dos pedidos avulsos terminou com `DONE` na produção. O acesso administrativo novo redireciona visitantes ao login, como esperado. Falta a revisão funcional do usuário; patrocinadores e relatórios exportáveis permanecem pendentes. Nenhum seeder foi executado em produção.

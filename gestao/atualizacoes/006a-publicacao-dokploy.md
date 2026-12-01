@@ -47,3 +47,10 @@ Em 2026-11-30, o usuário pediu somente o commit da preparação e assumiu o res
 - O novo contêiner ficou saudável; `/up` e `/admin/login` responderam HTTP 200. A rota `/admin/events/create` redirecionou visitantes ao login. Os novos arquivos de CSS foram servidos com HTTP 200.
 - A única migration pendente, `2026_11_30_000002_add_schedule_overview_to_events_table`, foi executada no contêiner de produção com `php artisan migrate --force` e terminou com `DONE`.
 - O banco mantém uma organização e nenhum evento; nenhum seeder foi executado. O primeiro retiro pode ser cadastrado pelo painel. O acesso administrativo do usuário ainda precisa ser confirmado por ele antes do encerramento da etapa 06A.
+
+## Publicação dos recortes de camisetas e PWA em 2026-12-01
+
+- Após autorização do usuário, o commit `e15e1fe` foi enviado para `origin/main`, acionando a implantação automática do Dokploy. O serviço voltou a `1/1` e o contêiner novo ficou saudável.
+- As migrations `2026_12_01_000001_add_shirt_artwork_to_events_table` e `2026_12_01_000002_add_public_shirt_order_fields` foram executadas com `php artisan migrate --force` no contêiner de produção; ambas terminaram com `DONE`. Nenhum seeder foi executado.
+- `/up`, `/admin/login`, `/manifest.webmanifest`, `/pwa-icons/icon-192.png` e `/sw.js` responderam HTTP 200. `/admin/shirts` redirecionou o visitante ao login. No Chrome, o manifesto e os critérios de instalação PWA no domínio HTTPS não apresentaram erros e o service worker estava ativo.
+- A revisão funcional e o aceite do usuário continuam pendentes para encerrar os respectivos recortes; o primeiro evento ainda precisa ser cadastrado no banco de produção.
