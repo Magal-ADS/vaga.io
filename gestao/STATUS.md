@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em: 2026-12-01
+Atualizado em: 2026-12-02
 
 ## Última entrega concluída
 
@@ -26,7 +26,9 @@ O upload separado de tabelas de medidas infantil, adulto e baby look foi publica
 
 O usuário enviou em 2026-12-01 as tabelas de medidas normal e baby look e confirmou P, M, G e GG para adultos. A classificação dos tamanhos por categoria e a restrição do baby look aos tamanhos adultos foram publicadas no Dokploy no commit `de119fe`. A migration foi aplicada antes do deploy; os oito tamanhos anteriores foram classificados como infantis, e os quatro adultos foram cadastrados depois. As artes já estavam no evento e foram preservadas após conferência visual. As páginas públicas mostram as três tabelas e os 12 tamanhos; `/up` respondeu HTTP 200. O aceite do usuário segue pendente. Registro: [008 — Camisetas](atualizacoes/008-camisetas-patrocinadores-relatorios.md).
 
-O recorte 05B acrescenta à etapa “Perfil e saúde” uma pergunta obrigatória sobre remédio de uso contínuo e pede o nome do remédio quando a resposta for “Sim”. Os 53 testes passaram; a migration já foi aplicada em produção antes do deploy. A publicação do código e o aceite do usuário seguem pendentes. Registro: [005B — Remédio de uso contínuo](atualizacoes/005b-medicacao-continua.md).
+O recorte 05B acrescentou à etapa “Perfil e saúde” uma pergunta obrigatória sobre remédio de uso contínuo e pede o nome do remédio quando a resposta for “Sim”. O commit `6c08efa` foi publicado no Dokploy em 2026-12-01, com migration aplicada, contêiner saudável e pergunta visível na inscrição pública. No navegador, “Sim” abriu o campo obrigatório e “Não” o ocultou e limpou. O aceite do usuário segue pendente. Registro: [005B — Remédio de uso contínuo](atualizacoes/005b-medicacao-continua.md).
+
+O usuário apontou que o seletor de camiseta ainda precisava do modelo Infantil. Está em desenvolvimento o terceiro modelo, com tamanhos 02 a 16 exclusivos; Normal e Baby look ficam restritos a P, M, G e GG. As telas administrativas e a confirmação também mostrarão o nome correto do modelo. O código ainda aguarda publicação e aceite. Registro: [008 — Camisetas](atualizacoes/008-camisetas-patrocinadores-relatorios.md).
 
 ## Como manter este arquivo
 

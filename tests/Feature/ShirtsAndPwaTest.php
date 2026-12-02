@@ -14,6 +14,7 @@ use App\Models\User;
 use App\Support\TenantContext;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -94,8 +95,9 @@ class ShirtsAndPwaTest extends TestCase
         $this->assertDatabaseCount('shirt_orders', 0);
     }
 
-    public function test_baby_look_rejects_child_size_but_normal_accepts_it(): void
+    public function test_each_shirt_model_accepts_only_its_size_category(): void
     {
+        $this->withoutMiddleware(ThrottleRequests::class);
         $organization = Organization::factory()->create();
         app(TenantContext::class)->set($organization);
         $event = Event::factory()->published()->create(['shirt_price' => 45]);
@@ -104,6 +106,8 @@ class ShirtsAndPwaTest extends TestCase
         app(TenantContext::class)->clear();
 
         $url = route('organizations.events.shirts.store', [$organization->slug, $event->slug]);
+        $this->get(route('organizations.events.shirts.create', [$organization->slug, $event->slug]))
+            ->assertOk()->assertSee('value="infantil"', false);
         $data = [
             'name' => 'Maria da Silva',
             'phone' => '16999991234',
@@ -114,9 +118,15 @@ class ShirtsAndPwaTest extends TestCase
         ];
 
         $this->post($url, $data)->assertSessionHasErrors('shirt_size_id');
+        $this->post($url, [...$data, 'model' => 'normal'])->assertSessionHasErrors('shirt_size_id');
+        $this->post($url, [...$data, 'model' => 'infantil', 'shirt_size_id' => $adult->id])->assertSessionHasErrors('shirt_size_id');
         $this->assertDatabaseCount('shirt_orders', 0);
-        $this->post($url, [...$data, 'model' => 'normal'])->assertRedirect();
+        $infantOrder = $this->post($url, [...$data, 'model' => 'infantil']);
+        $infantOrder->assertRedirect();
+        $this->get($infantOrder->headers->get('Location'))->assertOk()->assertSee('Infantil');
         $this->post($url, [...$data, 'shirt_size_id' => $adult->id])->assertRedirect();
+        $this->post($url, [...$data, 'model' => 'normal', 'shirt_size_id' => $adult->id])->assertRedirect();
+        $this->assertDatabaseHas('shirt_orders', ['shirt_size_id' => $child->id, 'model' => 'infantil']);
     }
 
     public function test_admin_can_manage_sizes_and_preserve_archived_size_on_existing_order(): void

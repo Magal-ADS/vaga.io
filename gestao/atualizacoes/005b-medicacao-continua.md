@@ -1,6 +1,6 @@
 # Atualização 05B — Remédio de uso contínuo
 
-Status: implementação em andamento; aguardando publicação e revisão
+Status: publicado no Dokploy; aguardando revisão e aceite
 Data do trabalho: 2026-12-01
 
 ## Pedido e decisão
@@ -13,4 +13,4 @@ Os dois campos são criptografados no banco, como alergias e restrições alimen
 
 ## Verificações e pendências
 
-Os testes cobrem resposta obrigatória, detalhe obrigatório para “Sim”, descarte do detalhe ao responder “Não”, criptografia, exibição administrativa e anonimização. O conjunto completo passou com 53 testes e 581 asserções; Pint, compilação Blade, build Vite e `git diff --check` passaram. A migration foi aplicada no ambiente local e no PostgreSQL de produção antes da publicação do código. A publicação no Dokploy e o teste funcional do usuário ainda estão pendentes. Não marcar o recorte como concluído antes do aceite.
+Os testes cobrem resposta obrigatória, detalhe obrigatório para “Sim”, descarte do detalhe ao responder “Não”, criptografia, exibição administrativa e anonimização. O conjunto completo passou com 53 testes e 581 asserções; Pint, compilação Blade, build Vite e `git diff --check` passaram. A migration foi aplicada no ambiente local e no PostgreSQL de produção antes da publicação do código. O commit `6c08efa` foi publicado no Dokploy em 2026-12-01. O contêiner ficou saudável, `/up` respondeu HTTP 200 e a pergunta apareceu na inscrição pública. Em navegador Chrome, selecionar “Sim” mostrou e exigiu o campo do remédio; selecionar “Não” ocultou, desabilitou e limpou o campo. O teste funcional e o aceite do usuário ainda estão pendentes. Não marcar o recorte como concluído antes do aceite.

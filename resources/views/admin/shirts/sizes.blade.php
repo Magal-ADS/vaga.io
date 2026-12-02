@@ -6,7 +6,7 @@
     @include('admin.partials.header', ['active' => 'shirts'])
     <main class="main container">
         <a href="{{ route('admin.shirts.index') }}" class="back-link">← Voltar aos pedidos</a>
-        <div class="section-heading"><div><span class="eyebrow">Camisetas</span><h2>Tamanhos disponíveis</h2><p class="muted">Cadastre os tamanhos antes de abrir os pedidos. Os infantis aparecem apenas no modelo normal; os adultos também aparecem no baby look. A ordem define como eles aparecem na inscrição.</p></div></div>
+        <div class="section-heading"><div><span class="eyebrow">Camisetas</span><h2>Tamanhos disponíveis</h2><p class="muted">Cadastre os tamanhos antes de abrir os pedidos. Os infantis aparecem no modelo Infantil; os adultos aparecem em Normal e Baby look. A ordem define como eles aparecem na inscrição.</p></div></div>
         @if (session('success'))<div class="admin-success" role="status">{{ session('success') }}</div>@endif
         @if ($errors->any())<div class="registration-alert" role="alert"><strong>Revise os dados.</strong><ul>@foreach ($errors->all() as $message)<li>{{ $message }}</li>@endforeach</ul></div>@endif
         <section class="panel"><h3>Adicionar tamanho</h3>

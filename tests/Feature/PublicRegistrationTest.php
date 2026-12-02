@@ -159,18 +159,25 @@ class PublicRegistrationTest extends TestCase
             ->assertSessionHasErrors('phone');
     }
 
-    public function test_registration_rejects_child_size_for_baby_look(): void
+    public function test_registration_requires_matching_shirt_model_and_size_category(): void
     {
         $event = $this->event();
         $child = ShirtSize::factory()->create(['label' => '12', 'category' => 'infantil']);
+        $adult = ShirtSize::factory()->create(['label' => 'M', 'category' => 'adulto']);
 
-        $this->post(route('events.registration.store', $event->slug), $this->data([
+        $data = [
             'shirt_requested' => '1',
             'shirt_size_id' => $child->id,
             'shirt_model' => 'baby_look',
             'shirt_quantity' => '1',
-        ]))->assertSessionHasErrors('shirt_size_id');
+        ];
+        $url = route('events.registration.store', $event->slug);
+        $this->post($url, $this->data($data))->assertSessionHasErrors('shirt_size_id');
+        $this->post($url, $this->data([...$data, 'shirt_model' => 'normal']))->assertSessionHasErrors('shirt_size_id');
+        $this->post($url, $this->data([...$data, 'shirt_model' => 'infantil', 'shirt_size_id' => $adult->id]))->assertSessionHasErrors('shirt_size_id');
         $this->assertDatabaseCount('registrations', 0);
+        $this->post($url, $this->data([...$data, 'shirt_model' => 'infantil']))->assertRedirect();
+        $this->assertDatabaseHas('shirt_orders', ['shirt_size_id' => $child->id, 'model' => 'infantil']);
     }
 
     public function test_continuous_medication_answer_is_required_and_details_only_saved_for_yes(): void

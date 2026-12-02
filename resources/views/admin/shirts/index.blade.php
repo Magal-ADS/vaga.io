@@ -22,7 +22,7 @@
                 @php $payment = $order->payments->firstWhere('type', 'shirt'); @endphp
                 <article class="panel shirt-order-card">
                     <div class="shirt-order-heading"><div><span class="eyebrow">{{ $order->registration_id ? 'Com inscrição' : 'Somente camiseta' }} · {{ $order->event->title }}</span><h3>{{ $order->name }}</h3><p class="muted small">{{ $order->phone }} @if ($order->tracking_code) · Código {{ $order->tracking_code }} @endif</p></div><x-payment-badge :status="$order->payment_status" /></div>
-                    <p><strong>{{ $order->quantity }} un. · {{ $order->size?->label ?? 'Tamanho não disponível' }} · {{ $order->model->value === 'baby_look' ? 'Baby look' : 'Normal' }}</strong> · R$ {{ number_format((float) $order->total_amount, 2, ',', '.') }}</p>
+                    <p><strong>{{ $order->quantity }} un. · {{ $order->size?->label ?? 'Tamanho não disponível' }} · {{ $order->model->label() }}</strong> · R$ {{ number_format((float) $order->total_amount, 2, ',', '.') }}</p>
                     @if ($order->registration_id)
                         <a class="btn btn-outline btn-sm" href="{{ route('admin.registrations.show', $order->registration_id) }}">Ver inscrição e pagamento →</a>
                     @elseif ($payment)

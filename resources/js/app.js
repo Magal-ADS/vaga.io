@@ -40,9 +40,9 @@ function formatBrazilianPhone(field) {
 
 function filterShirtSizes(modelField, sizeField) {
     if (!modelField || !sizeField) return;
-    const babyLook = modelField.value === 'baby_look';
+    const category = modelField.value === 'infantil' ? 'infantil' : ['normal', 'baby_look'].includes(modelField.value) ? 'adulto' : null;
     for (const option of sizeField.options) {
-        const unavailable = babyLook && option.dataset.category === 'infantil';
+        const unavailable = category !== null && option.dataset.category && option.dataset.category !== category;
         option.hidden = unavailable;
         option.disabled = unavailable;
     }
