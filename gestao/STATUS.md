@@ -28,7 +28,7 @@ O usuário enviou em 2026-12-01 as tabelas de medidas normal e baby look e confi
 
 O recorte 05B acrescentou à etapa “Perfil e saúde” uma pergunta obrigatória sobre remédio de uso contínuo e pede o nome do remédio quando a resposta for “Sim”. O commit `6c08efa` foi publicado no Dokploy em 2026-12-01, com migration aplicada, contêiner saudável e pergunta visível na inscrição pública. No navegador, “Sim” abriu o campo obrigatório e “Não” o ocultou e limpou. O aceite do usuário segue pendente. Registro: [005B — Remédio de uso contínuo](atualizacoes/005b-medicacao-continua.md).
 
-O usuário apontou que o seletor de camiseta ainda precisava do modelo Infantil. Está em desenvolvimento o terceiro modelo, com tamanhos 02 a 16 exclusivos; Normal e Baby look ficam restritos a P, M, G e GG. As telas administrativas e a confirmação também mostrarão o nome correto do modelo. O código ainda aguarda publicação e aceite. Registro: [008 — Camisetas](atualizacoes/008-camisetas-patrocinadores-relatorios.md).
+O usuário apontou que o seletor de camiseta ainda precisava do modelo Infantil. O terceiro modelo foi publicado no Dokploy em 2026-12-02, no commit `adf6102`: Infantil mostra apenas 02 a 16; Normal e Baby look mostram P, M, G e GG. Confirmação e painel exibem o modelo correto. A aplicação ficou saudável e os dois formulários foram conferidos em navegador com largura de celular. O aceite do usuário segue pendente. Registro: [008 — Camisetas](atualizacoes/008-camisetas-patrocinadores-relatorios.md).
 
 ## Como manter este arquivo
 
