@@ -6,6 +6,7 @@ use App\Enums\PaymentStatus;
 use App\Enums\ShirtModel;
 use App\Models\Concerns\BelongsToOrganization;
 use Database\Factories\ShirtOrderFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -18,6 +19,12 @@ class ShirtOrder extends Model
     use BelongsToOrganization, HasFactory, SoftDeletes;
 
     protected $guarded = ['id'];
+
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->where(fn (Builder $orders) => $orders->whereNull('registration_id')
+            ->orWhereHas('registration', fn (Builder $registrations) => $registrations->active()));
+    }
 
     protected function casts(): array
     {

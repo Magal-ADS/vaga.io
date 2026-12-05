@@ -67,6 +67,7 @@ class PublicTrackingRecoveryController extends Controller
             $request->validate(['phone' => ['required', 'regex:/^[1-9][0-9](?:9[0-9]{8}|[2-9][0-9]{7})$/']]);
 
             $matches = Registration::query()->where('event_id', $event->id)
+                ->active()
                 ->matchesContactPhone($phone)->orderBy('id')->limit(11)->get();
             if ($matches->isNotEmpty() && $matches->count() <= 10) {
                 $request->session()->put($this->sessionKey($event->id), [
@@ -106,6 +107,7 @@ class PublicTrackingRecoveryController extends Controller
 
         $code = DB::transaction(function () use ($event, $registration, $recovery, $request): string {
             $record = Registration::query()->where('event_id', $event->id)
+                ->active()
                 ->matchesContactPhone($recovery['phone'])->lockForUpdate()->findOrFail($registration);
             $code = TrackingCode::generate();
             $record->update(['tracking_code' => $code]);

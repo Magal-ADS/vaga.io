@@ -22,6 +22,9 @@
             @if ($errors->any())
                 <div class="registration-alert" role="alert"><strong>Revise os campos destacados.</strong><p>A inscrição ainda não foi enviada. Depois de corrigir os dados, envie novamente.@if ($requestedPhotos) As fotos precisam ser selecionadas outra vez.@endif</p></div>
             @endif
+            @error('duplicate_registration')
+                <div class="registration-alert" role="alert"><strong>{{ $message }}</strong> <a href="{{ $recoveryUrl }}">Perdi meu código de acompanhamento →</a></div>
+            @enderror
 
             @php
                 $initialStep = 0;

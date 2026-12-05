@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\RegistrationStatus;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\Registration;
@@ -16,6 +17,7 @@ class RegistrationGroupController extends Controller
     {
         $record = Registration::query()->findOrFail($registration);
         Gate::authorize('update', $record);
+        abort_if($record->status === RegistrationStatus::Canceled, 409);
         $data = $request->validate(['joined_group' => ['required', 'boolean']]);
         $joined = (bool) $data['joined_group'];
 

@@ -25,6 +25,7 @@ class PaymentController extends Controller
     {
         $record = Registration::query()->findOrFail($registration);
         Gate::authorize('update', $record);
+        abort_if($record->status === RegistrationStatus::Canceled, 409);
         $entry = $this->paymentFor($record, $payment);
         $data = $request->validated();
 

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\PaymentStatus;
+use App\Enums\RegistrationStatus;
 use App\Models\Event;
 use App\Models\Organization;
 use App\Models\Registration;
@@ -67,6 +68,37 @@ class PublicRegistrationTest extends TestCase
         ], $overrides);
     }
 
+    public function test_repeated_registration_is_blocked_but_sibling_and_canceled_record_are_allowed(): void
+    {
+        $event = $this->event();
+        $url = route('events.registration.store', $event->slug);
+        $this->post($url, $this->data())->assertRedirect();
+
+        $this->followingRedirects()->post($url, $this->data(['full_name' => '  MARIA   DE SÓUZA  ']))
+            ->assertOk()->assertSee('Perdi meu código de acompanhamento');
+        $this->assertDatabaseCount('registrations', 1);
+        $this->assertDatabaseCount('payments', 1);
+
+        $this->post($url, $this->data(['full_name' => 'Joana de Souza']))->assertRedirect();
+        $this->assertDatabaseCount('registrations', 2);
+
+        $canceled = Registration::query()->where('full_name', 'Maria de Souza')->firstOrFail();
+        $canceled->update(['status' => RegistrationStatus::Canceled]);
+        $this->post(route('events.tracking.lookup', $event->slug), ['code' => $canceled->tracking_code, 'phone' => $canceled->phone])
+            ->assertOk()->assertSee('Inscrição cancelada')->assertDontSee('Entrar no grupo do WhatsApp');
+        $this->post($url, $this->data())->assertRedirect();
+        $this->assertDatabaseCount('registrations', 3);
+    }
+
+    public function test_same_person_can_register_for_another_event(): void
+    {
+        $first = $this->event();
+        $second = Event::factory()->published()->create();
+        $this->post(route('events.registration.store', $first->slug), $this->data())->assertRedirect();
+        $this->post(route('events.registration.store', $second->slug), $this->data())->assertRedirect();
+        $this->assertDatabaseCount('registrations', 2);
+    }
+
     public function test_public_registration_persists_private_photos_encrypted_health_and_pending_payment(): void
     {
         $event = $this->event();
@@ -128,7 +160,7 @@ class PublicRegistrationTest extends TestCase
 
         $event->update(['requires_photo_childhood' => false]);
         $this->get(route('events.registration', $event->slug))->assertOk()->assertSee('de <span x-text="totalSteps">5</span>', false)->assertDontSee('Envie as fotos solicitadas');
-        $withoutPhotos = array_diff_key($this->data(), array_flip(['photo_current', 'photo_childhood', 'photo_family']));
+        $withoutPhotos = array_diff_key($this->data(['full_name' => 'Joana de Souza']), array_flip(['photo_current', 'photo_childhood', 'photo_family']));
         $this->post($url, $withoutPhotos)->assertRedirect();
         $this->assertSame(0, Registration::query()->latest('id')->firstOrFail()->photos()->count());
     }

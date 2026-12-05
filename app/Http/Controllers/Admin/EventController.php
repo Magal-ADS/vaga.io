@@ -35,7 +35,7 @@ class EventController extends Controller
         Gate::authorize('viewAny', Event::class);
 
         return view('admin.events.index', [
-            'events' => Event::query()->withCount('registrations')->orderBy('starts_on')->get(),
+            'events' => Event::query()->withCount(['registrations' => fn ($query) => $query->active()])->orderBy('starts_on')->get(),
         ]);
     }
 
@@ -72,7 +72,7 @@ class EventController extends Controller
 
     public function show(int $event): View
     {
-        $record = Event::query()->withCount('registrations')->with('paymentWindows')->findOrFail($event);
+        $record = Event::query()->withCount(['registrations' => fn ($query) => $query->active()])->with('paymentWindows')->findOrFail($event);
         Gate::authorize('view', $record);
 
         return view('admin.events.show', [

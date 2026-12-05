@@ -57,6 +57,16 @@ class Registration extends Model
             ->orWhere('guardian_two_phone', $phone));
     }
 
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->where('status', '!=', RegistrationStatus::Canceled->value);
+    }
+
+    public function duplicateOf(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'duplicate_of_registration_id');
+    }
+
     public function event(): BelongsTo
     {
         return $this->belongsTo(Event::class);

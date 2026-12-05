@@ -16,6 +16,7 @@ class ExemptionController extends Controller
 
         return view('admin.exemptions.index', [
             'exemptions' => Exemption::query()
+                ->whereHas('registration', fn ($query) => $query->active())
                 ->with(['registration.event', 'authorizedBy'])
                 ->latest('authorized_at')
                 ->paginate(25),

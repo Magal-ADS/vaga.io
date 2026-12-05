@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\ExemptionController;
 use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\PaymentReceiptController;
 use App\Http\Controllers\Admin\RegistrationController;
+use App\Http\Controllers\Admin\RegistrationDuplicateController;
 use App\Http\Controllers\Admin\RegistrationGroupController;
 use App\Http\Controllers\Admin\RegistrationPhotoController;
 use App\Http\Controllers\Admin\ReportController;
@@ -89,6 +90,7 @@ Route::prefix('admin')->middleware(ResolveAdminOrganization::class)->group(funct
         Route::get('emergency-contacts', EmergencyContactsController::class)->name('admin.emergency-contacts');
         Route::get('exemptions', ExemptionController::class)->name('admin.exemptions.index');
         Route::get('registrations/{registration}', [RegistrationController::class, 'show'])->name('admin.registrations.show');
+        Route::patch('registrations/{registration}/duplicate', RegistrationDuplicateController::class)->name('admin.registrations.duplicate.cancel');
         Route::patch('registrations/{registration}/group', RegistrationGroupController::class)->name('admin.registrations.group.update');
         Route::get('registrations/{registration}/photos/{photo}', RegistrationPhotoController::class)->name('admin.registrations.photos.show');
         Route::post('registrations/{registration}/payments/{payment}', [PaymentController::class, 'update'])->name('admin.registrations.payments.update');

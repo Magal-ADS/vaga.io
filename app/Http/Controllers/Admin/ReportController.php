@@ -88,6 +88,7 @@ class ReportController extends Controller
     private function registrations(string $type, ?Event $event, string $order): array
     {
         $records = Registration::query()
+            ->active()
             ->with(['event', 'payments' => fn ($query) => $query->where('type', 'registration')->latest()])
             ->when($event, fn ($query) => $query->where('event_id', $event->id))
             ->get();
@@ -134,6 +135,7 @@ class ReportController extends Controller
     private function shirts(string $type, ?Event $event, string $order): array
     {
         $records = ShirtOrder::query()
+            ->active()
             ->with(['event', 'size'])
             ->when($event, fn ($query) => $query->where('event_id', $event->id))
             ->when($type === 'shirts_paid', fn ($query) => $query->where('payment_status', PaymentStatus::Paid->value))

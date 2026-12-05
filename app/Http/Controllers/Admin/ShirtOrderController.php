@@ -29,6 +29,7 @@ class ShirtOrderController extends Controller
         }
 
         $orders = ShirtOrder::query()
+            ->active()
             ->with(['event', 'size', 'registration', 'payments'])
             ->when($eventId, fn ($query) => $query->where('event_id', $eventId))
             ->when($sizeId, fn ($query) => $query->where('shirt_size_id', $sizeId))
@@ -40,6 +41,7 @@ class ShirtOrderController extends Controller
             ->withQueryString();
 
         $summary = ShirtOrder::query()
+            ->active()
             ->selectRaw('shirt_size_id, SUM(quantity) as quantity')
             ->when($eventId, fn ($query) => $query->where('event_id', $eventId))
             ->groupBy('shirt_size_id')
@@ -50,8 +52,8 @@ class ShirtOrderController extends Controller
             'sizes' => ShirtSize::query()->withTrashed()->orderBy('sort_order')->get(),
             'events' => Event::query()->orderBy('starts_on')->get(),
             'summary' => $summary,
-            'totalOrders' => ShirtOrder::query()->when($eventId, fn ($query) => $query->where('event_id', $eventId))->count(),
-            'pendingOrders' => ShirtOrder::query()->when($eventId, fn ($query) => $query->where('event_id', $eventId))->where('payment_status', PaymentStatus::Unpaid->value)->count(),
+            'totalOrders' => ShirtOrder::query()->active()->when($eventId, fn ($query) => $query->where('event_id', $eventId))->count(),
+            'pendingOrders' => ShirtOrder::query()->active()->when($eventId, fn ($query) => $query->where('event_id', $eventId))->where('payment_status', PaymentStatus::Unpaid->value)->count(),
             'eventId' => $eventId,
             'sizeId' => $sizeId,
             'status' => $status,

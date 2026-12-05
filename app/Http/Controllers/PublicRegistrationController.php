@@ -7,8 +7,10 @@ use App\Enums\PaymentStatus;
 use App\Enums\RegistrationPhotoType;
 use App\Enums\RegistrationStatus;
 use App\Http\Requests\StorePublicRegistrationRequest;
+use App\Models\Event;
 use App\Models\Registration;
 use App\Models\ShirtSize;
+use App\Support\DuplicateRegistration;
 use App\Support\PublicEventFinder;
 use App\Support\TrackingCode;
 use Carbon\Carbon;
@@ -16,6 +18,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Throwable;
 
@@ -66,6 +69,7 @@ class PublicRegistrationController extends Controller
             'eventUrl' => $this->eventUrl($slug, $organizationSlug),
             'storeUrl' => route($organizationSlug ? 'organizations.events.registration.store' : 'events.registration.store', $this->params($slug, $organizationSlug)),
             'shirtOrderUrl' => route($organizationSlug ? 'organizations.events.shirts.create' : 'events.shirts.create', $this->params($slug, $organizationSlug)),
+            'recoveryUrl' => route($organizationSlug ? 'organizations.events.tracking.recovery' : 'events.tracking.recovery', $this->params($slug, $organizationSlug)),
         ]);
     }
 
@@ -78,10 +82,17 @@ class PublicRegistrationController extends Controller
 
         try {
             DB::transaction(function () use ($request, $event, $data, $directory, $code): void {
+                Event::query()->whereKey($event->id)->lockForUpdate()->firstOrFail();
+                $birthDate = Carbon::createFromFormat('!d/m/Y', $data['birth_date'])->toDateString();
+                if (app(DuplicateRegistration::class)->exists($event, $data, $birthDate)) {
+                    throw ValidationException::withMessages([
+                        'duplicate_registration' => 'Já existe uma inscrição com esses dados neste evento. Recupere o código para acompanhar a inscrição.',
+                    ]);
+                }
                 $registration = $event->registrations()->create([
                     'tracking_code' => $code,
                     'full_name' => $data['full_name'],
-                    'birth_date' => Carbon::createFromFormat('!d/m/Y', $data['birth_date'])->toDateString(),
+                    'birth_date' => $birthDate,
                     'phone' => $data['phone'] ?? null,
                     'address' => $data['address'],
                     'guardian_one_name' => $data['guardian_one_name'],
@@ -152,6 +163,11 @@ class PublicRegistrationController extends Controller
             });
         } catch (Throwable $exception) {
             Storage::disk('local')->deleteDirectory($directory);
+            if ($exception instanceof ValidationException && isset($exception->errors()['duplicate_registration'])) {
+                return redirect()->route($organizationSlug ? 'organizations.events.registration' : 'events.registration', $this->params($slug, $organizationSlug))
+                    ->withErrors($exception->errors())
+                    ->withInput($request->except(['photo_current', 'photo_childhood', 'photo_family']));
+            }
             throw $exception;
         }
 

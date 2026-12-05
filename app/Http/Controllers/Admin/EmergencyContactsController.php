@@ -15,6 +15,7 @@ class EmergencyContactsController extends Controller
 
         return view('admin.registrations.emergency-contacts', [
             'registrations' => Registration::query()
+                ->active()
                 ->with('event')
                 ->whereNotNull('guardian_one_phone')
                 ->orderBy('full_name')

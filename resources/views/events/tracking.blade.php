@@ -33,12 +33,16 @@
                 @if ($registrationPayment)
                     <p><strong>Valor:</strong> R$ {{ number_format((float) $registrationPayment->amount, 2, ',', '.') }}@if ($registrationPayment->status === \App\Enums\PaymentStatus::Paid && $registrationPayment->paid_at) · Pago em {{ $registrationPayment->paid_at->format('d/m/Y') }} via {{ $registrationPayment->method?->label() }}@endif</p>
                 @endif
+                @if ($registration->status !== \App\Enums\RegistrationStatus::Canceled)
                 @foreach ($registration->shirtOrders as $order)
                     @php $shirtPayment = $order->payments->firstWhere('type', 'shirt'); @endphp
                     <div class="tracking-shirt"><strong>Camiseta {{ $order->size?->label }} · {{ $order->quantity }} unidade(s)</strong><span>R$ {{ number_format((float) $order->total_amount, 2, ',', '.') }} · @if ($shirtPayment)<x-payment-badge :status="$shirtPayment->status" />@else<x-payment-badge :status="$order->payment_status" />@endif</span></div>
                 @endforeach
+                @endif
                 @if ($registrationPayment?->status === \App\Enums\PaymentStatus::Unpaid && $registration->status !== \App\Enums\RegistrationStatus::Canceled)<p class="tracking-note">Consulte a organização para saber como pagar ou confirmar o pagamento.</p>@endif
-                @if ($whatsappUrl)
+                @if ($registration->status === \App\Enums\RegistrationStatus::Canceled)
+                    <p class="muted small">Esta inscrição não dá acesso ao grupo do evento.</p>
+                @elseif ($whatsappUrl)
                     <a class="btn btn-outline" href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer">Entrar no grupo do WhatsApp ↗</a>
                 @else
                     <p class="muted small">O convite do grupo do WhatsApp ainda não foi cadastrado pela organização.</p>
