@@ -1,7 +1,8 @@
 # Atualização 08 — Camisetas, patrocinadores e relatórios
 
-Status: recorte de camisetas publicado no Dokploy; aguardando revisão e aceite
+Status: recortes de camisetas e relatórios publicados no Dokploy; aguardando revisão e aceite
 Data do trabalho: 2026-12-01
+Última atividade: 2026-12-05
 
 ## Escopo deste recorte
 
@@ -64,3 +65,7 @@ Em 2026-12-05, a pedido do usuário, foi criada a pasta versionável `tutoriais/
 Para a publicação solicitada em 2026-12-05, a página administrativa de Relatórios recebeu a seção **Como usar os relatórios**, que reproduz o vídeo por uma rota protegida pelo login e pela autorização da organização. A entrega parcial por intervalos permite avançar e voltar durante a reprodução. O arquivo permanece fora do diretório público da aplicação.
 
 Verificação antes do envio: 56 testes e 645 asserções passaram; Pint, compilação Blade, build Vite, auditoria das dependências, build Docker e `git diff --check` passaram. No navegador local autenticado, o vídeo respondeu HTTP 206 a um pedido parcial. Antes da publicação, o serviço Dokploy estava saudável, `/up` respondia HTTP 200 e `/admin/reports` ainda respondia HTTP 404. Não há migration nova neste recorte.
+
+### Publicação no Dokploy em 2026-12-05
+
+Com autorização do usuário, o commit `26fbe60` foi enviado a `origin/main` e implantado automaticamente pelo Dokploy. A implantação terminou com status `done`; o novo contêiner ficou saudável. Em produção, `/up` respondeu HTTP 200, e `/admin/reports` e `/admin/reports/tutorial` redirecionaram visitantes ao login. Dentro do contêiner, as três rotas administrativas de relatórios estavam registradas, as extensões PHP necessárias para Excel e PDF estavam ativas e todas as migrations existentes constavam como executadas. O arquivo MP4 do tutorial tinha o mesmo SHA-256 da versão local. Nenhum seeder foi executado. A revisão funcional e o aceite do usuário seguem pendentes; a etapa 08 permanece aberta para os demais relatórios e patrocinadores.
