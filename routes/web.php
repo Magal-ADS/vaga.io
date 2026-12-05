@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\PaymentReceiptController;
 use App\Http\Controllers\Admin\RegistrationController;
 use App\Http\Controllers\Admin\RegistrationGroupController;
 use App\Http\Controllers\Admin\RegistrationPhotoController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ShirtOrderController;
 use App\Http\Controllers\Admin\ShirtOrderPaymentController;
 use App\Http\Controllers\Admin\ShirtOrderReceiptController;
@@ -82,6 +83,9 @@ Route::prefix('admin')->middleware(ResolveAdminOrganization::class)->group(funct
         Route::delete('shirt-sizes/{size}', [ShirtSizeController::class, 'destroy'])->name('admin.shirt-sizes.destroy');
         Route::post('shirt-sizes/{size}/restore', [ShirtSizeController::class, 'restore'])->name('admin.shirt-sizes.restore');
         Route::get('registrations', [RegistrationController::class, 'index'])->name('admin.registrations.index');
+        Route::get('reports', [ReportController::class, 'index'])->name('admin.reports.index');
+        Route::get('reports/tutorial', [ReportController::class, 'tutorial'])->name('admin.reports.tutorial');
+        Route::get('reports/download', [ReportController::class, 'download'])->name('admin.reports.download');
         Route::get('emergency-contacts', EmergencyContactsController::class)->name('admin.emergency-contacts');
         Route::get('exemptions', ExemptionController::class)->name('admin.exemptions.index');
         Route::get('registrations/{registration}', [RegistrationController::class, 'show'])->name('admin.registrations.show');

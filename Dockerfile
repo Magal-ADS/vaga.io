@@ -9,8 +9,9 @@ RUN npm run build
 
 FROM php:8.5-apache-bookworm AS app
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libpq-dev libsqlite3-dev libonig-dev git unzip \
-    && docker-php-ext-install mbstring pdo_pgsql pdo_sqlite \
+    && apt-get install -y --no-install-recommends libpq-dev libsqlite3-dev libonig-dev libzip-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev libxml2-dev git unzip \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install pdo_pgsql zip gd \
     && a2enmod rewrite \
     && sed -ri 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf \
     && printf '<Directory /var/www/html/public>\nAllowOverride All\nRequire all granted\n</Directory>\n' > /etc/apache2/conf-available/laravel.conf \

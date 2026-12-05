@@ -34,6 +34,7 @@
     .nav-btn{border:0;background:transparent;color:var(--muted);padding:9px 12px;border-radius:9px;font-size:.88rem;font-weight:700;white-space:nowrap}
     .nav-btn:hover,.nav-btn.active{background:#eaf0f1;color:var(--navy)}
     .nav-links a.nav-btn{text-decoration:none}
+    .nav-more{position:relative}.nav-more summary{list-style:none;cursor:pointer}.nav-more summary::-webkit-details-marker{display:none}.nav-more summary span{font-size:.75rem}.nav-more[open] summary{background:#eaf0f1;color:var(--navy)}.nav-more-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:30;display:grid;min-width:176px;padding:7px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.nav-more-menu .nav-btn{text-align:left;text-decoration:none}
     .user-chip{display:none;color:var(--muted);font-size:.83rem}
     .main{padding:28px 0 70px;min-height:calc(100vh - 140px)}
     .section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:0 0 20px}
@@ -49,6 +50,8 @@
     .input,.select,.textarea{width:100%;min-height:43px;border:1px solid #cbd6d9;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);outline:none;transition:border-color .16s,box-shadow .16s}
     .textarea{min-height:100px;resize:vertical}.input:focus,.select:focus,.textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(24,57,82,.12)}
     .field-hint{font-size:.76rem;color:var(--muted)}
+    .report-form{max-width:760px;padding:clamp(22px,4vw,36px)}.report-form .btn{margin-top:22px}
+    .report-tutorial{max-width:760px;margin-top:20px;padding:18px 24px}.report-tutorial summary{cursor:pointer;color:var(--navy);font-weight:700}.report-tutorial p{margin:14px 0}.report-tutorial video{display:block;width:100%;border-radius:12px;background:#183e60}
     .event-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr))}
     .event-grid>.empty-state{grid-column:1/-1}
     .event-card,.panel,.stat-card,.empty-state{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
