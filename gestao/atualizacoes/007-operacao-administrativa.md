@@ -97,4 +97,6 @@ Arquivos principais: `app/Http/Controllers/Admin/RegistrationController.php`, `a
 
 Verificações: suíte local com 65 testes e 726 asserções; build Vite, cache das views, Pint dos arquivos PHP e `git diff --check` passaram. Os testes cobrem uma inscrição antiga fora da primeira página, busca com acentos, filtros ativos, cancelada, isolamento por organização, mensagem após a mudança de grupo e acesso protegido ao vídeo. A gravação de 1 minuto e 4 segundos usa somente dados de demonstração, foi decodificada sem erros e inspecionada por quadros, inclusive o resultado final com o indicador “Já entrou no grupo”.
 
-Pendências: publicação da alteração e aceite funcional do usuário. O item continua aberto no plano; não marcar este recorte como concluído até o usuário confirmar.
+O commit de implementação `24c008d` foi enviado ao `origin/main` e implantado automaticamente no Dokploy em 2026-12-07. O novo contêiner ficou saudável, com o código e o MP4 presentes. `/up` e `/admin/login` responderam HTTP 200; a rota do vídeo redirecionou visitantes sem login ao acesso administrativo. Uma consulta somente de leitura confirmou que as três inscrições investigadas continuam ativas, sem exclusão, e marcadas como integrantes do grupo. Nenhuma migration ou alteração de inscrição foi necessária nesta publicação.
+
+Pendências: teste funcional e aceite do usuário. O item continua aberto no plano; não marcar este recorte como concluído até o usuário confirmar.
