@@ -37,6 +37,10 @@ class RegistrationGroupController extends Controller
             });
         }
 
-        return back()->with('success', $joined ? 'Entrada no grupo confirmada.' : 'Participante marcado como fora do grupo.');
+        return back()
+            ->with('success', $joined
+                ? 'Entrada no grupo confirmada. Esta inscrição saiu da lista “Ainda não entrou” e agora aparece em “Já entrou”.'
+                : 'Participante marcado como fora do grupo. Esta inscrição agora aparece na lista “Ainda não entrou”.')
+            ->with('group_update', $joined ? 'joined' : 'missing');
     }
 }

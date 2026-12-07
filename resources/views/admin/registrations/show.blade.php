@@ -6,7 +6,7 @@
     @include('admin.partials.header', ['active' => 'registrations'])
     <main class="main container">
         <a href="{{ route('admin.registrations.index', ['event' => $registration->event_id]) }}" class="back-link">← Inscrições do evento</a>
-        @if (session('success'))<div class="demo-notice" role="status">{{ session('success') }}</div>@endif
+        @if (session('success'))<div class="admin-success" role="status">{{ session('success') }} @if (session('group_update'))<a href="{{ route('admin.registrations.index', ['group_status' => session('group_update')]) }}">Ver a lista correspondente →</a>@endif</div>@endif
         @if ($errors->any())<div class="registration-alert" role="alert">Não foi possível salvar a alteração. Revise os campos indicados.</div>@endif
         <div class="section-heading"><div><span class="eyebrow">Inscrição {{ $registration->tracking_code }}</span><h2>{{ $registration->full_name }} @if ($registration->is_demo)<span class="soon">Demonstração</span>@endif</h2><p class="muted">{{ $registration->event->title }}</p></div></div>
         <div class="panel detail-grid">

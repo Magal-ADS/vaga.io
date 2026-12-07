@@ -84,6 +84,7 @@ Route::prefix('admin')->middleware(ResolveAdminOrganization::class)->group(funct
         Route::delete('shirt-sizes/{size}', [ShirtSizeController::class, 'destroy'])->name('admin.shirt-sizes.destroy');
         Route::post('shirt-sizes/{size}/restore', [ShirtSizeController::class, 'restore'])->name('admin.shirt-sizes.restore');
         Route::get('registrations', [RegistrationController::class, 'index'])->name('admin.registrations.index');
+        Route::get('registrations/tutorial', [RegistrationController::class, 'tutorial'])->name('admin.registrations.tutorial');
         Route::get('reports', [ReportController::class, 'index'])->name('admin.reports.index');
         Route::get('reports/tutorial', [ReportController::class, 'tutorial'])->name('admin.reports.tutorial');
         Route::get('reports/download', [ReportController::class, 'download'])->name('admin.reports.download');
