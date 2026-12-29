@@ -66,6 +66,11 @@ class Event extends Model
         return $this->hasMany(Registration::class);
     }
 
+    public function ageExceptionCodes(): HasMany
+    {
+        return $this->hasMany(AgeExceptionCode::class);
+    }
+
     public function shirtOrders(): HasMany
     {
         return $this->hasMany(ShirtOrder::class);

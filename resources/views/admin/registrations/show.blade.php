@@ -13,6 +13,7 @@
             <div>
                 <div class="info-block"><h4>Contato do participante</h4><p>{{ $registration->phone ?: 'Não possui telefone' }}</p></div>
                 <div class="info-block"><h4>Data de nascimento</h4><p>{{ $registration->birth_date->format('d/m/Y') }} · {{ $registration->age }} anos</p></div>
+                @if ($registration->ageExceptionCode)<div class="info-block"><h4>Liberação de idade</h4><p>Autorizada para {{ $registration->ageExceptionCode->authorized_age }} anos no início do evento.</p><p>Justificativa: {{ $registration->ageExceptionCode->reason }}</p></div>@endif
                 <div class="info-block"><h4>Endereço</h4><p>{{ $registration->address }}</p></div>
                 <div class="emergency-block"><h3>Contatos de emergência</h3>
                     @if ($registration->guardian_one_name)<p><strong>Responsável 1:</strong> {{ $registration->guardian_one_name }} · {{ $registration->guardian_one_phone }}</p>@endif

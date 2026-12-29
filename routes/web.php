@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\AgeExceptionCodeController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EmergencyContactsController;
 use App\Http\Controllers\Admin\EventController;
@@ -72,6 +73,10 @@ Route::prefix('admin')->middleware(ResolveAdminOrganization::class)->group(funct
         Route::get('events/create', [EventController::class, 'create'])->name('admin.events.create');
         Route::post('events', [EventController::class, 'store'])->name('admin.events.store');
         Route::get('events/{event}', [EventController::class, 'show'])->name('admin.events.show');
+        Route::get('events/{event}/age-exceptions', [AgeExceptionCodeController::class, 'index'])->name('admin.events.age-exceptions.index');
+        Route::get('events/{event}/age-exceptions/tutorial', [AgeExceptionCodeController::class, 'tutorial'])->name('admin.events.age-exceptions.tutorial');
+        Route::post('events/{event}/age-exceptions', [AgeExceptionCodeController::class, 'store'])->name('admin.events.age-exceptions.store');
+        Route::delete('events/{event}/age-exceptions/{code}', [AgeExceptionCodeController::class, 'destroy'])->name('admin.events.age-exceptions.destroy');
         Route::get('events/{event}/edit', [EventController::class, 'edit'])->name('admin.events.edit');
         Route::put('events/{event}', [EventController::class, 'update'])->name('admin.events.update');
         Route::delete('events/{event}', [EventController::class, 'destroy'])->name('admin.events.destroy');

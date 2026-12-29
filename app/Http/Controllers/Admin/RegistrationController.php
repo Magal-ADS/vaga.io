@@ -111,7 +111,7 @@ class RegistrationController extends Controller
     public function show(int $registration): View
     {
         $record = Registration::query()
-            ->with(['event', 'duplicateOf', 'photos', 'exemptions.authorizedBy', 'shirtOrders.size', 'shirtOrders.payments', 'payments' => fn ($query) => $query->where('type', 'registration')->latest()])
+            ->with(['event', 'duplicateOf', 'ageExceptionCode', 'photos', 'exemptions.authorizedBy', 'shirtOrders.size', 'shirtOrders.payments', 'payments' => fn ($query) => $query->where('type', 'registration')->latest()])
             ->findOrFail($registration);
         Gate::authorize('view', $record);
 

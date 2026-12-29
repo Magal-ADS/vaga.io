@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\AgeExceptionCode;
 use App\Models\AuditLog;
 use App\Models\Event;
 use App\Models\EventPaymentWindow;
@@ -48,6 +49,7 @@ class AppServiceProvider extends ServiceProvider
             ShirtOrder::class,
             Sponsor::class,
             AuditLog::class,
+            AgeExceptionCode::class,
         ] as $model) {
             Gate::policy($model, OrganizationDataPolicy::class);
         }

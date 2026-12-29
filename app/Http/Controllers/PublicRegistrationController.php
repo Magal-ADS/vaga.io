@@ -7,9 +7,12 @@ use App\Enums\PaymentStatus;
 use App\Enums\RegistrationPhotoType;
 use App\Enums\RegistrationStatus;
 use App\Http\Requests\StorePublicRegistrationRequest;
+use App\Models\AgeExceptionCode;
+use App\Models\AuditLog;
 use App\Models\Event;
 use App\Models\Registration;
 use App\Models\ShirtSize;
+use App\Support\AgeException;
 use App\Support\DuplicateRegistration;
 use App\Support\PublicEventFinder;
 use App\Support\TrackingCode;
@@ -89,6 +92,16 @@ class PublicRegistrationController extends Controller
                         'duplicate_registration' => 'Já existe uma inscrição com esses dados neste evento. Recupere o código para acompanhar a inscrição.',
                     ]);
                 }
+                $age = (int) floor(Carbon::parse($birthDate)->diffInYears($event->starts_on));
+                $ageException = null;
+                if ($age < $event->minimum_age) {
+                    $ageException = app(AgeException::class)->findValid($event, (string) ($data['age_exception_code'] ?? ''), $age);
+                    if (! $ageException) {
+                        throw ValidationException::withMessages([
+                            'age_exception_code' => 'O código venceu ou já foi usado. Peça outro à organização e tente novamente.',
+                        ]);
+                    }
+                }
                 $registration = $event->registrations()->create([
                     'tracking_code' => $code,
                     'full_name' => $data['full_name'],
@@ -160,10 +173,20 @@ class PublicRegistrationController extends Controller
                         'status' => PaymentStatus::Unpaid,
                     ]);
                 }
+                if ($ageException) {
+                    $ageException->update(['used_at' => now(), 'registration_id' => $registration->id]);
+                    AuditLog::query()->create([
+                        'auditable_type' => AgeExceptionCode::class,
+                        'auditable_id' => $ageException->id,
+                        'action' => 'age_exception.used',
+                        'after_values' => ['registration_id' => $registration->id, 'used_at' => $ageException->used_at->toIso8601String()],
+                        'ip_address' => $request->ip(),
+                    ]);
+                }
             });
         } catch (Throwable $exception) {
             Storage::disk('local')->deleteDirectory($directory);
-            if ($exception instanceof ValidationException && isset($exception->errors()['duplicate_registration'])) {
+            if ($exception instanceof ValidationException && (isset($exception->errors()['duplicate_registration']) || isset($exception->errors()['age_exception_code']))) {
                 return redirect()->route($organizationSlug ? 'organizations.events.registration' : 'events.registration', $this->params($slug, $organizationSlug))
                     ->withErrors($exception->errors())
                     ->withInput($request->except(['photo_current', 'photo_childhood', 'photo_family']));

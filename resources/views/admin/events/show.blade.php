@@ -8,7 +8,7 @@
         <a href="{{ route('admin.events.index') }}" class="back-link">← Todos os eventos</a>
         <div class="section-heading">
             <div><span class="eyebrow">Detalhes do evento</span><h2>{{ $event->title }} @if ($event->is_demo)<span class="soon">Demonstração</span>@endif</h2><p class="muted">{{ $event->location }}</p></div>
-            <div class="event-heading-actions"><a href="{{ route('admin.events.edit', $event) }}" class="btn btn-outline">Editar evento</a><a href="{{ route('admin.registrations.index', ['event' => $event->id]) }}" class="btn">Ver inscrições ({{ $event->registrations_count }}) →</a></div>
+            <div class="event-heading-actions"><a href="{{ route('admin.events.edit', $event) }}" class="btn btn-outline">Editar evento</a><a href="{{ route('admin.events.age-exceptions.index', $event) }}" class="btn btn-outline">Liberar idade</a><a href="{{ route('admin.registrations.index', ['event' => $event->id]) }}" class="btn">Ver inscrições ({{ $event->registrations_count }}) →</a></div>
         </div>
         @if (session('success'))<div class="admin-success" role="status">{{ session('success') }}</div>@endif
         @error('event')<div class="registration-alert" role="alert">{{ $message }}</div>@enderror

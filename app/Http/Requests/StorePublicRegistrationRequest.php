@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\Event;
+use App\Support\AgeException;
 use App\Support\BrazilianPhone;
 use App\Support\PublicEventFinder;
 use Carbon\Carbon;
@@ -57,6 +58,7 @@ class StorePublicRegistrationRequest extends FormRequest
         return [
             'full_name' => ['required', 'string', 'min:3', 'max:255'],
             'birth_date' => ['required', 'date_format:d/m/Y'],
+            'age_exception_code' => ['nullable', 'string', 'max:32'],
             'has_phone' => ['required', 'boolean'],
             'phone' => ['required_if:has_phone,1', 'nullable', $phonePattern],
             'address' => ['required', 'string', 'min:10', 'max:1000'],
@@ -111,9 +113,13 @@ class StorePublicRegistrationRequest extends FormRequest
                 return;
             }
 
-            $age = $birthDate->diffInYears($event->starts_on);
+            $age = (int) floor($birthDate->diffInYears($event->starts_on));
             if ($age < $event->minimum_age) {
-                $validator->errors()->add('birth_date', "A idade mínima para este evento é de {$event->minimum_age} anos na data de início.");
+                if (! $this->filled('age_exception_code')) {
+                    $validator->errors()->add('birth_date', "A idade mínima para este evento é de {$event->minimum_age} anos na data de início. Se recebeu um código de liberação, informe-o abaixo.");
+                } elseif (! app(AgeException::class)->findValid($event, (string) $this->input('age_exception_code'), $age)) {
+                    $validator->errors()->add('age_exception_code', 'Código inválido, vencido, cancelado, já usado ou não autorizado para esta idade. Peça outro à organização.');
+                }
             }
             if ($age < 18 && ! $this->boolean('guardians_consent')) {
                 $validator->errors()->add('guardians_consent', 'A autorização dos responsáveis é obrigatória para menores de 18 anos.');
