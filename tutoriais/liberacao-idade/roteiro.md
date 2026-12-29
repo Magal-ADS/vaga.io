@@ -1,6 +1,6 @@
 # Como liberar uma inscrição abaixo da idade mínima
 
-Vídeo: [liberacao-idade.mp4](liberacao-idade.mp4). Também disponível em **Eventos → abrir evento → Liberar idade → Como gerar um código de liberação** no painel administrativo. Legendas grandes e de alto contraste, sem narração.
+Vídeo: [liberacao-idade.mp4](liberacao-idade.mp4). Também disponível em **Eventos → abrir evento → Liberar idade → Como gerar um código de liberação** no painel administrativo. Duração: 55 segundos. Legendas grandes e de alto contraste, sem narração.
 
 1. Abra **Eventos** e escolha o evento. Clique em **Liberar idade**. A idade mínima divulgada para o evento não muda.
 2. Em **Idade liberada**, informe a idade que a criança terá **no primeiro dia do evento**, calculada pela data de nascimento. Se ela já tiver a idade mínima nessa data, não precisa de código.
